@@ -1,0 +1,186 @@
+/* SD-11 Phase 2: persistent scene shell (js/cinematic/scene_shell.js). One element, #scene-shell, lives between #scene-root and #app
+   and is never re-created. It is shown only while a mission stage is on screen (data-active). Layers, back to front:
+   1 environment, 2 animation slot, 3 atmosphere, 4 glass, 5 cockpit frame, 6 dashboard. The mission interface (7) and dialogs (8)
+   are inside #app, which sits above the shell. Every shell layer is decorative and never takes the pointer.
+   Animation: only the glass glint (transform and opacity) plus the existing mist banks; paused when the tab is hidden,
+   off under prefers-reduced-motion. CSP: classes only, no inline styles. */
+.scene-shell {
+  /* One focal point shared by the still image and the 11.3 video so a swap between them never jumps. */
+  --shell-focus: 50% 56%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  display: none;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: #04060c;
+}
+.scene-shell[data-active="true"] { display: block; }
+.shell-layer { position: absolute; inset: 0; pointer-events: none; }
+.shell-layer-environment { z-index: 1; }
+.shell-layer-animation { z-index: 2; }
+.shell-layer-atmosphere { z-index: 3; }
+.shell-layer-glass { z-index: 4; }
+.shell-layer-cockpit { z-index: 5; }
+.shell-layer-dashboard { z-index: 6; }
+
+.shell-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--shell-focus);
+  user-select: none;
+}
+.shell-media[hidden], .shell-fallback[hidden] { display: none; }
+.shell-fallback { position: absolute; inset: 0; overflow: hidden; }
+.shell-fallback > .bridge-viewport { position: absolute; inset: 0; }
+.shell-anim-slot { position: absolute; inset: 0; }
+
+/* Glass: very low alpha cool tint, an edge-only vignette, faint curved reflections, soft speculars. No blur, nothing opaque over the middle. */
+.shell-layer-glass {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 150% 62% at 50% 124%, transparent 61%, rgba(200, 230, 255, 0.05) 62.2%, transparent 65%),
+    radial-gradient(ellipse 130% 56% at 50% -24%, transparent 62%, rgba(200, 230, 255, 0.04) 63%, transparent 66%),
+    linear-gradient(180deg, rgba(150, 195, 240, 0.035), rgba(120, 170, 220, 0.015) 45%, rgba(150, 195, 240, 0.04));
+}
+.shell-layer-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 88% 84% at 50% 48%, transparent 64%, rgba(3, 6, 16, 0.3) 100%);
+}
+.shell-layer-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 20% at 17% 15%, rgba(230, 244, 255, 0.07), transparent 70%),
+    radial-gradient(ellipse 22% 13% at 83% 19%, rgba(200, 230, 255, 0.04), transparent 70%);
+}
+.shell-glint {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -30%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent 30%, rgba(225, 242, 255, 0.04) 45%, rgba(225, 242, 255, 0.075) 50%, rgba(225, 242, 255, 0.025) 57%, transparent 70%);
+  opacity: 0.6;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  animation: shell-glint-drift 32s ease-in-out infinite alternate;
+}
+@keyframes shell-glint-drift {
+  from { transform: translate3d(0, 0, 0); opacity: 0.45; }
+  to { transform: translate3d(330%, 0, 0); opacity: 1; }
+}
+.scene-shell[data-paused="true"] .shell-glint,
+.scene-shell[data-paused="true"] .scene-mist { animation-play-state: paused; }
+
+.shell-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Without a 2D canvas the interior is a plain edge vignette so the game stays playable. */
+.scene-shell[data-canvas="off"] .shell-layer-cockpit {
+  background: radial-gradient(ellipse 80% 78% at 50% 44%, transparent 68%, rgba(5, 7, 12, 0.88) 100%);
+}
+/* External mode (full-screen video, 11.3/11.5): the interior steps away, the environment stays. */
+.scene-shell[data-mode="external"] :is(.shell-layer-glass, .shell-layer-cockpit, .shell-layer-dashboard) { display: none; }
+
+/* Navigation scope: sits over the scope well painted at (SCOPE_X, SCOPE_Y) in js/cinematic/cockpit.js. One transform-only loop. */
+.shell-scope {
+  position: absolute;
+  left: 93%;
+  top: 88%;
+  width: calc(min(100vw, 170dvh) * 0.056);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0.8;
+}
+.shell-scope-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(84, 226, 236, 0) 0deg, rgba(84, 226, 236, 0) 290deg, rgba(84, 226, 236, 0.34) 359deg, rgba(190, 250, 255, 0.55) 360deg);
+  will-change: transform;
+  animation: shell-scope-sweep 11s linear infinite;
+}
+@keyframes shell-scope-sweep { to { transform: rotate(360deg); } }
+.scene-shell[data-paused="true"] .shell-scope-sweep { animation-play-state: paused; }
+.scene-shell[data-mode="external"] .shell-scope { display: none; }
+/* Portrait (SD-11 11.6): matches PORTRAIT_INSTRUMENT_SCALE / SCOPE_Y_PORTRAIT in js/cinematic/cockpit.js. */
+@media (max-aspect-ratio: 1/1) { .shell-scope { top: 94.5%; width: calc(100vw * 0.056 * 1.8); } }
+
+/* The shell replaces the per-render window for resting missions; during a journey flight the legacy window is shown again. */
+.mission-play .mission-stage[data-scene="shell"] > .stage-scene.bridge-window { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-glint { animation: none; opacity: 0.7; transform: translate3d(120%, 0, 0); }
+  .shell-scope-sweep { animation: none; transform: rotate(50deg); }
+}
+@media (forced-colors: active) {
+  .scene-shell { display: none; }
+}
+
+/* SD-11 Phase 3: mission transition video (js/cinematic/travel_controller.js, travel_ui.js). The controller publishes data-travel on
+   <body> and #scene-shell: out | loading | playing | settling. While it is set the mission HUD (which lives in #app and is rebuilt on
+   every render) is hidden: 'out' fades over 0.5 s, the others cut at once because the new mission's text is already rendered.
+   Removing the attribute restores the HUD through the existing 0.7 s opacity transition, i.e. the fade-in. Opacity and transform only. */
+body[data-travel] .mission-play .mission-stage .stage-hud { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
+body[data-travel="out"] .mission-play .mission-stage .stage-hud { transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+/* Engine vibration: cockpit and dashboard layers only, never the HUD, a few pixels at most. */
+.scene-shell[data-travel="playing"] :is(.shell-layer-cockpit, .shell-layer-dashboard) { will-change: transform; animation: shell-engine-shake 0.18s linear infinite; }
+.scene-shell[data-travel="playing"][data-paused="true"] :is(.shell-layer-cockpit, .shell-layer-dashboard) { animation-play-state: paused; }
+@keyframes shell-engine-shake {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(1.5px, -1px, 0); }
+  50% { transform: translate3d(-1px, 1.5px, 0); }
+  75% { transform: translate3d(1px, 0.5px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.skip-travel {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(190, 235, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(6, 12, 24, 0.72);
+  color: #eaf8ff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.skip-travel[hidden] { display: none; }
+.skip-travel:hover { background: rgba(14, 28, 50, 0.85); }
+.skip-travel:focus-visible { outline: 2px solid #2de2d0; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-shell[data-travel] :is(.shell-layer-cockpit, .shell-layer-dashboard) { animation: none; }
+}
+
+/* SD-11 Phase 4: scene ambient animation (js/cinematic/ambient.js). The scene canvas sits in the animation layer, under the glass and
+   cockpit and far below the HUD; it fades in over 0.6 s once the destination image is showing (data-ambient="on") and is hidden
+   while a transition video is loading, playing or settling. The instrument-glow canvas is an additive overlay on the dashboard layer.
+   Both are decorative, take no pointer, and use opacity only for the fade. */
+.shell-ambient-canvas, .shell-dash-fx { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.shell-ambient-canvas { opacity: 0; transition: opacity 0.6s ease; }
+.scene-shell[data-ambient="on"] .shell-ambient-canvas { opacity: 1; }
+.scene-shell[data-travel="loading"] .shell-ambient-canvas,
+.scene-shell[data-travel="playing"] .shell-ambient-canvas,
+.scene-shell[data-travel="settling"] .shell-ambient-canvas { opacity: 0; transition: none; }
+.scene-shell[data-canvas="off"] .shell-dash-fx { display: none; }
+.scene-shell[data-mode="external"] .shell-dash-fx { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .shell-ambient-canvas { opacity: 0; transition: none; }
+  .shell-dash-fx { display: none; }
+}

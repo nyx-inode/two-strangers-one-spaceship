@@ -1,0 +1,71 @@
+/* Captain and Co-Pilot seats (Phase B step 3). No inline styles. Mood is chosen by data-mood on the seat. */
+.stage-seats { align-items: flex-end; flex-wrap: wrap; }
+.stage-seat.avatar-seat {
+  width: auto;
+  height: auto;
+  min-width: 5.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(8, 11, 39, 0.45);
+  border: 1px solid transparent;
+  padding: var(--space-1) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  pointer-events: none;
+  user-select: none;
+  transition: border-color var(--motion-base) var(--ease-soft), opacity var(--motion-base) var(--ease-soft);
+}
+.stage-seat.avatar-seat.seat-captain { border-color: var(--captain); }
+.stage-seat.avatar-seat.seat-copilot { border-color: var(--copilot); }
+.avatar-frame { display: block; width: 4rem; height: 4rem; }
+.avatar-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.seat-name { font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: var(--text); }
+.seat-badge {
+  min-height: 1.1rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1rem;
+}
+.seat-badge:empty { visibility: hidden; }
+.mood-locked .seat-badge, .mood-reveal .seat-badge { background: #fff; color: #08102c; }
+.mood-offline { opacity: 0.7; }
+/* Faces: all variants exist in the art; show exactly one per mood. */
+.av-eyes-sleep, .av-mouth, .av-zzz, .av-sweat, .av-brow { display: none; }
+.av-eyes-open, .av-mouth-smile, .av-brow { display: inline; }
+.mood-thinking .av-mouth-smile, .mood-offline .av-mouth-smile, .mood-reveal .av-mouth-smile { display: none; }
+.mood-thinking .av-mouth-flat { display: inline; }
+.mood-reveal .av-mouth-open { display: inline; }
+.mood-offline .av-mouth-zz, .mood-offline .av-eyes-sleep, .mood-offline .av-zzz { display: inline; }
+.mood-offline .av-eyes-open { display: none; }
+.mood-thinking .av-sweat { display: inline; }
+.mood-locked .av-mouth-smile { display: inline; }
+/* Idle motion: bob, blink, antenna wobble. Stopped while offline and under reduced motion. */
+.av-figure, .av-eyes-open, .av-antenna {
+  animation-duration: 3.4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-box: fill-box;
+}
+.av-figure { animation-name: av-bob; transform-origin: 50% 100%; }
+.seat-copilot .av-figure { animation-delay: -1.2s; }
+.av-eyes-open { animation-name: av-blink; animation-duration: 5s; transform-origin: 50% 50%; }
+.av-antenna { animation-name: av-wobble; animation-duration: 1.8s; transform-origin: 50% 100%; }
+.mood-offline .av-figure, .mood-offline .av-eyes-open, .mood-offline .av-antenna { animation: none; }
+@keyframes av-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes av-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes av-wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .av-figure, .av-eyes-open, .av-antenna { animation: none !important; }
+  .stage-seat.avatar-seat { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .stage-seat.avatar-seat { border-color: CanvasText; }
+}
+@media (min-width: 520px) {
+  .avatar-frame { width: 5rem; height: 5rem; }
+}

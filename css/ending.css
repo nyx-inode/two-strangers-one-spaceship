@@ -1,0 +1,77 @@
+/* SD-11 Phase 5: ending cinematic (js/cinematic/ending_controller.js, ending_ui.js). The controller publishes data-ending on <body>,
+   #scene-shell and #ending-overlay: hud-out | cockpit-out | loading | playing | settling | resting.
+   Sequence: the mission HUD fades (0.5 s) -> glass, cockpit, dashboard and atmosphere fade (0.9 s) while a dark tint (never fully black)
+   rises -> the shell goes external, the video plays full screen -> the tint falls away -> the resting frame replaces the video ->
+   the presentation fades in step by step (data-step 1 title, 2 destination, 3 text, 4 journal button). Opacity and transform only.
+   CSP: classes only, no inline styles. */
+.ending-overlay { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+.ending-overlay[hidden] { display: none; }
+
+/* Dark tint, about 70 % at most, so the change from the mission view to the footage is a dip, not a black flash. */
+.ending-veil { position: absolute; inset: 0; background: #070b16; opacity: 0; }
+.ending-overlay[data-phase="cockpit-out"] .ending-veil { opacity: 0.7; transition: opacity 0.9s ease; }
+.ending-overlay[data-phase="loading"] .ending-veil { opacity: 0.7; transition: none; }
+.ending-overlay[data-phase="playing"] .ending-veil { opacity: 0; transition: opacity 0.8s ease; }
+.ending-overlay[data-phase="settling"] .ending-veil,
+.ending-overlay[data-phase="resting"] .ending-veil { opacity: 0; transition: none; }
+
+/* Mission HUD: hidden for the whole ending (it lives in #app and is rebuilt on every render). */
+body[data-ending] .mission-play .mission-stage .stage-hud,
+body[data-ending] .mission-play .mission-stage .stage-seats { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
+body[data-ending="hud-out"] .mission-play .mission-stage .stage-hud { transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+/* The mission stage must not catch the pointer over the presentation. */
+body[data-ending] .mission-play .mission-stage { pointer-events: none; }
+body[data-ending]:not([data-ending="hud-out"]):not([data-ending="resting"]) .mission-play .mission-stage::before { display: none; }
+/* The page header (room, role, connection, Ships Log button) steps away during the footage and returns with the presentation. */
+body:is([data-ending="cockpit-out"], [data-ending="loading"], [data-ending="playing"], [data-ending="settling"]) .glass-panel:has(> .mission-play > .mission-stage) > :not(.mission-play) { visibility: hidden; }
+
+/* Cockpit, windshield glass, dashboard and the mist/spore atmosphere fade out together. */
+.scene-shell[data-ending] :is(.shell-layer-glass, .shell-layer-cockpit, .shell-layer-dashboard, .shell-layer-atmosphere) { transition: opacity 0.9s ease; }
+.scene-shell[data-ending]:not([data-ending="hud-out"]) :is(.shell-layer-glass, .shell-layer-cockpit, .shell-layer-dashboard, .shell-layer-atmosphere) { opacity: 0; }
+.scene-shell[data-ending] .shell-layer-atmosphere { opacity: 0; }
+.scene-shell[data-ending="hud-out"] .shell-layer-atmosphere { opacity: 1; }
+
+/* Presentation: a centred lower third with a scrim behind it. */
+.ending-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 7rem max(1.25rem, 6vw) max(1.75rem, env(safe-area-inset-bottom));
+  text-align: center;
+  background: linear-gradient(180deg, rgba(4, 6, 14, 0) 0%, rgba(4, 6, 14, 0.62) 38%, rgba(4, 6, 14, 0.86) 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ending-overlay[data-phase="resting"] .ending-card { opacity: 1; visibility: visible; transition: opacity 0.9s ease; }
+.ending-copy { display: grid; justify-items: center; gap: 0.6rem; max-width: 46rem; }
+.ending-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.ending-title:focus { outline: none; }
+.ending-title:focus-visible { outline: 2px solid #2de2d0; outline-offset: 6px; }
+.ending-destination { margin: 0; color: #a8f7ec; font-size: clamp(1rem, 2.6vw, 1.4rem); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+.ending-text { margin: 0; color: #f2f8ff; font-size: clamp(0.95rem, 2vw, 1.15rem); line-height: 1.55; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+.ending-title, .ending-destination, .ending-text { opacity: 0; transform: translate3d(0, 10px, 0); }
+.ending-overlay[data-step="1"] .ending-title, .ending-overlay[data-step="2"] .ending-title, .ending-overlay[data-step="3"] .ending-title, .ending-overlay[data-step="4"] .ending-title,
+.ending-overlay[data-step="2"] .ending-destination, .ending-overlay[data-step="3"] .ending-destination, .ending-overlay[data-step="4"] .ending-destination,
+.ending-overlay[data-step="3"] .ending-text, .ending-overlay[data-step="4"] .ending-text { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.9s ease, transform 0.9s ease; }
+.ending-actions { opacity: 0; visibility: hidden; pointer-events: none; }
+.ending-overlay[data-step="4"] .ending-actions { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.9s ease; }
+.ending-journal { min-height: 48px; min-width: 14rem; justify-self: center; text-align: center; font-size: 1rem; }
+.ending-overlay[data-instant="true"] :is(.ending-card, .ending-title, .ending-destination, .ending-text, .ending-actions, .ending-veil) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ending-overlay :is(.ending-card, .ending-title, .ending-destination, .ending-text, .ending-actions, .ending-veil),
+  .scene-shell[data-ending] :is(.shell-layer-glass, .shell-layer-cockpit, .shell-layer-dashboard, .shell-layer-atmosphere) { transition: none; }
+  .ending-title, .ending-destination, .ending-text { transform: none; }
+}
+@media (forced-colors: active) {
+  .ending-card { background: Canvas; }
+}

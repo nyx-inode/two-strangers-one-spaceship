@@ -81,3 +81,17 @@ button:hover, a.button:hover { filter: brightness(1.12); }
 @media (min-width: 768px) {
   #app { width: min(100% - 3rem, 72rem); }
 }
+
+.invite-link {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin: 0.5rem 0 1rem;
+}
+
+.connection-status { color: var(--muted); }
+
+.ships-log textarea { display: block; width: 100%; max-width: 32rem; margin: 0.5rem 0; }
+.inventory-list { list-style: none; padding: 0; }
+.inventory-list .missing { opacity: 0.55; }
+.inventory-list .collected strong { color: inherit; }

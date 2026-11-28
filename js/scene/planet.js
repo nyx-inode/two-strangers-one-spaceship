@@ -13,6 +13,13 @@ export function createPlanet(THREE, paletteName = 'opening') {
     new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0.08 }),
   );
   mesh.userData.paletteName = paletteName;
+  // Soft rim-light shell: back faces, additive, slightly larger than the planet.
+  const atmosphere = new THREE.Mesh(
+    new THREE.SphereGeometry(2.38, 32, 20),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.16, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }),
+  );
+  mesh.add(atmosphere);
+  mesh.userData.atmosphere = atmosphere;
   applyPlanetPalette(mesh, paletteName);
   mesh.position.set(3.4, 0.9, -2.5);
   return mesh;
@@ -22,7 +29,8 @@ export function applyPlanetPalette(mesh, paletteName = 'opening') {
   const palette = PALETTES[paletteName] || PALETTES.opening;
   mesh.material.color.setHex(palette.surface);
   mesh.material.emissive.setHex(palette.atmosphere);
-  mesh.material.emissiveIntensity = 0.16;
+  mesh.material.emissiveIntensity = 0.22;
+  mesh.userData.atmosphere?.material.color.setHex(palette.atmosphere);
   mesh.userData.paletteName = paletteName;
   return mesh;
 }

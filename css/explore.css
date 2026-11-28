@@ -1,0 +1,181 @@
+/* PROP-03 Explore Mode (js/explore_ui.js). Simulated 2.5D over one flat 1881x836 image: a camera (--p pan 0..1, --z zoom) is written by
+   JS into the first rule below (a stylesheet rule, never an inline style) and every layer derives its transform from it. Only
+   transform and opacity animate. Hotspot positions at the end are generated from js/content/treasures.js (percent of the master)
+   and checked by tests/unit/explore.test.js. */
+.explore[data-camera] { --p: 0.5; --z: 1; }
+/* Launch control: a small optional pill under the header line, never over the HUD controls. */
+.explore-launch {
+  position: absolute;
+  top: calc(max(env(safe-area-inset-top), 0.4rem) + 2.4rem);
+  left: 50%;
+  z-index: 3;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(150, 220, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(8, 12, 34, 0.84); /* SD-11 11.6: dark enough for 4.5:1 text over bright sky */
+  color: var(--text, #fff);
+  font: inherit;
+  text-shadow: 0 1px 3px rgba(2, 4, 18, 1), 0 0 6px rgba(2, 4, 18, 0.9);
+  cursor: pointer;
+}
+/* SD-11 11.6: on narrow screens the header wraps to three lines and the pill sat under the Ships Log button; it now has its own row. */
+@media (max-width: 600px) { .explore-launch { top: 8.4rem; } }
+.explore-launch:hover { background: rgba(140, 170, 240, 0.3); }
+.explore-launch:focus-visible, .explore-return:focus-visible, .explore-nav:focus-visible, .explore-spot:focus-visible, .explore-scroll:focus-visible { outline: 3px solid #2de2d0; outline-offset: 3px; }
+/* While open: the pane covers the whole stage; the cockpit window beneath is switched off so its animations and spore canvas stop
+   (the pane carries its own living layers). The seats stay visible above the pane. */
+.mission-stage[data-explore="open"] .stage-seats { z-index: 6; }
+.mission-stage[data-explore="open"] .stage-scene { display: none; }
+.explore { position: absolute; inset: 0; z-index: 5; container-type: size; overflow: hidden; background: #070a24; }
+.explore-scroll { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.explore-scroll:active { cursor: grabbing; }
+/* The world: one frame with the master's exact 2.25:1 ratio. Translate and scale keep its edges outside the pane for every p in
+   0..1 and every z >= 1 (the zoom is about the pane centre). */
+.explore-world {
+  --range: calc(100cqw - max(100cqw, calc(100cqh * 2.25)));
+  --mt: calc((100cqh - max(100cqh, calc(100cqw / 2.25))) * 0.35);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max(100cqw, calc(100cqh * 2.25));
+  height: max(100cqh, calc(100cqw / 2.25));
+  margin-top: var(--mt);
+  transform-origin: 0 0;
+  transform: translate(calc(var(--range) * var(--p) * var(--z) + 50cqw * (1 - var(--z))), calc((50cqh - var(--mt)) * (1 - var(--z)))) scale(var(--z));
+  will-change: transform;
+}
+.explore-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.explore-layer { position: absolute; pointer-events: none; }
+.explore-layer-img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+/* Depth: nearer layers drift faster than the base as the camera pans and grow a little more as it zooms. Each layer is wider than
+   the world by more than its largest drift, so no edge is ever exposed (drift <= 0.5 * range * rate; the margins below cover it). */
+.explore-mist { inset: 0 -15%; opacity: 0.8; animation: elys-mist 60s ease-in-out infinite alternate; }
+.explore-mist .explore-layer-img { transform: translateX(calc(var(--range) * (var(--p) - 0.5) * 0.2)) scale(calc(1 + (var(--z) - 1) * 1.5)); }
+.explore-points { inset: 0 -8%; animation: elys-pulse 6s ease-in-out infinite alternate; }
+.explore-points .explore-layer-img { transform: translateX(calc(var(--range) * (var(--p) - 0.5) * 0.1)) scale(calc(1 + (var(--z) - 1) * 1.2)); }
+.explore-spores { inset: 0 -20%; }
+.explore-spores .elys-spore-canvas { transform: translateX(calc(var(--range) * (var(--p) - 0.5) * 0.3)) scale(calc(1 + (var(--z) - 1) * 1.8)); }
+/* The foreground is a copy of the master's bottom corners, so it stays locked to the base (any relative motion would double the
+   mushrooms). It keeps only the existing slow sway. */
+.explore-fg { inset: 0; transform-origin: 50% 100%; animation: elys-art-sway 18s ease-in-out infinite alternate; }
+.explore-fg .explore-layer-img { object-fit: fill; }
+/* Waterfalls and planet glow reuse the cockpit effects; the frame here is simply the whole world (also on small screens). */
+.explore-world .elys-wf-frame { display: block; left: 0; top: 0; width: 100%; height: 100%; }
+/* Each hotspot carries a distinctive inline SVG artefact. The 44px button remains the hit target; the sprite itself is larger
+   and anchored to the same master-pixel centre so panning cannot separate art from its accessible control. */
+.explore-spot {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.explore-spot .treasure-sprite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.3rem;
+  height: 4.3rem;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.35rem rgba(92, 236, 220, 0.72));
+  animation: explore-sprite-breathe 4.8s ease-in-out infinite alternate;
+}
+.explore-spot[data-state="seen"] .treasure-sprite { opacity: 0.48; animation: none; }
+.explore-spot[data-state="found"] .treasure-sprite {
+  opacity: 1;
+  filter: drop-shadow(0 0 0.42rem rgba(255, 220, 138, 0.92));
+  animation: none;
+}
+@keyframes explore-sprite-breathe { from { opacity: 0.78; transform: translate(-50%, -50%) scale(0.96); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
+@keyframes explore-note-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: translateY(0); } }
+/* Bottom bar: discovery notice and Ship's AI line (transient, let clicks through) above the viewpoint row. */
+.explore-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.2rem 0.8rem max(0.8rem, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, rgba(4, 6, 24, 0.5));
+  pointer-events: none;
+}
+.explore-bar > * { pointer-events: auto; }
+.explore-ai, .explore-nudge {
+  margin: 0;
+  max-width: 34rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(150, 220, 255, 0.4);
+  border-radius: 0.8rem;
+  background: rgba(8, 12, 40, 0.72);
+  color: var(--text, #fff);
+  text-align: center;
+  pointer-events: none;
+}
+.explore-ai:empty { display: none; }
+.explore-discovery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 34rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 226, 150, 0.8);
+  border-radius: 0.9rem;
+  background: rgba(20, 16, 50, 0.82);
+  box-shadow: 0 0 1.4rem rgba(120, 220, 255, 0.45), 0 0 0.6rem rgba(255, 215, 120, 0.4);
+  color: var(--text, #fff);
+  text-align: center;
+  pointer-events: none;
+  animation: explore-note-in 0.5s ease-out both;
+}
+.explore-discovery-title { font-size: 1.05rem; color: #ffe9a8; }
+.explore-discovery-demo { font-size: 0.75rem; opacity: 0.8; }
+.explore-hint, .explore-view-name {
+  margin: 0;
+  color: var(--text, #fff);
+  font-size: 0.8rem;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(2, 4, 18, 1), 0 0 6px rgba(2, 4, 18, 0.9);
+  pointer-events: none;
+}
+.explore-row { display: flex; align-items: center; gap: 0.6rem; }
+.explore-return, .explore-nav {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(150, 220, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(8, 12, 40, 0.7);
+  color: var(--text, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+.explore-return { padding: 0.5rem 1.4rem; }
+.explore-nav { padding: 0; font-size: 1.4rem; line-height: 1; }
+.explore-nav:disabled { opacity: 0.35; cursor: default; }
+.explore-return:hover, .explore-nav:not(:disabled):hover { background: rgba(30, 44, 100, 0.8); }
+/* Reduced motion: a still world (no water, spores, drift or sway), no glint; the camera also jumps instead of easing (JS). */
+@media (prefers-reduced-motion: reduce) {
+  .explore-world .elys-wf-frame, .explore-world .elys-planet-glow, .explore-spores { display: none; }
+  .explore-mist, .explore-points, .explore-fg, .explore-spot .treasure-sprite, .explore-discovery { animation: none; }
+  .explore-world { will-change: auto; }
+}
+/* Never shown during a journey; the controller also closes it. */
+.mission-stage[data-journey] .explore, .mission-stage[data-journey] .explore-launch { display: none; }
+/* Hotspot positions (centre, percent of the master). */
+.explore-spot-roots { left: 36.84%; top: 50.84%; }
+.explore-spot-mushl { left: 8.77%; top: 86.36%; }
+.explore-spot-vine { left: 27.75%; top: 35.65%; }
+.explore-spot-river { left: 61.14%; top: 76.56%; }
+.explore-spot-mushr { left: 95.16%; top: 83.37%; }

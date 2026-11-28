@@ -1,5 +1,14 @@
 # Requirements Document
 
+## Implementation status
+
+Per-area status is in the "Implementation status" table at the top of [design.md](design.md); evidence is in [docs/PROJECT_RECORD.md](../../../docs/PROJECT_RECORD.md). Priority tags below are kept as originally written. Differences in the implementation:
+- Req 8.3 (Inside_Jokes, tagged [P1]) is implemented as P0: task 4.10 says "Basic Inside_Jokes are P0 and required", and the Req 18.8 gate lists them as P0. Treat the [P1] tag on 8.3 as superseded by tasks.md for the basic joke. Joke callbacks and discovery stay P1 (task 7.6).
+- Req 2.9 (per-mission palettes, tagged [P1]) is implemented (`setMissionPalette`, five mission themes). Treat it as delivered.
+- Req 4.7 (Realtime preferred over polling, tagged [P1]) is implemented as a state nudge with a 5 s polling fallback; live behaviour is Not Tested.
+- The build budget statements (200 credits) are subject to the SD-06/SD-07 clarification in the project record; the user has not yet confirmed which cap governs (OPEN).
+- The visual redesign (SD-06, Cozy Cosmic Comedy) changes presentation only. See `.kiro/steering/visual-design.md`. Req 2.2 wording (midnight palette, glassmorphism) describes the original look.
+
 ## Introduction
 
 **TWO STRANGERS, ONE SPACESHIP** is an asynchronous, remote, cooperative browser adventure for two people. Tagline: *"Two people. One questionable spaceship. An alarming number of bad decisions."*

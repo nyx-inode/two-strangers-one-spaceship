@@ -1,0 +1,92 @@
+/* PROP-02 translucent holographic mission panel. Loaded last. Visual treatment only: no layout, wording, order or logic
+   change. The rainforest panorama stays visible through the lower HUD; choice buttons and the action stay readable, so
+   they keep a slightly stronger surface than the panel. A solid-colour fallback covers browsers without backdrop-filter. */
+
+/* The panel: lighter translucent navy with a cyan/violet tint and a thin luminous edge. */
+.mission-play .mission-stage .stage-hud {
+  border: 1px solid color-mix(in srgb, var(--stage-accent) 55%, rgba(150, 220, 255, 0.4));
+  /* SD-11 11.6: the first layer is a navy scrim (measured: it keeps body text at 4.5:1 over the brightest frames). The HUD's own
+     backdrop-filter cannot darken the scene (the scene shell is outside its backdrop root), so the scrim carries contrast. */
+  background:
+    linear-gradient(180deg, rgba(14, 22, 58, 0.6), rgba(10, 18, 52, 0.66)),
+    linear-gradient(180deg, rgba(120, 150, 230, 0.07), rgba(100, 130, 215, 0.09) 55%, rgba(90, 115, 200, 0.12)),
+    radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, var(--stage-accent) 14%, transparent), transparent 60%),
+    radial-gradient(120% 90% at 100% 110%, rgba(190, 170, 255, 0.08), transparent 55%);
+  box-shadow:
+    0 0 1.4rem color-mix(in srgb, var(--stage-accent) 20%, transparent),
+    0 -0.4rem 1.6rem rgba(2, 3, 16, 0.3),
+    inset 0 1px 0 rgba(180, 230, 255, 0.22),
+    inset 0 0 0 1px rgba(120, 190, 255, 0.06);
+  -webkit-backdrop-filter: blur(1px) saturate(1.15);
+  backdrop-filter: blur(1px) saturate(1.15);
+}
+/* A faint scan-line sheen along the top edge, drawn on the existing scrim pseudo-element's sibling via the panel itself. */
+.mission-play .mission-stage .stage-hud::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 1px;
+  margin: -0.1rem 0 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--stage-accent) 70%, #bfefff), transparent);
+  opacity: 0.6;
+}
+
+/* Text stays bright for contrast over bright or dark scenery: a soft dark halo behind headings and body copy. */
+.mission-play .mission-stage .stage-hud .stage-banner h2,
+.mission-play .mission-stage .stage-hud .stage-caption .mission-intro,
+.mission-play .mission-stage .stage-hud .stage-status p,
+.mission-play .mission-stage .stage-hud .card-label,
+.mission-play .mission-stage .stage-hud .card-caption {
+  text-shadow: 0 1px 3px rgba(2, 4, 18, 1), 0 0 3px rgba(2, 4, 18, 1), 0 0 8px rgba(2, 4, 18, 0.9), 0 0 16px rgba(2, 4, 18, 0.7);
+}
+
+/* Choice buttons: a touch more opaque than the panel so labels stay legible, with the glass tint kept. */
+.mission-play .mission-stage .stage-hud .decision-card {
+  background:
+    linear-gradient(180deg, rgba(110, 140, 220, 0.12), rgba(90, 120, 205, 0.16));
+  box-shadow: inset 0 1px 0 rgba(180, 230, 255, 0.14);
+}
+.mission-play .mission-stage .stage-hud .mission-options .decision-card:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(140, 170, 240, 0.22), rgba(110, 140, 220, 0.26));
+}
+/* Selected: keep the existing bright outline/fill treatment unmistakable over any background. */
+.mission-play .mission-stage .stage-hud .mission-options .decision-card.selected {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card-accent) 32%, rgba(90, 120, 205, 0.3)), rgba(80, 110, 195, 0.32));
+}
+.mission-play .mission-stage .stage-hud .decision-card:disabled { opacity: 0.85; }
+
+/* Sticky action gradient (narrow screens) made translucent so it does not re-introduce an opaque strip over the forest. */
+@media (max-width: 719px) {
+  .mission-play .mission-stage .stage-hud .stage-action {
+    background: linear-gradient(180deg, transparent, rgba(90, 120, 205, 0.22) 0.6rem);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* Mobile: avoid a large-area blur. Drop backdrop-filter and lean on a slightly stronger solid tint instead. */
+@media (max-width: 600px) {
+  .mission-play .mission-stage .stage-hud {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background:
+      linear-gradient(180deg, rgba(18, 26, 66, 0.62), rgba(14, 22, 60, 0.7));
+    /* SD-11 11.6: lift the panel off the console so the console lip and instruments show below it, and a slightly lower default height. */
+    bottom: calc(max(env(safe-area-inset-bottom), 0px) + 9dvh);
+    max-height: 60dvh;
+  }
+}
+
+/* Fallback: no backdrop-filter -> a stronger solid-colour surface keeps contrast without pretending to blur. */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .mission-play .mission-stage .stage-hud {
+    background: linear-gradient(180deg, rgba(8, 12, 38, 0.86), rgba(5, 8, 28, 0.9));
+  }
+  .mission-play .mission-stage .stage-hud .decision-card { background: rgba(9, 13, 40, 0.86); }
+}
+
+/* Reduced motion / forced colours inherit the existing panorama.css rules; nothing animated is added here. */
+@media (forced-colors: active) {
+  .mission-play .mission-stage .stage-hud::before { display: none; }
+}

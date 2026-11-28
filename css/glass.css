@@ -66,3 +66,122 @@
 @media (prefers-reduced-motion: reduce) {
   .screen { animation: none; }
 }
+
+/* Mission play panel (task 4.12) */
+.mission-play {
+  display: grid;
+  gap: 0.85rem;
+  width: 100%;
+  min-width: 0;
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: rgba(18, 20, 64, 0.76);
+  border: 1px solid rgba(139, 222, 255, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(3, 7, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  overflow-wrap: anywhere;
+}
+
+.mission-play h2, .mission-play h3, .mission-play p, .mission-play ul { margin: 0; }
+.mission-play h3 { color: var(--blue); font-size: 1.1rem; }
+.mission-play p, .mission-play li { color: var(--text); }
+.mission-progress { color: var(--muted); font-size: 0.9rem; }
+
+.mission-options { display: grid; gap: 0.6rem; grid-template-columns: minmax(0, 1fr); }
+
+.mission-play button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.mission-options .option {
+  width: 100%;
+  min-height: 44px;
+  background: rgba(8, 11, 39, 0.6);
+  border: 1px solid rgba(139, 222, 255, 0.45);
+  color: var(--text);
+}
+
+.mission-options .option:hover:not(:disabled) { background: rgba(61, 169, 255, 0.18); }
+
+.mission-options .option.selected {
+  background: #123a6b;
+  border: 2px solid var(--turquoise);
+  box-shadow: 0 0 0 1px rgba(45, 226, 208, 0.4);
+}
+
+.mission-play button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+#confirm-decision, #advance-mission, #journal-offer {
+  justify-self: start;
+  background: linear-gradient(135deg, var(--blue), var(--turquoise));
+  border: 0;
+  color: #08102c;
+  font-weight: 750;
+}
+
+#confirm-decision:disabled, #advance-mission:disabled, #journal-offer:disabled {
+  background: rgba(183, 195, 229, 0.18);
+  color: var(--muted);
+  border: 1px solid rgba(183, 195, 229, 0.4);
+}
+
+.mission-play .submitted-status {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--turquoise);
+  background: rgba(45, 226, 208, 0.12);
+  font-weight: 650;
+}
+
+.mission-play .consequence {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--blue);
+  background: rgba(61, 169, 255, 0.12);
+}
+
+.ships-ai {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem 0.6rem 1.8rem !important;
+  border: 1px solid rgba(139, 125, 255, 0.5);
+  border-radius: 12px;
+  background: rgba(91, 77, 221, 0.18);
+}
+
+.mission-play [role="alert"] {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ff9a9a;
+  border-radius: 10px;
+  background: rgba(120, 20, 40, 0.55);
+  color: #ffe3e3;
+}
+
+.mission-play .ending-block, .mission-play h3 + p { overflow-wrap: anywhere; }
+
+@media (forced-colors: active) {
+  .mission-options .option.selected { outline: 3px solid Highlight; }
+}
+
+/* Adventure_Journal (task 4.13) */
+.adventure-journal { display: grid; gap: 0.75rem; overflow-wrap: anywhere; }
+.adventure-journal h2, .adventure-journal h3, .adventure-journal h4, .adventure-journal p, .adventure-journal ul { margin: 0; }
+.adventure-journal h3 { color: var(--blue); font-size: 1.1rem; }
+.adventure-journal p, .adventure-journal li { color: var(--text); }
+.adventure-journal ul { padding-left: 1.2rem; }
+.journal-mission {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--turquoise);
+  background: rgba(45, 226, 208, 0.08);
+}
+.adventure-journal .consequence {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--blue);
+  background: rgba(61, 169, 255, 0.12);
+}
+#close-journal { justify-self: start; min-height: 44px; }

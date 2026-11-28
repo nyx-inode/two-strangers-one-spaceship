@@ -1,0 +1,257 @@
+/* Full-viewport panoramic mission stage (task 9.3 follow-up, presentation only). Loaded last, after cinematic.css.
+   Layout: the room panel becomes a viewport-high hero. `.mission-play` is absolutely positioned inside it (no position:
+   fixed, so nothing leaks when the mission screen is left), `.bridge-viewport` fills it, the two seats sit in the upper
+   corners and the six regions (`.stage-hud`) form one translucent glass panel along the bottom.
+   Scope: stage rules sit under `.mission-play .mission-stage`; the few ancestor rules use :has(> .mission-play > .mission-stage)
+   so opening, lobby, journal and Ships Log screens keep their normal layout.
+   Layers (z-index inside the stage): window 0, top scrim 1, seats 2, HUD 3. The page header (room title, role, connection)
+   stays in the panel above the stage (z-index 4). Performance: one backdrop-filter (the HUD); no new animations.
+   Contrast: HUD scrim is 0.76 to 0.86 alpha over a dark base with a 14px backdrop blur (measured against the brightest blurred region of the painted ELYSIUM scene: body text 11:1 or better, accent headings 4.5:1 or better; see PROJECT_RECORD). */
+
+/* Ancestors: #app and the room panel drop their card look and the page becomes one viewport tall at the top. */
+body:has(.mission-play > .mission-stage) #app {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+}
+.glass-panel:has(> .mission-play > .mission-stage) {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 0 0.6rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(env(safe-area-inset-top), 0.4rem) calc(5.2rem + env(safe-area-inset-right)) 0 calc(5.2rem + env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow-wrap: anywhere;
+}
+/* Page header: compact centred strip over the panorama. The eyebrow is decorative and stays only for assistive tech. */
+.glass-panel:has(> .mission-play > .mission-stage) > :not(.mission-play):not(.inventory) {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  color: var(--text);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(2, 3, 16, 0.9), 0 0 8px rgba(2, 3, 16, 0.7);
+}
+.glass-panel:has(> .mission-play > .mission-stage) > .eyebrow {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.glass-panel:has(> .mission-play > .mission-stage) > h1 {
+  max-width: none;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-shadow: 0 1px 3px rgba(2, 3, 16, 0.9), 0 0 8px rgba(2, 3, 16, 0.7);
+}
+.glass-panel:has(> .mission-play > .mission-stage) > .connection-status { color: var(--text); }
+.glass-panel:has(> .mission-play > .mission-stage) > button { font-size: 0.85rem; padding: 0.3rem 0.8rem; background: rgba(5, 8, 32, 0.78); }
+/* The inventory stays reachable by scrolling the page below the first screen. */
+.glass-panel:has(> .mission-play > .mission-stage) > .inventory {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 100%;
+  margin: 100vh 0 1rem;
+  margin-top: 100dvh;
+  padding: 1rem;
+  border: 1px solid var(--cv-rim);
+  border-radius: 18px;
+  background: rgba(10, 12, 48, 0.88);
+}
+
+/* The hero: exactly one viewport high at the top of the page. */
+.glass-panel > .mission-play {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  display: block;
+  width: auto;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  font-size: var(--fs-body);
+}
+.mission-play .mission-stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  isolation: isolate;
+}
+/* Retire the 5B ceiling/edge bars and deck glow; the top pseudo-element becomes a dark scrim behind the header text. */
+.mission-play .mission-stage::after { display: none; }
+.mission-play .mission-stage::before {
+  z-index: 1;
+  inset: 0 0 auto 0;
+  height: 4.5rem;
+  background: linear-gradient(180deg, rgba(3, 5, 22, 0.78), rgba(3, 5, 22, 0.4) 55%, transparent);
+}
+
+/* Panorama: the window fills the stage. Frame, lintel and struts are hidden; a thin glass edge line remains. */
+.mission-play .mission-stage .stage-scene.bridge-window {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--cv-rim-soft);
+}
+.mission-play .mission-stage .bridge-window .bridge-frame-art { display: none; }
+/* Painted spaceship interior (js/art/cockpit_painter.js): transparent over the window, never intercepts the pointer. */
+.mission-play .mission-stage .bridge-window .bridge-cockpit { position: absolute; inset: 0; z-index: 3; display: block; width: 100%; height: 100%; pointer-events: none; }
+.mission-play .mission-stage .bridge-sheen { background: linear-gradient(115deg, rgba(255, 255, 255, 0.04) 0 14%, transparent 14% 100%); }
+/* Space view (missions 2-5): the stand-in scene art is a wide drawing; keep it low and let the live backdrop show above it. */
+.bridge-viewport[data-view="space"] > .stage-scene-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Seats: Captain top-left, Co-Pilot top-right, compact. The Ship AI hologram is decorative and would collide with the header. */
+.mission-play .mission-stage .stage-seats {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0 max(env(safe-area-inset-right), 0.6rem) 0 max(env(safe-area-inset-left), 0.6rem);
+  pointer-events: none;
+}
+.mission-play .mission-stage .stage-seats::after { display: none; }
+.mission-play .mission-stage .stage-seat.seat-ship-ai { display: none; }
+.mission-play .mission-stage .stage-seat.avatar-seat {
+  min-width: 0;
+  margin: 0.5rem 0 0.5rem;
+  padding: 0.15rem 0.3rem;
+  gap: 0.05rem;
+}
+.mission-play .mission-stage .stage-seat.avatar-seat .avatar-frame { width: 2.8rem; height: 2.8rem; }
+.mission-play .mission-stage .stage-seat.avatar-seat .seat-name { font-size: 0.7rem; }
+.mission-play .mission-stage .stage-seat.avatar-seat .seat-badge { font-size: 0.65rem; padding: 0 0.4rem; }
+.mission-play .mission-stage .stage-seat.avatar-seat::before { background: linear-gradient(180deg, color-mix(in srgb, var(--role) 22%, #070a2a), rgba(5, 8, 32, 0.78) 70%); }
+@media (min-width: 520px) {
+  .glass-panel:has(> .mission-play > .mission-stage) { padding-left: calc(7rem + env(safe-area-inset-left)); padding-right: calc(7rem + env(safe-area-inset-right)); }
+  .glass-panel:has(> .mission-play > .mission-stage) > :not(.mission-play):not(.inventory), .glass-panel:has(> .mission-play > .mission-stage) > h1 { font-size: 0.85rem; }
+  .mission-play .mission-stage .stage-seat.avatar-seat .avatar-frame { width: 3.6rem; height: 3.6rem; }
+  .mission-play .mission-stage .stage-seat.avatar-seat .seat-name { font-size: 0.8rem; }
+}
+
+/* Lower HUD: one translucent glass panel holding banner, caption, cards, result, action and status. */
+.mission-play .mission-stage .stage-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.5rem;
+  width: min(100% - 1rem, 72rem);
+  max-height: 68vh;
+  max-height: 68dvh;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  border: 1px solid color-mix(in srgb, var(--stage-accent) 40%, var(--cv-rim));
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, rgba(5, 8, 32, 0.76), rgba(5, 8, 32, 0.8) 45%, rgba(4, 6, 26, 0.86));
+  box-shadow: 0 0 1.6rem color-mix(in srgb, var(--stage-accent) 24%, transparent), 0 -0.5rem 2rem rgba(2, 3, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(var(--cv-blur-2)) saturate(1.2);
+  backdrop-filter: blur(var(--cv-blur-2)) saturate(1.2);
+}
+.mission-play .mission-stage .stage-hud > * { grid-column: 1 / -1; min-width: 0; }
+/* Regions lose their own 5B panels inside the HUD (no nested boxes). */
+.mission-play .mission-stage .stage-hud .stage-banner,
+.mission-play .mission-stage .stage-hud .stage-caption,
+.mission-play .mission-stage .stage-hud .stage-status {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.mission-play .mission-stage .stage-hud .stage-banner { gap: 0.2rem 0.8rem; }
+.mission-play .mission-stage .stage-hud .stage-banner h2 { font-size: clamp(1.1rem, 4vw, 1.45rem); }
+.mission-play .mission-stage .stage-hud .stage-caption .mission-intro { color: var(--text); font-size: 0.92rem; line-height: 1.4; }
+.mission-play .mission-stage .stage-hud .stage-status p { padding-top: 0.15rem; padding-bottom: 0.15rem; }
+.mission-play .mission-stage .stage-hud .decision-card { min-height: 6.5rem; scroll-margin: 0.5rem 0 5rem; }
+.mission-play .mission-stage .stage-hud .terminal,
+.mission-play .mission-stage .stage-hud .terminal-btn { scroll-margin: 0.5rem 0 5rem; }
+/* Primary action stays reachable while the panel scrolls (sticky inside the panel only). */
+.mission-play .mission-stage .stage-hud .stage-action {
+  padding: 0.25rem 0 0.6rem;
+}
+@media (max-width: 719px) {
+  .mission-play .mission-stage .stage-hud .stage-action {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding-top: 0.6rem;
+    background: linear-gradient(180deg, transparent, rgb(4, 6, 26) 0.6rem);
+  }
+}
+.mission-play .mission-stage .stage-hud .stage-status { padding-bottom: 0.6rem; }
+.mission-play .mission-stage .stage-hud .stage-status:empty { padding: 0; }
+.mission-play .mission-stage .stage-hud .stage-hint { color: var(--text); }
+
+@media (min-width: 720px) {
+  .mission-play .mission-stage .stage-hud {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    width: min(100% - 2rem, 72rem);
+    max-height: 50vh;
+    max-height: 50dvh;
+    padding: 0.9rem 1rem 0;
+    gap: 0.6rem 1rem;
+  }
+  .mission-play .mission-stage .stage-hud .stage-banner { grid-column: 1; grid-row: 1; align-self: start; }
+  .mission-play .mission-stage .stage-hud .stage-caption { grid-column: 2; grid-row: 1; }
+  .mission-play .mission-stage .stage-hud .decision-card { min-height: 6.5rem; }
+}
+@media (min-width: 720px) and (max-height: 640px) {
+  .mission-play .mission-stage .stage-hud { max-height: 62vh; max-height: 62dvh; }
+}
+@media (min-width: 900px) {
+  .mission-play .mission-stage .stage-hud .stage-hint { text-align: center; }
+}
+@media (max-width: 519px) {
+  .mission-play .mission-stage .stage-hud .stage-action button { width: 100%; }
+}
+@media (forced-colors: active) {
+  .mission-play .mission-stage .stage-hud { border-color: CanvasText; background: Canvas; }
+  .mission-play .mission-stage .stage-hud .stage-action { background: Canvas; }
+  .mission-play .mission-stage::before { display: none; }
+}

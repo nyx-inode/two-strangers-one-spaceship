@@ -1,0 +1,92 @@
+/* Illustrated decision cards (Phase B step 2). No inline styles; the only custom property set from JS is --idle-delay. */
+.mission-play .mission-intro { font-size: 0.95rem; line-height: 1.4; color: var(--muted); }
+.mission-options.card-grid, .card-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.card-table-title { grid-column: 1 / -1; }
+.decision-card {
+  --card-accent: var(--stage-accent, var(--turquoise));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 7.5rem;
+  padding: 1.4rem 0.4rem 0.5rem;
+  border: 1px solid var(--card-accent);
+  border-radius: var(--radius-md);
+  background: rgba(8, 11, 39, 0.65);
+  color: var(--text);
+  text-align: center;
+  transition: transform var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out);
+}
+.accent-amber { --card-accent: #ffb347; }
+.accent-blue { --card-accent: #3da9ff; }
+.accent-coral { --card-accent: #ff6a3d; }
+.accent-pink { --card-accent: #ff7ad9; }
+.accent-teal { --card-accent: #2de2d0; }
+.accent-violet { --card-accent: #a98bff; }
+.accent-neutral { --card-accent: #b7c3e5; }
+.mission-options .decision-card { width: 100%; text-align: center; }
+.mission-options .decision-card:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); border-color: var(--card-accent); }
+.card-art { display: block; width: 3.6rem; height: 3.6rem; }
+.card-icon { display: block; width: 100%; height: 100%; overflow: visible; }
+.card-label { font-size: 0.85rem; font-weight: 650; line-height: 1.2; overflow-wrap: break-word; }
+.card-number, .card-badge {
+  position: absolute;
+  top: 0.35rem;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3rem;
+  text-align: center;
+}
+.card-number { left: 0.35rem; background: var(--card-accent); color: #08102c; }
+.card-badge { right: 0.35rem; background: #fff; color: #08102c; }
+.card-caption { position: absolute; top: 0.3rem; left: 0.5rem; font-size: 0.75rem; font-weight: 700; color: var(--card-accent); }
+/* Selected: raised, thick double border, check badge (a real element, not colour alone). */
+.mission-options .decision-card.selected {
+  transform: translateY(-4px);
+  border: 3px double var(--card-accent);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 14px rgba(3, 7, 28, 0.55);
+}
+.decision-card:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.decision-card.face-up { border-width: 2px; }
+.decision-card.locked { border-style: solid; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15); }
+.decision-card.face-down { border-style: dashed; background: rgba(183, 195, 229, 0.08); }
+.card-back { width: 3.6rem; height: 3.6rem; line-height: 3.6rem; font-size: 2.4rem; font-weight: 800; color: var(--muted); }
+.face-down .card-label { color: var(--muted); }
+/* Idle motion: classes only, different per icon, offset by --idle-delay. */
+.card-icon { animation-duration: 3.2s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-delay: var(--idle-delay, 0s); }
+.idle-bob { animation-name: idle-bob; }
+.idle-wiggle { animation-name: idle-wiggle; animation-duration: 2.6s; }
+.idle-sway { animation-name: idle-sway; animation-duration: 3.8s; }
+.idle-pulse { animation-name: idle-pulse; animation-duration: 2.8s; }
+.idle-float { animation-name: idle-float; animation-duration: 4s; }
+.idle-tilt { animation-name: idle-tilt; animation-duration: 3.4s; }
+@keyframes idle-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes idle-wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes idle-sway { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+@keyframes idle-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes idle-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, -3px); } }
+@keyframes idle-tilt { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg) translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) {
+  .card-icon { animation: none !important; }
+  .decision-card { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .mission-options .decision-card.selected { outline: 3px solid Highlight; }
+}
+@media (min-width: 520px) {
+  .decision-card { min-height: 9rem; }
+  .card-art { width: 4.6rem; height: 4.6rem; }
+  .card-label { font-size: 0.95rem; }
+}

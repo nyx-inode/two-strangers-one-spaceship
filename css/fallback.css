@@ -1,12 +1,29 @@
+/* WebGL-off fallback: layered CSS deep space. Background layers are static; two pseudo-elements add slow
+   transform and opacity drift (disabled under reduced motion). */
 #scene-root.fallback-active {
   background:
     radial-gradient(circle at 72% 28%, rgba(45, 226, 208, 0.22) 0 1px, transparent 2px),
     radial-gradient(circle at 18% 68%, rgba(61, 169, 255, 0.24) 0 1px, transparent 2px),
+    radial-gradient(circle at 44% 12%, rgba(255, 255, 255, 0.3) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 18% 30%, rgba(45, 226, 208, 0.16), transparent 46%),
+    radial-gradient(ellipse at 82% 80%, rgba(214, 90, 230, 0.14), transparent 44%),
     radial-gradient(ellipse at 78% 48%, rgba(91, 77, 221, 0.36), transparent 48%),
-    linear-gradient(145deg, #080b27 0%, #171044 55%, #0b1030 100%);
-  background-size: 180px 180px, 240px 240px, auto, auto;
+    linear-gradient(145deg, #05071c 0%, #171044 55%, #0b1030 100%);
+  background-size: 130px 130px, 240px 240px, 310px 310px, auto, auto, auto, auto;
 }
-
+/* Near star layer: larger, brighter stars that drift and twinkle. */
+#scene-root.fallback-active::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 240, 220, 0.85) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 80% 70%, rgba(185, 232, 255, 0.8) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 55% 85%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2.5px);
+  background-size: 360px 360px, 440px 440px, 280px 280px;
+  opacity: 0.75;
+  animation: fallback-drift 120s linear infinite alternate, fallback-twinkle 6s ease-in-out infinite alternate;
+}
 #scene-root.fallback-active::after {
   content: '';
   position: absolute;
@@ -16,14 +33,24 @@
   top: 22%;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #a9f9ed 0 3%, #3da9ff 22%, #5b4ddd 63%, #191043 100%);
-  box-shadow: 0 0 5rem rgba(45, 226, 208, 0.18);
-  opacity: 0.78;
+  box-shadow: 0 0 5rem rgba(45, 226, 208, 0.22), inset -1.2rem -1rem 2.4rem rgba(5, 7, 28, 0.55), inset 0.4rem 0.4rem 1rem rgba(169, 249, 237, 0.2);
+  opacity: 0.8;
 }
-
+@keyframes fallback-drift {
+  from { transform: translate3d(-1.5%, -1%, 0); }
+  to { transform: translate3d(1.5%, 1%, 0); }
+}
+@keyframes fallback-twinkle {
+  from { opacity: 0.5; }
+  to { opacity: 0.85; }
+}
 @media (max-width: 600px) {
   #scene-root.fallback-active::after {
     right: -2rem;
     top: 13%;
     opacity: 0.45;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene-root.fallback-active::before { animation: none; opacity: 0.7; }
 }

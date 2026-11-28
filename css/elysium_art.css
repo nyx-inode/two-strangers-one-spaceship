@@ -1,0 +1,195 @@
+/* PROP-02 raster artwork prototype (assets/elysium/, js/elysium_assets.js). data-paint="art". Base and overlays share one box and
+   object-position so they stay aligned. Overlays are derived from the master (no true depth). Motion: transform and opacity only. */
+.viewport-world[data-paint="art"] { background: linear-gradient(180deg, #060720, #2f1d78 45%, #d85d7e 80%); overflow: hidden; }
+.viewport-world[data-paint="art"] .elys-layer { inset: 0; }
+.elys-art-base picture { display: block; width: 100%; height: 100%; }
+.elys-art-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; user-select: none; animation: elys-art-in 0.9s ease-out both; }
+.elys-art-mist { inset: 0 -3%; animation: elys-mist 60s ease-in-out infinite alternate; opacity: 0.8; }
+.viewport-world[data-paint="art"] .elys-art-mist { inset: 0 -3%; }
+.elys-art-glow { animation: elys-pulse 6s ease-in-out infinite alternate; }
+.elys-art-foreground { transform-origin: 50% 100%; animation: elys-art-sway 18s ease-in-out infinite alternate; }
+@keyframes elys-art-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes elys-art-sway { from { transform: scale(1); } to { transform: scale(1.008); } }
+@media (max-width: 600px) {
+  .elys-art-wide { display: none; }
+  .elys-art-img { object-position: 50% 30%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport-world[data-paint="art"] .elys-layer, .elys-art-img { animation: none !important; }
+}
+
+/* ---- PROP-02 living world (Stage 1) and cinematic journey (Stage 2). Transform and opacity only. ---- */
+/* Art frame: reproduces the base image's cover placement (object-position 50% 35%) so waterfall boxes are percentages of the
+   1881x836 master. Needs container query units; without them the water effect is simply not shown. Desktop and tablet only:
+   the mobile crop is a different region of the master and has no measured waterfall boxes. */
+.elys-art-base { container-type: size; }
+.elys-wf-frame {
+  position: absolute;
+  width: max(100cqw, calc(100cqh * 2.25));
+  height: max(100cqh, calc(100cqw * 0.444444));
+  left: calc((100cqw - max(100cqw, calc(100cqh * 2.25))) * 0.5);
+  top: calc((100cqh - max(100cqh, calc(100cqw * 0.444444))) * 0.35);
+  pointer-events: none;
+}
+.elys-wf { position: absolute; display: block; }
+.elys-wf-strip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+.elys-wf-flow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 200%;
+  opacity: 0.4;
+  background-repeat: repeat-y;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(226, 250, 255, 0.55) 38%, rgba(160, 225, 255, 0.2) 62%, transparent 100%),
+    linear-gradient(172deg, transparent 0%, rgba(190, 240, 255, 0.4) 30%, transparent 55%, rgba(210, 245, 255, 0.35) 80%, transparent 100%);
+  background-size: 100% 25%, 100% 12.5%;
+  background-position: 0 0, 0 40%;
+  animation: elys-wf-fall 3.6s linear infinite;
+}
+.elys-wf-spray {
+  position: absolute;
+  left: -70%;
+  right: -70%;
+  bottom: -14%;
+  height: 46%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(214, 244, 255, 0.55), rgba(170, 220, 255, 0.18) 45%, transparent 72%);
+  opacity: 0.4;
+  transform-origin: 50% 100%;
+  animation: elys-spray 5.2s ease-in-out infinite alternate;
+}
+.elys-wf-1 { left: 69.01%; top: 56.22%; width: 1.81%; height: 13.16%; }
+.elys-wf-1 .elys-wf-flow { animation-duration: 3.4s; animation-delay: -1.26s; }
+.elys-wf-1 .elys-wf-spray { animation-delay: -1.3s; }
+.elys-wf-2 { left: 62.47%; top: 59.81%; width: 2.45%; height: 8.61%; }
+.elys-wf-2 .elys-wf-flow { animation-duration: 4.1s; animation-delay: -1.52s; }
+.elys-wf-2 .elys-wf-spray { animation-delay: -2.6s; }
+.elys-wf-3 { left: 59.97%; top: 61%; width: 2.02%; height: 5.26%; }
+.elys-wf-3 .elys-wf-flow { animation-duration: 3.8s; animation-delay: -1.41s; }
+.elys-wf-3 .elys-wf-spray { animation-delay: -3.9s; }
+.elys-wf-4 { left: 76.56%; top: 53.83%; width: 1.91%; height: 11.48%; }
+.elys-wf-4 .elys-wf-flow { animation-duration: 3.6s; animation-delay: -1.33s; }
+.elys-wf-4 .elys-wf-spray { animation-delay: -5.2s; }
+.elys-wf-5 { left: 78.95%; top: 53.83%; width: 0.85%; height: 9.81%; }
+.elys-wf-5 .elys-wf-flow { animation-duration: 4.4s; animation-delay: -1.63s; }
+.elys-wf-5 .elys-wf-spray { animation-delay: -6.5s; }
+@keyframes elys-wf-fall { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes elys-spray { from { opacity: 0.3; transform: scale(0.92); } to { opacity: 0.75; transform: scale(1.12); } }
+@supports not (width: 1cqw) { .elys-wf-frame { display: none; } }
+
+/* Planet ambient glow (A3): a localised, extremely slow luminosity drift over the planet region of the master. It does NOT
+   rotate the disc. The overlay is additive teal/violet light masked to a soft ellipse, so cliffs, trees and sky never move.
+   True surface/cloud rotation would need an isolated planet asset (see PROJECT_RECORD). */
+.elys-planet-glow {
+  position: absolute;
+  left: 78.15%;
+  top: 6.58%;
+  width: 15.95%;
+  height: 32.3%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 42% 46%, rgba(169, 139, 255, 0.22), transparent 58%),
+    radial-gradient(ellipse at 60% 60%, rgba(45, 226, 208, 0.16), transparent 62%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 55%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 55%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+  animation: elys-planet 48s ease-in-out infinite alternate;
+}
+@keyframes elys-planet {
+  from { opacity: 0.4; transform: translateX(-0.3%); }
+  to { opacity: 0.72; transform: translateX(0.3%); }
+}
+
+/* Spores: one small canvas painted by js/spore_ui.js (a single shared loop). */
+.elys-art-spores { inset: 0; }
+.elys-spore-canvas { display: block; width: 100%; height: 100%; }
+/* Journey camera. The stage carries data-vp (resting viewpoint, mission number) and, while flying, data-vp-from and
+   data-journey="flying". Each layer applies its own multipliers (kx, ks); scale never drops below 1 so no edge shows. */
+.mission-stage { --vp-x: 0%; --vp-s: 1; --from-x: 0%; --from-s: 1; }
+.mission-stage[data-vp="1"] { --vp-x: 0%; --vp-s: 1; }
+.mission-stage[data-vp="2"] { --vp-x: -1.2%; --vp-s: 1.05; }
+.mission-stage[data-vp="3"] { --vp-x: 1.4%; --vp-s: 1.1; }
+.mission-stage[data-vp="4"] { --vp-x: -1.6%; --vp-s: 1.15; }
+.mission-stage[data-vp="5"] { --vp-x: 1.2%; --vp-s: 1.2; }
+.mission-stage[data-vp-from="1"] { --from-x: 0%; --from-s: 1; }
+.mission-stage[data-vp-from="2"] { --from-x: -1.2%; --from-s: 1.05; }
+.mission-stage[data-vp-from="3"] { --from-x: 1.4%; --from-s: 1.1; }
+.mission-stage[data-vp-from="4"] { --from-x: -1.6%; --from-s: 1.15; }
+.mission-stage[data-vp-from="5"] { --from-x: 1.2%; --from-s: 1.2; }
+.elys-art-base .elys-cam { --kx: 0.35; --ks: 0.5; }
+.elys-art-mist .elys-art-img { --kx: 0.8; --ks: 1; }
+.elys-art-glow .elys-art-img { --kx: 1; --ks: 1.2; }
+.elys-art-foreground .elys-art-img { --kx: 2; --ks: 1.8; }
+.elys-cam { position: absolute; inset: 0; }
+.elys-cam, .elys-art-mist .elys-art-img, .elys-art-glow .elys-art-img, .elys-art-foreground .elys-art-img {
+  transform-origin: 50% 55%;
+  transform: translateX(calc(var(--vp-x) * var(--kx))) scale(calc(1 + (var(--vp-s) - 1) * var(--ks)));
+}
+.mission-stage[data-journey="flying"] .elys-cam {
+  animation: elys-fly 6.2s cubic-bezier(0.4, 0.05, 0.15, 1) both;
+}
+.mission-stage[data-journey="flying"] .elys-art-mist .elys-art-img,
+.mission-stage[data-journey="flying"] .elys-art-glow .elys-art-img,
+.mission-stage[data-journey="flying"] .elys-art-foreground .elys-art-img {
+  animation: elys-art-in 0.9s ease-out both, elys-fly 6.2s cubic-bezier(0.4, 0.05, 0.15, 1) both;
+}
+@keyframes elys-fly {
+  /* Dolly: push in past the resting scale mid-flight (nearer layers more, via --ks), then settle as the ship decelerates. */
+  45% { transform: translateX(calc((var(--from-x) + var(--vp-x)) * 0.5 * var(--kx))) scale(calc(1 + (var(--vp-s) - 1) * var(--ks) + 0.09 * var(--ks))) rotate(-0.5deg); }
+  from { transform: translateX(calc(var(--from-x) * var(--kx))) scale(calc(1 + (var(--from-s) - 1) * var(--ks))); }
+  to { transform: translateX(calc(var(--vp-x) * var(--kx))) scale(calc(1 + (var(--vp-s) - 1) * var(--ks))); }
+}
+.elys-art-mist { transition: opacity 1s ease; }
+.mission-stage[data-journey="flying"] .elys-art-mist { opacity: 1; }
+/* HUD: tucked away while departing or flying, restored with a fade. Seats (Captain and Co-Pilot) stay readable. */
+.mission-play .mission-stage .stage-hud {
+  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0s linear 0s;
+}
+.mission-play .mission-stage[data-journey="departing"] .stage-hud {
+  opacity: 0;
+  transform: translateY(0.6rem);
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+  visibility: hidden;
+}
+.mission-play .mission-stage[data-journey="flying"] .stage-hud {
+  opacity: 0;
+  transform: translateY(0.6rem);
+  pointer-events: none;
+  visibility: hidden;
+  transition: none;
+}
+.journey-skip {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.2rem, env(safe-area-inset-bottom));
+  z-index: 5;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1.2rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(3, 5, 22, 0.55);
+  color: var(--text, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+.journey-skip:focus-visible { outline: 2px solid #2de2d0; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .elys-wf-frame { display: none; }
+}
+/* Reduced motion: still world, no water, no spores, no flight (the controller does not start one either). */
+@media (prefers-reduced-motion: reduce) {
+  .elys-wf-frame, .elys-spore-canvas, .elys-planet-glow { display: none; }
+  .elys-cam, .elys-art-mist .elys-art-img, .elys-art-glow .elys-art-img, .elys-art-foreground .elys-art-img { animation: none !important; }
+  .mission-play .mission-stage .stage-hud { transition: none; }
+}

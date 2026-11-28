@@ -1,0 +1,63 @@
+{
+  "status": "concept scene plates; not final production backgrounds",
+  "note": "All plates are exterior-only, extracted from generated five-view concept collage. No actual planet surface rotation or waterfall deformation is baked into images. The demo adds camera movement and particles. Existing original arrival panorama remains preferred for production.",
+  "scenes": [
+    {
+      "id": "01_arrival_valley",
+      "file": "01_arrival_valley.webp",
+      "recommended_role": "arrival reference"
+    },
+    {
+      "id": "02_waterfall_approach",
+      "file": "02_waterfall_approach.webp",
+      "recommended_role": "waterfall approach"
+    },
+    {
+      "id": "03_ancient_treeline",
+      "file": "03_ancient_treeline.webp",
+      "recommended_role": "ancient treeline"
+    },
+    {
+      "id": "04_planet_vista",
+      "file": "04_planet_vista.webp",
+      "recommended_role": "planet vista"
+    },
+    {
+      "id": "05_deep_forest_sanctuary",
+      "file": "05_deep_forest_sanctuary.webp",
+      "recommended_role": "deep forest sanctuary"
+    }
+  ],
+  "motion_layers": {
+    "status": "transparent prototype overlay assets; separate source plate cleanup and per-scene alignment required",
+    "planet": {
+      "sphere": "layers/planet_sphere.webp",
+      "rings": "layers/planet_rings.webp",
+      "clouds": "layers/planet_cloud_bands.png",
+      "technique": "cloud texture scroll masked to sphere, fixed rings; demo uses blend/clip"
+    },
+    "waterfalls": [
+      {
+        "sprite": "layers/waterfall_01.webp",
+        "motion_texture": "layers/water_motion_01.png"
+      },
+      {
+        "sprite": "layers/waterfall_02.webp",
+        "motion_texture": "layers/water_motion_02.png"
+      },
+      {
+        "sprite": "layers/waterfall_03.webp",
+        "motion_texture": "layers/water_motion_03.png"
+      },
+      {
+        "sprite": "layers/waterfall_04.webp",
+        "motion_texture": "layers/water_motion_04.png"
+      },
+      {
+        "sprite": "layers/waterfall_05.webp",
+        "motion_texture": "layers/water_motion_05.png"
+      }
+    ],
+    "preview": "motion_preview.html"
+  }
+}

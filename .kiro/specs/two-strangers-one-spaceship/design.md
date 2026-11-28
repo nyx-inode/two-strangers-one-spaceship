@@ -1,5 +1,33 @@
 # Design Document
 
+## Implementation status
+
+Snapshot of what exists. Evidence and history: [docs/PROJECT_RECORD.md](../../../docs/PROJECT_RECORD.md). "Not verified live" means no run against a live database or in a real browser has been recorded.
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Static app, session, router, scene and fallback (M1, M2) | Implemented | Milestone checkpoints complete; M2 browser checks passed by the user |
+| SQL schema, RLS, RPCs, seed (`sql/*.sql`) | Implemented, not verified live | Verified by reading only; Layer A against a database has not run (checkpoint 3.10 not passed) |
+| `api.js`, `state.js`, `sync.js`, lobby screens | Implemented, not verified live | Unit tests only |
+| Content, Ships_AI, journal, Ships_Log, inside jokes, inventory, mission flow | Implemented, not verified live | Unit and property tests pass; two-browser run Not Tested (checkpoint 4.15 not passed) |
+| Per-mission palettes (Req 2.9, tagged P1) | Implemented | `setMissionPalette` and five themes |
+| Visual redesign Phases A-B (SD-06): tokens, themes, svg, keyed mount, cards, avatars, stage | Implemented, browser Not Tested | See `.kiro/steering/visual-design.md` |
+| Redesign Phases C-F | Planned | tasks.md 8.2.2 to 8.2.5 |
+| Layer B (`tests/db/`), attack scripts (`tests/attack/`), release checklist, deploy script, smoke test | Planned | Milestones 5 and 6 |
+| P1 features (alien, secret messages, Easter eggs, export, `sql/p1_features.sql`, `js/p1/`) | Planned | Gate 7.1 not passed |
+
+### Divergences from this document (verified against the code)
+- `join_room` rechecks the invite hash after locking the room, so a token invalidated by a concurrent `regenerate_invite` cannot claim the seat (`sql/03_rpc.sql`, `join_room`).
+- A repeat `submit_decision` returns the stored choice with `already_locked` even after the room is `completed`; new writes still need an `active` room (`sql/03_rpc.sql`, `submit_decision`).
+- The "Budget position" table in the Credit Plan section is the SD-01 baseline and is historical. Current credit position and the SD-06/SD-07 cap question are in the project record.
+- `js/content/endings.js` mirrors `compute_ending`, but no test compares the SQL function with the JS one. Property 2 compares only the JS outcome table with `sql/seed_outcomes.sql`.
+
+### Documentation gaps
+- No Layer B test plan (`tests/db/` cases are listed only in tasks.md 5.1).
+- No acceptance criteria for collectible illustrations beyond tasks.md 8.2.3.
+- No SQL-versus-JS test plan for `compute_ending`.
+- No written spec for the visual redesign phases other than steering and tasks.md.
+
 ## Overview
 
 **TWO STRANGERS, ONE SPACESHIP** is a static website (HTML, CSS, vanilla JavaScript ES modules, Three.js) that talks to one Supabase project. Two players on different devices share a private Room, secretly pick one of four Decisions per Mission, and see both choices revealed together. Five Missions, then an Adventure_Journal.
@@ -64,6 +92,7 @@ css/
   base.css              palette, typography, focus styles, 44px controls
   glass.css             glassmorphism panels, transitions (<= 1 s)
   fallback.css          Fallback_Presentation (static gradient scene)
+  theme.css, cards.css, avatars.css, stage.css   (added, SD-06) tokens and mission themes, decision cards, avatar seats, stage layout
 js/
   main.js               boot, router (hash based), screen switching
   api.js                supabase client, rpc wrappers, error mapping
@@ -107,6 +136,22 @@ tests/                  dev only
   attack/               two-session attack script
 docs/SETUP.md           Supabase and GitHub Pages steps (Req 13.6)
 ```
+
+### File structure: additions and differences in the actual repository
+The tree above is the original plan. Actual additions (no build step; ES modules only):
+- Pure view-models (no DOM): `js/mission_view.js`, `js/card_view.js`, `js/stage_view.js`, `js/log_view.js`, `js/journal.js`, `js/theme.js`, `js/validate.js`, `js/avatar_view.js`.
+- Thin DOM layer: `js/render.js` (`el`, `clear`, `on`, `mount`), `js/dom_update.js` (`reconcileChildren`), `js/svg.js` (allow-listed SVG builder), `js/card_ui.js`, `js/stage_ui.js`.
+- Art: `js/art/avatars.js`, `js/art/card_icons.js`, `js/art/stage_scene.js`. Content: `js/content/cards.js`.
+- `js/journal.js` and `js/validate.js` sit directly under `js/` as planned.
+- Tests: `tests/unit/` (including `fake-dom.js`, an in-test DOM fake; no jsdom) and `tests/sql/basic.test.js` (Layer A). `tests/db/` (Layer B) and `tests/attack/` are planned, not written.
+- Not yet present: `js/p1/`, `sql/p1_features.sql`, `docs/RELEASE_CHECKLIST.md`, `scripts/deploy.md`, `tests/smoke.mjs`.
+
+### Render and mount rules (as implemented)
+- `mount(root, ...children)` in `js/render.js` reconciles the live tree against a freshly built one and does not clear it. Nodes match by `id`, else by position among id-less siblings, and must share tag, namespace, `id` and `aria-labelledby`.
+- Attach handlers with `on(node, type, fn)` and read `event.currentTarget`. Never capture the node itself (it may be the discarded twin) and never call `addEventListener` directly on a re-rendered node.
+- Give elements stable ids so focus, caret and listeners survive a re-render. Build text with `textContent`; no HTML strings. Positional matching of id-less siblings can rewrite text instead of moving nodes when a list changes length.
+- `reconcileChildren` in `js/dom_update.js` is a keyed helper kept and tested; `main.js` no longer uses it.
+- Redesign direction: SD-06 in the project record and `.kiro/steering/visual-design.md`.
 
 ## Identity, Sessions and Invitations
 

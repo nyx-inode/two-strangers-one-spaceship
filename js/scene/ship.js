@@ -26,6 +26,10 @@ export function createShip(THREE) {
     ship.add(wing);
   }
 
+  // Faint rim glow so the hull reads against dark space.
+  const rim = new THREE.PointLight(0x2de2d0, 0.7, 4);
+  rim.position.set(0.4, 0.9, -0.9);
+  ship.add(rim);
   const engine = new THREE.PointLight(0x3da9ff, 1.5, 3.5);
   engine.position.set(-1.05, 0, 0);
   ship.add(engine);

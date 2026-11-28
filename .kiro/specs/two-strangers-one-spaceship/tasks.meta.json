@@ -1,0 +1,769 @@
+{
+  "pbtResults": {
+    "4.4 Write property test for ending totality and determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1795253749491
+    },
+    "4.2 Write property test for outcome lookup totality": {
+      "status": "passed",
+      "lastRunTimestamp": 1795253752411
+    },
+    "4.9 Write property test for recurring-joke trigger": {
+      "status": "passed",
+      "lastRunTimestamp": 1795253907280
+    },
+    "4.6 Write property test for Ships_AI determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1795253922614
+    },
+    "4.8 Write property test for current and earlier references": {
+      "status": "failed",
+      "failingExample": "Counterexample: [[{\"missionNumber\":1,\"captainChoice\":0,\"copilotChoice\":0,\"outcomeCategory\":\"chaos\",\"collectibleCode\":\"broken_navigation\",\"revealed\":true},{\"missionNumber\":2,\"captainChoice\":0,\"copilotChoice\":0,\"outcomeCategory\":\"standoff\",\"collectibleCode\":\"alien_souvenir\",\"revealed\":true}]] (fast-check seed 5048, path 0:1:1)",
+      "lastRunTimestamp": 1795253937914
+    },
+    "4.7 Write property test for no template repeats": {
+      "status": "passed",
+      "lastRunTimestamp": 1795253988079
+    },
+    "4.11 Write property test for Inside_Joke validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1795255575192
+    }
+  },
+  "executionHistory": {
+    "1.1 Scaffold the static app, config and core modules": [
+      {
+        "executionId": "7627e638-827c-4886-8214-7b56979d5672",
+        "chatSessionId": "sess_719bd520-066f-4768-98aa-050929491b33",
+        "timestamp": 1795238808145
+      },
+      {
+        "executionId": "7627e638-827c-4886-8214-7b56979d5672",
+        "chatSessionId": "sess_719bd520-066f-4768-98aa-050929491b33",
+        "timestamp": 1795239089915
+      }
+    ],
+    "1.0 Milestone start record": [
+      {
+        "executionId": "7dde8152-584a-4492-a711-b45517c6ed0f",
+        "chatSessionId": "sess_719bd520-066f-4768-98aa-050929491b33",
+        "timestamp": 1795239220712
+      },
+      {
+        "executionId": "7dde8152-584a-4492-a711-b45517c6ed0f",
+        "chatSessionId": "sess_719bd520-066f-4768-98aa-050929491b33",
+        "timestamp": 1795239223695
+      }
+    ],
+    "1.3 Draft `docs/SETUP.md`": [
+      {
+        "executionId": "2746b499-8234-46dd-8ed3-2fd33274f642",
+        "chatSessionId": "sess_7e40d96e-a09f-4d34-a89d-632fed50c0d1",
+        "timestamp": 1795239532729
+      },
+      {
+        "executionId": "2746b499-8234-46dd-8ed3-2fd33274f642",
+        "chatSessionId": "sess_7e40d96e-a09f-4d34-a89d-632fed50c0d1",
+        "timestamp": 1795239631525
+      }
+    ],
+    "1.4 Checkpoint - Milestone 1 review": [
+      {
+        "executionId": "67ca5670-6f3d-4147-81f8-8fb188e20f7f",
+        "chatSessionId": "sess_117161fd-8684-42cd-9101-8bb5c65f7445",
+        "timestamp": 1795239806133
+      },
+      {
+        "executionId": "67ca5670-6f3d-4147-81f8-8fb188e20f7f",
+        "chatSessionId": "sess_117161fd-8684-42cd-9101-8bb5c65f7445",
+        "timestamp": 1795240042293
+      }
+    ],
+    "1. Milestone 1: Project foundation (ceiling 14.00 credits)": [
+      {
+        "executionId": "67ca5670-6f3d-4147-81f8-8fb188e20f7f",
+        "chatSessionId": "sess_117161fd-8684-42cd-9101-8bb5c65f7445",
+        "timestamp": 1795240042339
+      }
+    ],
+    "2. Milestone 2: Visual environment (ceiling 26.00 credits)": [
+      {
+        "executionId": "90398d9c-bd12-4e7c-8be7-6bccf7669295",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795240131544
+      },
+      {
+        "executionId": "90398d9c-bd12-4e7c-8be7-6bccf7669295",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795241443830
+      }
+    ],
+    "2.0 Milestone start record": [
+      {
+        "executionId": "19c7e935-fc1c-459c-8009-a08927cc6346",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795241901852
+      }
+    ],
+    "2.1 Build the Three.js scene modules (reduced scope)": [
+      {
+        "executionId": "19c7e935-fc1c-459c-8009-a08927cc6346",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795241905681
+      }
+    ],
+    "2.2 Build glassmorphism styling, fallback and opening screen": [
+      {
+        "executionId": "19c7e935-fc1c-459c-8009-a08927cc6346",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795241905938
+      }
+    ],
+    "2.3 Wire scene, fallback and reduced motion into the app": [
+      {
+        "executionId": "19c7e935-fc1c-459c-8009-a08927cc6346",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795241909040
+      }
+    ],
+    "2.4 Write unit tests for capability selection": [
+      {
+        "executionId": "19c7e935-fc1c-459c-8009-a08927cc6346",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795241913431
+      }
+    ],
+    "2.5 Checkpoint - Milestone 2 review": [
+      {
+        "executionId": "19c7e935-fc1c-459c-8009-a08927cc6346",
+        "chatSessionId": "sess_5e1e2361-c09d-45f2-8124-dd0a51d28a56",
+        "timestamp": 1795241917191
+      }
+    ],
+    "3. Milestone 3: Remote backend (ceiling 38.00 credits)": [
+      {
+        "executionId": "5a5690b8-9f1e-4cee-b75f-ec32027f43b0",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795243149336
+      },
+      {
+        "executionId": "5a5690b8-9f1e-4cee-b75f-ec32027f43b0",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795243702409
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795250669214
+      }
+    ],
+    "3.0 Milestone start record": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795250496866
+      }
+    ],
+    "3.1 Write `sql/01_schema.sql`": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795250669279
+      }
+    ],
+    "3.2 Write `sql/02_rls.sql`": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795250917064
+      }
+    ],
+    "3.3 Write `sql/03_rpc.sql` and `sql/04_compute_ending.sql`": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795251156802
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795251945183
+      }
+    ],
+    "3.4 Write `sql/seed_outcomes.sql`": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795251157030
+      }
+    ],
+    "3.7 Write `docs/TESTING.md` and the test environment configuration": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795251157109
+      }
+    ],
+    "3.5 Implement `js/api.js` wrappers, `js/state.js` and `js/sync.js`": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795251951803
+      }
+    ],
+    "3.8 Write minimal required SQL checks in `tests/sql/basic.test.js`": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795251951885
+      },
+      {
+        "executionId": "efeec4a5-b559-4c06-9795-6a7be9c17a21",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795257011305
+      },
+      {
+        "executionId": "efeec4a5-b559-4c06-9795-6a7be9c17a21",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795257079767
+      },
+      {
+        "executionId": "0c672c6e-0d13-4be4-b4b2-25d3ad650763",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795257668642
+      },
+      {
+        "executionId": "0c672c6e-0d13-4be4-b4b2-25d3ad650763",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795257700912
+      }
+    ],
+    "3.9 Extend `docs/SETUP.md` with the user's Supabase steps": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795251952004
+      }
+    ],
+    "3.6 Build lobby screens": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795252197825
+      }
+    ],
+    "3.10 Checkpoint - Milestone 3 review": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795252367706
+      },
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795254787249
+      }
+    ],
+    "4.0 Milestone start record": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253282609
+      }
+    ],
+    "4.1 Write static content modules": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253390267
+      }
+    ],
+    "4.2 Write property test for outcome lookup totality": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253694668
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253839603
+      }
+    ],
+    "4.3 Write property test for JS mapping equal to seed SQL": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253694725
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253839669
+      }
+    ],
+    "4.4 Write property test for ending totality and determinism": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253694789
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253839734
+      }
+    ],
+    "4.5 Implement Ships_AI": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253694885
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253839819
+      }
+    ],
+    "4.6 Write property test for Ships_AI determinism": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253844685
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795254008693
+      }
+    ],
+    "4.7 Write property test for no template repeats": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253844751
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795254008756
+      }
+    ],
+    "4.8 Write property test for current and earlier references": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253844801
+      },
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795255123332
+      }
+    ],
+    "4.9 Write property test for recurring-joke trigger": [
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795253844909
+      },
+      {
+        "executionId": "11c1447d-1629-4bd6-95ca-9ceb34e22d92",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795254008831
+      }
+    ],
+    "4.12 Build the Mission play flow": [
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795255136222
+      },
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795255331962
+      },
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795255412445
+      }
+    ],
+    "4.10 Build basic Inside_Jokes, Ships_Log view and collectibles inventory": [
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795255413023
+      }
+    ],
+    "4.11 Write property test for Inside_Joke validation": [
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795255534066
+      }
+    ],
+    "4.13 Build Adventure_Journal": [
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795255585816
+      }
+    ],
+    "4.14 Write property test for journal completeness": [
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795256068278
+      }
+    ],
+    "4.15 Checkpoint - Milestone 4 review": [
+      {
+        "executionId": "a0aad2b3-ac60-48bf-81cf-6a774348bee8",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795256129060
+      },
+      {
+        "executionId": "efeec4a5-b559-4c06-9795-6a7be9c17a21",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795257011250
+      },
+      {
+        "executionId": "57b9d5c5-29f8-47dd-992d-c9adff04f6b5",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795259403002
+      },
+      {
+        "executionId": "8ebe7d48-8c5a-43a8-a227-55702e1899b7",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795261198198
+      }
+    ],
+    "8.1 Phase A: design tokens, mission themes, SVG helper, keyed DOM update helper, mission-stage foundation": [
+      {
+        "executionId": "57b9d5c5-29f8-47dd-992d-c9adff04f6b5",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795259474309
+      }
+    ],
+    "8.2 Phase B onward: deferred; requires explicit approval after Phase A review": [
+      {
+        "executionId": "8ebe7d48-8c5a-43a8-a227-55702e1899b7",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795261198275
+      }
+    ],
+    "9.1 Phase 5A: Visual foundation": [
+      {
+        "executionId": "d15607f4-1d1b-45af-97b3-32f6a7fefe71",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795319683168
+      },
+      {
+        "executionId": "553eb57d-1417-4f63-ac13-464d134b2701",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795320068685
+      }
+    ],
+    "8.2 Phases B-F (originally \"Phase B onward: deferred; requires explicit approval after Phase A review\")": [
+      {
+        "executionId": "553eb57d-1417-4f63-ac13-464d134b2701",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795320068555
+      },
+      {
+        "executionId": "3b1353b6-5fc2-4297-aee6-f6a86331fd91",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795329102695
+      },
+      {
+        "executionId": "30dacedd-a1a3-46d3-ad1c-d31fca884ff2",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795329867379
+      }
+    ],
+    "10.1 Mission description cleanup (remove redundant Read more)": [
+      {
+        "executionId": "3b1353b6-5fc2-4297-aee6-f6a86331fd91",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795329176828
+      }
+    ],
+    "10.2 Ship AI terminal reveal with synchronised synthesised audio": [
+      {
+        "executionId": "3b1353b6-5fc2-4297-aee6-f6a86331fd91",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795329261752
+      },
+      {
+        "executionId": "30dacedd-a1a3-46d3-ad1c-d31fca884ff2",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795329867430
+      }
+    ],
+    "10.3 Document future exploration, favours, secret-message and planet-audio requirements (documentation only)": [
+      {
+        "executionId": "03b480b5-da7e-430b-9f81-3c1c8fc1c492",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795332093289
+      },
+      {
+        "executionId": "03b480b5-da7e-430b-9f81-3c1c8fc1c492",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795332154707
+      },
+      {
+        "executionId": "0e5d7543-b8cd-468f-b813-3bc643143059",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795332424979
+      },
+      {
+        "executionId": "0e5d7543-b8cd-468f-b813-3bc643143059",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795332458889
+      }
+    ],
+    "10. Gameplay UX polish (SD-10; additional scope, user-approved)": [
+      {
+        "executionId": "03b480b5-da7e-430b-9f81-3c1c8fc1c492",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795332154737
+      }
+    ],
+    "9.2 Phase 5B: Spaceship bridge": [
+      {
+        "executionId": "22bbdebb-5bee-4b87-a124-8deffe0e6cfc",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795332522822
+      },
+      {
+        "executionId": "fcca41cd-2468-470f-b825-d0ea48bfa8ef",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795337577455
+      },
+      {
+        "executionId": "fcca41cd-2468-470f-b825-d0ea48bfa8ef",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795338165764
+      },
+      {
+        "executionId": "731a4eba-9022-46c8-ac6a-dadfb7e568a1",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795338332189
+      },
+      {
+        "executionId": "731a4eba-9022-46c8-ac6a-dadfb7e568a1",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795338401930
+      }
+    ],
+    "9. Cinematic Visual Foundation (SD-09; additional scope, user-approved, phased; not SD-01 Milestone 5)": [
+      {
+        "executionId": "fcca41cd-2468-470f-b825-d0ea48bfa8ef",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795338165803
+      }
+    ],
+    "9.3 Phase 5C: ELYSIUM bioluminescent rainforest": [
+      {
+        "executionId": "89f9c15f-60c3-4a94-a81a-b986c195c73a",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795339618621
+      },
+      {
+        "executionId": "5b29cb1a-c1c9-4821-aa5f-b2395da60bf2",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795340541721
+      },
+      {
+        "executionId": "5b29cb1a-c1c9-4821-aa5f-b2395da60bf2",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795340807413
+      },
+      {
+        "executionId": "8cd3ff4d-b7e4-4ceb-b1f8-8e55f8a3482d",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795345069704
+      },
+      {
+        "executionId": "8cd3ff4d-b7e4-4ceb-b1f8-8e55f8a3482d",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795346620147
+      },
+      {
+        "executionId": "d562818f-5ec6-4793-8388-69546c55252e",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795354525967
+      },
+      {
+        "executionId": "c4680c95-7cec-4200-9949-fd9129d1ee37",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795744188254
+      },
+      {
+        "executionId": "3143243e-dde1-470b-8b70-0ac5e6a113f4",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795765519244
+      },
+      {
+        "executionId": "3143243e-dde1-470b-8b70-0ac5e6a113f4",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795765591159
+      }
+    ],
+    "11.1 Phase 1: Asset discovery, video inspection, final-frame extraction and season-aware manifest": [
+      {
+        "executionId": "5d8a84c5-7b89-4ca5-8827-7d619fa95a81",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795672525566
+      }
+    ],
+    "11.2 Phase 2: Persistent scene architecture, cockpit and windshield": [
+      {
+        "executionId": "5d8a84c5-7b89-4ca5-8827-7d619fa95a81",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795675686720
+      }
+    ],
+    "11.3 Phase 3: Mission transition video integration": [
+      {
+        "executionId": "5d8a84c5-7b89-4ca5-8827-7d619fa95a81",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795677865965
+      }
+    ],
+    "11.4 Phase 4: Scene-specific ambient animation": [
+      {
+        "executionId": "5d8a84c5-7b89-4ca5-8827-7d619fa95a81",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795678910163
+      },
+      {
+        "executionId": "59942968-7ece-44c2-8329-1d85b11873ba",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795835006493
+      },
+      {
+        "executionId": "7180cf92-865c-459e-b2d8-1570dc3462dc",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795835908313
+      }
+    ],
+    "11.5 Phase 5: Ending cinematic integration": [
+      {
+        "executionId": "5d8a84c5-7b89-4ca5-8827-7d619fa95a81",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795680083313
+      },
+      {
+        "executionId": "c4680c95-7cec-4200-9949-fd9129d1ee37",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795744188309
+      }
+    ],
+    "11.6 Phase 6: Performance, accessibility, multiplayer regression testing and visual polish": [
+      {
+        "executionId": "c4680c95-7cec-4200-9949-fd9129d1ee37",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795746083973
+      }
+    ],
+    "12.1 SQL schema, RLS and RPCs for AIRLOCK (`sql/05_after_hours.sql`)": [
+      {
+        "executionId": "3143243e-dde1-470b-8b70-0ac5e6a113f4",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795765598386
+      },
+      {
+        "executionId": "475102e9-ae4b-49fc-9f6c-a24d405e81de",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795840723487
+      },
+      {
+        "executionId": "475102e9-ae4b-49fc-9f6c-a24d405e81de",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795841035545
+      }
+    ],
+    "12.2 Procedural question generator": [
+      {
+        "executionId": "3143243e-dde1-470b-8b70-0ac5e6a113f4",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795765966863
+      },
+      {
+        "executionId": "3143243e-dde1-470b-8b70-0ac5e6a113f4",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795766922036
+      },
+      {
+        "executionId": "475102e9-ae4b-49fc-9f6c-a24d405e81de",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795841035627
+      },
+      {
+        "executionId": "23eef972-1f94-4315-a13f-664a0ee2161a",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795848394104
+      },
+      {
+        "executionId": "5b8387f0-e3cd-4632-b13d-150c166548b9",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795865291717
+      }
+    ],
+    "12.3 Client game loop and sync": [
+      {
+        "executionId": "3143243e-dde1-470b-8b70-0ac5e6a113f4",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795767535127
+      },
+      {
+        "executionId": "a0d9bae9-6c4f-48cc-bf5c-79b514af958c",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795844216216
+      },
+      {
+        "executionId": "f5f70486-6edb-47de-b97f-910e96000ee7",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795846727507
+      },
+      {
+        "executionId": "f5f70486-6edb-47de-b97f-910e96000ee7",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795847394765
+      }
+    ],
+    "12.4 Captain's Quarters entry and AIRLOCK visual design": [
+      {
+        "executionId": "3143243e-dde1-470b-8b70-0ac5e6a113f4",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795769725627
+      },
+      {
+        "executionId": "62511393-db41-4e44-a524-563a52dc7384",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795832451753
+      }
+    ],
+    "12.5 Two-player verification, privacy checks and regression": [
+      {
+        "executionId": "62511393-db41-4e44-a524-563a52dc7384",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795832679677
+      },
+      {
+        "executionId": "7180cf92-865c-459e-b2d8-1570dc3462dc",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795835908492
+      },
+      {
+        "executionId": "475102e9-ae4b-49fc-9f6c-a24d405e81de",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1795840723371
+      }
+    ]
+  }
+}

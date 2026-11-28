@@ -73,18 +73,16 @@ For a GitHub Pages deployment, the published branch also needs a `config.js` con
 
 ## 5. Apply the database setup when the SQL files are available
 
-The backend milestone supplies the schema, RLS policies, RPCs and outcome seed files. **You must run those SQL files in your own Supabase dashboard:** open **SQL Editor**, create a query for each file, run them in the documented order, and confirm that each query completes successfully.
+The backend milestone supplies the schema, RLS policies, RPCs and outcome seed files. **You must run these required P0 SQL files in your own Supabase dashboard:** open **SQL Editor**, create a query for each file, and run them in the exact order below. Confirm that each query completes successfully before running the next one.
 
-The planned order is:
+1. `sql/01_schema.sql`
+2. `sql/02_rls.sql`
+3. `sql/03_rpc.sql`
+4. `sql/04_compute_ending.sql`
+5. `sql/seed_outcomes.sql`
+6. `sql/05_after_hours.sql` (optional, SD-12 After Hours AIRLOCK; adds four tables and eight RPCs, does not touch the Realtime publication; re-run this file to apply the AIRLOCK 2.0 `seal_answer` compatibility change)
 
-1. `01_schema.sql`
-2. `02_rls.sql`
-3. `03_rpc.sql`
-4. `04_compute_ending.sql`
-5. `seed_outcomes.sql`
-6. Any clearly marked optional P1 SQL blocks, only if those features are being enabled.
-
-Do not run this step until the corresponding files exist in the repository. The browser must never receive direct table-write permissions; writes go through the documented RPCs and reads are protected by RLS.
+This required order starts only after Anonymous sign-ins are enabled in step 2. Optional P1 SQL blocks are separate and must not be inserted into or treated as part of this five-file P0 order. Do not run this step until the corresponding files exist in the repository. The browser must never receive direct table-write permissions; writes go through the documented RPCs and reads are protected by RLS.
 
 ## 6. Run the app locally
 
@@ -125,3 +123,24 @@ GitHub Pages hosts static files and does not run a build command for this projec
 | Publish and verify the Pages URL | Repository owner | GitHub Pages |
 
 The repository provides the client code and `config.example.js`; it cannot change either provider's dashboard settings for you.
+
+## Backend test environment
+
+Before accepting the remote backend, follow [`docs/TESTING.md`](TESTING.md). Start a local Supabase stack with Docker or create a dedicated throwaway test project, apply the SQL files there, create `.env.test` from `.env.test.example`, and run `node --test tests/sql/basic.test.js`. Do not use the production project for these checks. The test clients use only three independent anonymous sessions with in-memory auth and the public anon key; a `service_role` key or other service credential is never required.
+
+## Exact Supabase SQL order
+
+After Anonymous sign-ins are enabled, complete these user-owned steps in your own Supabase dashboard's **SQL Editor**, in this exact order. Run each file as a separate query and confirm it completes successfully before continuing:
+
+1. `sql/01_schema.sql`
+2. `sql/02_rls.sql`
+3. `sql/03_rpc.sql`
+4. `sql/04_compute_ending.sql`
+5. `sql/seed_outcomes.sql`
+6. `sql/05_after_hours.sql` (optional, SD-12 After Hours AIRLOCK; adds four tables and eight RPCs, does not touch the Realtime publication; re-run this file to apply the AIRLOCK 2.0 `seal_answer` compatibility change)
+
+After the five SQL files complete, confirm that the `supabase_realtime` publication is restricted to exactly `rooms`, `players`, `missions`, `ships_log_entries` and `collectibles`. Confirm that `decisions`, `messages`, `room_invites` and all AIRLOCK tables are not in that publication. Then copy **only** the project URL and public anon/publishable key into the local `config.js` described above. Do not copy a database password, `service_role` key or any other private credential.
+
+For an existing AIRLOCK installation, manually run `sql/05_after_hours.sql` again in the same non-production SQL Editor. The script keeps the legacy prediction columns and parameters, replaces the function in place, and does not drop data or change Realtime. The focused live test remains skipped until this manual application is complete.
+
+These Supabase dashboard actions must be performed in your own account. The agent cannot access or operate your dashboard. Report back after you have completed the steps, without sharing credentials.

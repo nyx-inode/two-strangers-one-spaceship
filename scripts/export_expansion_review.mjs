@@ -1,0 +1,129 @@
+// Dev-only: writes a reproducible, stratified sample of NEWLY authored AIRLOCK cards for review. No network, no dependencies.
+// Run: node scripts/export_expansion_review.mjs   (writes docs/AIRLOCK_EXPANSION_REVIEW.md)
+import { writeFileSync } from 'node:fs';
+import { BANK, CATEGORY_IDS } from '../js/after_hours/bank/index.js';
+import { CATEGORY_TITLE, cardLines } from './export_full_bank.mjs';
+
+export const SEED = 20240601;
+export const PER_CATEGORY = 25;
+export const PILOT_MAX_NUMBER = 30;
+const FORMAT_ORDER = ['choice', 'nhie', 'scenario', 'black_box', 'hold_breath'];
+const numberOf = (entry) => Number(entry.id.split('-')[1]);
+
+/** mulberry32: small seeded PRNG, returns floats in [0, 1). */
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const shuffled = (rng, items) => {
+  const out = items.slice();
+  for (let index = out.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(rng() * (index + 1));
+    [out[index], out[swap]] = [out[swap], out[index]];
+  }
+  return out;
+};
+
+/** Largest-remainder allocation of `total` seats in proportion to `sizes` (object format -> count). Ties go to FORMAT_ORDER. */
+export function allocate(sizes, total) {
+  const formats = FORMAT_ORDER.filter((format) => sizes[format] > 0);
+  const sum = formats.reduce((acc, format) => acc + sizes[format], 0);
+  const rows = formats.map((format) => ({ format, exact: (total * sizes[format]) / sum }));
+  const seats = Object.fromEntries(rows.map((row) => [row.format, Math.floor(row.exact)]));
+  let left = total - Object.values(seats).reduce((acc, n) => acc + n, 0);
+  for (const row of [...rows].sort((a, b) => (b.exact - Math.floor(b.exact)) - (a.exact - Math.floor(a.exact)) || FORMAT_ORDER.indexOf(a.format) - FORMAT_ORDER.indexOf(b.format))) {
+    if (left <= 0) break;
+    seats[row.format] += 1;
+    left -= 1;
+  }
+  return seats;
+}
+
+/** Sample for every category with ONE rng stream (categories, formats and families visited in fixed order). */
+export function sampleReview(bank = BANK, seed = SEED) {
+  const rng = mulberry32(seed);
+  const out = {};
+  for (const category of CATEGORY_IDS) {
+    const fresh = bank[category].filter((entry) => numberOf(entry) > PILOT_MAX_NUMBER).sort((a, b) => numberOf(a) - numberOf(b));
+    const sizes = {};
+    for (const entry of fresh) sizes[entry.format] = (sizes[entry.format] || 0) + 1;
+    const seats = allocate(sizes, PER_CATEGORY);
+    const usedFamilies = new Set();
+    const strata = [];
+    const picked = [];
+    // Formats with the most seats first, so the widest stratum gets first call on unused families.
+    const formats = FORMAT_ORDER.filter((format) => sizes[format] > 0).sort((a, b) => seats[b] - seats[a] || FORMAT_ORDER.indexOf(a) - FORMAT_ORDER.indexOf(b));
+    for (const format of formats) {
+      const pool = fresh.filter((entry) => entry.format === format);
+      const byFamily = new Map();
+      for (const entry of pool) byFamily.set(entry.family, [...(byFamily.get(entry.family) || []), entry]);
+      const familyNames = [...byFamily.keys()].sort();
+      const unused = shuffled(rng, familyNames.filter((family) => !usedFamilies.has(family)));
+      const used = shuffled(rng, familyNames.filter((family) => usedFamilies.has(family)));
+      const order = [...unused, ...used];
+      const queues = new Map(order.map((family) => [family, shuffled(rng, byFamily.get(family))]));
+      const chosen = [];
+      // Round-robin over families: one card per family before any family gets a second.
+      while (chosen.length < seats[format] && order.some((family) => queues.get(family).length)) {
+        for (const family of order) {
+          if (chosen.length >= seats[format]) break;
+          const queue = queues.get(family);
+          if (queue.length) chosen.push(queue.shift());
+        }
+      }
+      for (const entry of chosen) usedFamilies.add(entry.family);
+      picked.push(...chosen);
+      strata.push({ format, available: pool.length, families: familyNames.length, seats: seats[format], sampledFamilies: new Set(chosen.map((entry) => entry.family)).size });
+    }
+    out[category] = {
+      fresh: fresh.length, familiesAvailable: new Set(fresh.map((entry) => entry.family)).size,
+      strata: strata.sort((a, b) => FORMAT_ORDER.indexOf(a.format) - FORMAT_ORDER.indexOf(b.format)),
+      cards: picked.sort((a, b) => numberOf(a) - numberOf(b)), familiesSampled: new Set(picked.map((entry) => entry.family)).size,
+    };
+  }
+  return out;
+}
+
+export function reviewMarkdown(bank = BANK, seed = SEED) {
+  const sample = sampleReview(bank, seed);
+  const total = CATEGORY_IDS.reduce((sum, category) => sum + sample[category].cards.length, 0);
+  const lines = [
+    '# AIRLOCK expansion review sample', '',
+    `Generated by \`node scripts/export_expansion_review.mjs\` from the live bank. ${total} newly authored cards, ${PER_CATEGORY} per category. The pilot cards (ids 001-${String(PILOT_MAX_NUMBER).padStart(3, '0')} in each category) are excluded. The sample is not hand-picked and not filtered by quality: re-running the script gives the same cards while the bank is unchanged.`, '',
+    '## Method', '',
+    `1. Pool: every card in the category whose id number is above ${PILOT_MAX_NUMBER} (the "new" cards).`,
+    `2. Seed: mulberry32 with seed **${seed}**. One random stream is used for the whole run. Categories are visited in the order Romantic, Deep, Funny, Spicy 18+; formats and families are visited in a fixed order, and candidate lists are sorted by id before shuffling, so the result depends only on the seed and the bank.`,
+    `3. Format stratum: the ${PER_CATEGORY} seats are split across formats in proportion to the category's new-card format mix (largest-remainder rounding; ties go to the order choice, nhie, scenario, black_box, hold_breath). No minimum is guaranteed per format, so a format that is rare in the category can receive zero seats.`,
+    '4. Family stratum: inside each format, families are shuffled (families not yet used by an earlier format in the same category come first) and one card is taken from each family in turn, going round again only when seats remain after every family has been used once. This spreads the sample over as many families as possible.',
+    '5. Cards are listed in id order within each category.', '',
+    '## Strata', '',
+    '| Category | New cards | Families (new) | Families sampled | Format | New in format | Families in format | Seats | Families sampled in format |',
+    '|---|---:|---:|---:|---|---:|---:|---:|---:|',
+  ];
+  for (const category of CATEGORY_IDS) {
+    const row = sample[category];
+    row.strata.forEach((stratum, index) => {
+      lines.push(`| ${index === 0 ? CATEGORY_TITLE[category] : ''} | ${index === 0 ? row.fresh : ''} | ${index === 0 ? row.familiesAvailable : ''} | ${index === 0 ? row.familiesSampled : ''} | ${stratum.format} | ${stratum.available} | ${stratum.families} | ${stratum.seats} | ${stratum.sampledFamilies} |`);
+    });
+  }
+  lines.push('');
+  const unsampled = CATEGORY_IDS.flatMap((category) => sample[category].strata.filter((s) => s.seats === 0).map((s) => `${CATEGORY_TITLE[category]} ${s.format} (${s.available} new)`));
+  if (unsampled.length) lines.push(`Formats with zero seats under strict proportional allocation: ${unsampled.join(', ')}. They are not represented in this sample.`, '');
+  lines.push('## Contents', '', ...CATEGORY_IDS.map((category) => `- [${CATEGORY_TITLE[category]}](#${CATEGORY_TITLE[category].toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/ /g, '-')}-${sample[category].cards.length}-sampled-cards): ${sample[category].cards.length} of ${sample[category].fresh} new cards`), '');
+  for (const category of CATEGORY_IDS) {
+    lines.push(`## ${CATEGORY_TITLE[category]} (${sample[category].cards.length} sampled cards)`, '');
+    for (const entry of sample[category].cards) lines.push(...cardLines(entry));
+  }
+  return `${lines.join('\n').trimEnd()}\n`;
+}
+
+if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+  const target = new URL('../docs/AIRLOCK_EXPANSION_REVIEW.md', import.meta.url);
+  writeFileSync(target, reviewMarkdown());
+  console.log(`Wrote ${target.pathname}`);
+}

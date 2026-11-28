@@ -1,0 +1,279 @@
+/* Spaceship bridge around the mission stage (SD-09 Phase 5B). Loaded after stage.css and before cinematic.css, so rules
+   that must beat cinematic.css use the `.mission-play .mission-stage` prefix. No inline styles, no external URLs.
+   Only transform and opacity animate. Mine: view drift, window sweep, two console blinks, nav ring spin, HUD shimmer (6).
+   Text sits on scrims of at least 0.84 alpha over a dark base, so --text and --muted keep their 4.5:1 or better.
+   The window is a reusable component: .bridge-window[data-view] > .bridge-viewport (the view) + frame art + sheen.
+   data-view="space" is the only environment today; a future view overrides only .bridge-viewport[data-view="..."]. */
+.mission-play { --bridge-window-h: 7rem; --bridge-scrim: rgba(4, 7, 30, 0.86); }
+@media (min-width: 520px) { .mission-play { --bridge-window-h: 8.5rem; } }
+@media (min-width: 900px) { .mission-play { --bridge-window-h: 11rem; } }
+
+/* The stage draws its own bridge, so the outer glass panel steps aside and the live backdrop shows around it. */
+.mission-play:has(> .mission-stage) {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.mission-play .mission-stage {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 85% 0%, var(--cv-glow), transparent 55%),
+    linear-gradient(180deg, transparent 0, transparent var(--bridge-window-h),
+      color-mix(in srgb, var(--stage-bg-1) 90%, #02030f) calc(var(--bridge-window-h) + 1.5rem),
+      color-mix(in srgb, var(--stage-bg-2) 92%, #02030f) 100%);
+}
+/* Ceiling and side panels: a dark ceiling band with seams, and accent edge bars. */
+.mission-play .mission-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(3, 5, 22, 0.92), transparent) 0 0 / 100% 0.6rem no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 3.9rem, var(--cv-rim-soft) 3.9rem 4rem) 0 0 / 100% 0.6rem no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--stage-accent) 55%, transparent), transparent) 0 0 / 4px 100% no-repeat,
+    linear-gradient(270deg, color-mix(in srgb, var(--stage-accent-2) 55%, transparent), transparent) 100% 0 / 4px 100% no-repeat;
+}
+/* Soft volumetric glow the window casts onto the deck. */
+.mission-play .mission-stage::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: var(--bridge-window-h);
+  height: 6rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0, var(--cv-glow), transparent 70%);
+  opacity: 0.85;
+}
+
+/* Observation window */
+.mission-play .mission-stage .stage-scene.bridge-window {
+  position: relative;
+  border: 1px solid var(--cv-rim);
+  border-radius: 1.1rem 1.1rem 0.5rem 0.5rem / 1.4rem 1.4rem 0.5rem 0.5rem;
+  box-shadow: inset 0 0 1.4rem rgba(2, 3, 16, 0.5), 0 0 1rem var(--cv-glow);
+}
+.bridge-viewport { position: absolute; inset: 0; overflow: hidden; }
+.bridge-viewport > .stage-scene-art { position: relative; z-index: 1; }
+/* Parallax star layer (wider than the window so it can drift). */
+.bridge-viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 12% 30%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 38% 62%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 22%, rgba(255, 255, 255, 0.75) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 55%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px);
+  background-size: 9rem 6rem;
+  opacity: 0.7;
+  animation: bridge-drift 70s ease-in-out infinite alternate;
+}
+/* Atmospheric haze tinted by the mission palette, plus a vignette. */
+.bridge-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--stage-accent-2) 30%, transparent), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(2, 3, 16, 0.55));
+}
+.mission-play .mission-stage .bridge-window .bridge-frame-art {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  filter: none;
+}
+.bridge-strut { fill: rgba(8, 11, 42, 0.88); stroke: var(--cv-rim); stroke-width: 0.6; }
+.bridge-lintel, .bridge-sill { fill: rgba(5, 8, 32, 0.94); }
+.bridge-lintel-edge { stroke: var(--stage-accent); stroke-opacity: 0.7; }
+/* Glass: a static diagonal reflection plus a slow light sweep. */
+.bridge-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0 14%, transparent 14% 100%);
+}
+.bridge-sheen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: translateX(-120%);
+  animation: bridge-sweep 11s ease-in-out infinite;
+}
+
+/* Crew stations: chair back, instrument console and deck under each seat. Seat markup and aria are unchanged. */
+.mission-play .mission-stage .stage-seats {
+  isolation: isolate;
+  margin-top: -1.9rem;
+  padding: 0.9rem var(--space-3) 1.1rem;
+  align-items: flex-end;
+}
+.mission-play .mission-stage .stage-seats::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.7rem;
+  z-index: -2;
+  border-radius: 0.3rem;
+  background: linear-gradient(180deg, rgba(20, 24, 70, 0.95), rgba(5, 8, 32, 0.95));
+  border-top: 1px solid var(--cv-rim);
+}
+/* Captain left, Ship AI hologram centre, Co-Pilot right. Seats are not focusable, so visual order is safe. */
+.mission-play .mission-stage .stage-seat.seat-captain { order: 1; }
+.mission-play .mission-stage .stage-seat.seat-ship-ai { order: 2; }
+.mission-play .mission-stage .stage-seat.seat-copilot { order: 3; }
+.stage-seat.seat-captain { --role: var(--captain); }
+.stage-seat.seat-copilot { --role: var(--copilot); }
+.mission-play .mission-stage .stage-seat.avatar-seat {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  margin-bottom: 0.45rem;
+}
+.stage-seat.avatar-seat::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  bottom: 0;
+  left: -0.4rem;
+  right: -0.4rem;
+  z-index: -1;
+  border: 1px solid var(--role);
+  border-radius: 45% 45% 0.4rem 0.4rem / 1.5rem 1.5rem 0.4rem 0.4rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--role) 22%, #070a2a), rgba(5, 8, 32, 0.92) 70%);
+  box-shadow: 0 0 0.9rem color-mix(in srgb, var(--role) 38%, transparent);
+}
+.stage-seat.avatar-seat::after {
+  content: '';
+  position: absolute;
+  left: -0.7rem;
+  right: -0.7rem;
+  bottom: -0.55rem;
+  height: 0.7rem;
+  z-index: -1;
+  border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+  border-top: 2px solid var(--role);
+  background:
+    radial-gradient(circle at 16% 55%, var(--role) 0 2px, transparent 3px),
+    radial-gradient(circle at 34% 55%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 55%, var(--role) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 55%, #fff 0 1.5px, transparent 2.5px),
+    linear-gradient(180deg, rgba(24, 30, 84, 0.98), rgba(6, 9, 36, 0.98));
+  animation: bridge-blink 2.6s ease-in-out infinite;
+}
+.stage-seat.seat-copilot.avatar-seat::after { animation-delay: -1.3s; }
+.mood-offline.avatar-seat::after { animation: none; opacity: 0.55; }
+/* Nav hologram in the Ship AI slot: a projector glow with a slowly turning ring. */
+.mission-play .mission-stage .stage-seat.seat-ship-ai {
+  position: relative;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.7rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ship-ai) 28%, transparent), transparent 70%);
+  box-shadow: 0 0 1.2rem color-mix(in srgb, var(--ship-ai) 40%, transparent);
+}
+.nav-hologram-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.nav-circle, .nav-tick { stroke: var(--ship-ai); }
+.nav-circle { stroke-opacity: 0.85; }
+.nav-inner { stroke: var(--stage-accent); }
+.nav-needle { fill: var(--stage-accent); fill-opacity: 0.85; }
+.nav-dot { fill: #fff; fill-opacity: 0.9; }
+.nav-ring { transform-box: fill-box; transform-origin: 50% 50%; animation: nav-spin 40s linear infinite; }
+
+/* Holographic HUD: banner, caption and status become translucent panels with corner brackets, an edge glow and a
+   faint scanline texture. The scrim is solid enough for text; brackets are drawn with gradients, no images. */
+.mission-play .mission-stage .stage-banner,
+.mission-play .mission-stage .stage-caption,
+.mission-play .mission-stage .stage-status {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--stage-accent) 45%, transparent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0.9rem color-mix(in srgb, var(--stage-accent) 22%, transparent), inset 0 0 1.2rem color-mix(in srgb, var(--stage-accent) 10%, transparent);
+  background:
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 0 0 / 0.9rem 2px no-repeat,
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 0 0 / 2px 0.9rem no-repeat,
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 100% 0 / 0.9rem 2px no-repeat,
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 100% 0 / 2px 0.9rem no-repeat,
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 0 100% / 0.9rem 2px no-repeat,
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 0 100% / 2px 0.9rem no-repeat,
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 100% 100% / 0.9rem 2px no-repeat,
+    linear-gradient(var(--stage-accent), var(--stage-accent)) 100% 100% / 2px 0.9rem no-repeat,
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    var(--bridge-scrim);
+}
+.mission-play .mission-stage .stage-status:empty { display: none; }
+/* One holographic shimmer: a soft bar crossing the banner. */
+.mission-play .mission-stage .stage-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--stage-accent) 18%, transparent), transparent);
+  transform: translateX(-130%);
+  animation: hud-shimmer 7s ease-in-out infinite;
+}
+.mission-play .mission-stage .stage-banner > * { position: relative; z-index: 1; }
+.mission-play .mission-stage .stage-action button:not(:disabled) { outline: 1px solid color-mix(in srgb, var(--stage-accent) 55%, transparent); outline-offset: 3px; }
+.mission-play .mission-stage .stage-action button:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+
+@keyframes bridge-drift { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
+@keyframes bridge-sweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(520%); } }
+@keyframes bridge-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+@keyframes nav-spin { to { transform: rotate(360deg); } }
+@keyframes hud-shimmer { 0%, 60% { transform: translateX(-130%); } 100% { transform: translateX(420%); } }
+
+/* Narrow screens: keep both stations on one row (avatars.css wraps by default), with a compact hologram. */
+@media (max-width: 519px) {
+  .mission-play .mission-stage .stage-seats { flex-wrap: nowrap; gap: var(--space-1); padding-left: 0.6rem; padding-right: 0.6rem; }
+  .mission-play .mission-stage .stage-seat.avatar-seat { min-width: 0; padding-left: 0.3rem; padding-right: 0.3rem; }
+  .mission-play .mission-stage .stage-seat.avatar-seat .avatar-frame { width: 3.4rem; height: 3.4rem; }
+  .mission-play .mission-stage .stage-seat.avatar-seat .seat-name { font-size: 0.72rem; }
+  .mission-play .mission-stage .stage-seat.seat-ship-ai { width: 2.6rem; height: 2.6rem; }
+}
+@media (min-width: 520px) {
+  .mission-play .mission-stage .stage-seats { margin-top: -2.4rem; }
+  .mission-play .mission-stage .stage-seat.seat-ship-ai { width: 4.5rem; height: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bridge-viewport::before, .bridge-sheen::before, .nav-ring,
+  .mission-play .mission-stage .stage-banner::after,
+  .stage-seat.avatar-seat::after { animation: none !important; }
+  .bridge-sheen::before { transform: translateX(120%); opacity: 0.6; }
+  .mission-play .mission-stage .stage-banner::after { display: none; }
+}
+@media (forced-colors: active) {
+  .bridge-sheen, .bridge-viewport::before, .bridge-viewport::after,
+  .mission-play .mission-stage::before, .mission-play .mission-stage::after { display: none; }
+  .mission-play .mission-stage .stage-banner,
+  .mission-play .mission-stage .stage-caption,
+  .mission-play .mission-stage .stage-status,
+  .mission-play .mission-stage .stage-scene.bridge-window { border-color: CanvasText; background: Canvas; }
+}

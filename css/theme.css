@@ -1,0 +1,64 @@
+/* Phase A design tokens and mission themes (SD-06). No inline styles are needed; CSP style-src 'self'. */
+:root {
+  /* Characters */
+  --captain: #ff6a3d;
+  --copilot: #2de2d0;
+  --ship-ai: #a98bff;
+  /* Radius and spacing */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  /* Motion: all durations at most 1s */
+  --motion-fast: 150ms;
+  --motion-base: 300ms;
+  --motion-slow: 800ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Neutral stage theme (default) */
+  --stage-accent: var(--turquoise);
+  --stage-accent-2: var(--blue);
+  --stage-bg-1: #121440;
+  --stage-bg-2: #171044;
+}
+
+/* Five mission themes. Backgrounds stay dark so --text (#f2f5ff) keeps well over 4.5:1. */
+.theme-mission-1 { --stage-accent: #ffb347; --stage-accent-2: #2de2d0; --stage-bg-1: #2a1a12; --stage-bg-2: #0e2a30; }
+.theme-mission-2 { --stage-accent: #ff4fd8; --stage-accent-2: #a98bff; --stage-bg-1: #2b0f2e; --stage-bg-2: #1c1048; }
+.theme-mission-3 { --stage-accent: #ff8a2b; --stage-accent-2: #7a7dff; --stage-bg-1: #1a1250; --stage-bg-2: #2c1608; }
+.theme-mission-4 { --stage-accent: #c9a7ff; --stage-accent-2: #2de2d0; --stage-bg-1: #1e1540; --stage-bg-2: #0d2d34; }
+.theme-mission-5 { --stage-accent: #ffd34d; --stage-accent-2: #3da9ff; --stage-bg-1: #261f08; --stage-bg-2: #0b1a4a; }
+
+/* Mission stage foundation: scene, seats, caption, card grid, status */
+.mission-stage {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--stage-accent);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--stage-bg-1), var(--stage-bg-2));
+  color: var(--text);
+  transition: border-color var(--motion-base) var(--ease-soft);
+}
+.stage-scene { display: flex; justify-content: center; align-items: center; min-height: 1.5rem; }
+.stage-scene svg { width: min(100%, 16rem); height: 1.5rem; color: var(--stage-accent); }
+.stage-seats { display: flex; gap: var(--space-3); justify-content: center; min-height: 0.75rem; }
+.stage-seat { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--stage-accent-2); }
+.stage-seat.seat-captain { background: var(--captain); }
+.stage-seat.seat-copilot { background: var(--copilot); }
+.stage-seat.seat-ship-ai { background: var(--ship-ai); }
+.stage-caption > :last-child, .stage-status > :last-child { margin-bottom: 0; }
+.stage-cards { display: grid; gap: var(--space-2); }
+.stage-cards:empty, .stage-status:empty { display: none; }
+.stage-cards .mission-options { display: grid; gap: var(--space-2); }
+.stage-cards button, .stage-status button { transition: border-color var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out); }
+.stage-cards .option.selected { border-color: var(--stage-accent); background: rgba(255, 255, 255, 0.08); }
+.mission-stage h2 { color: var(--stage-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-stage, .mission-stage * { transition: none !important; animation: none !important; }
+}

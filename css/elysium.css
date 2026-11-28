@@ -1,0 +1,105 @@
+/* ELYSIUM window view (SD-09 Phase 5C). Loaded after bridge.css. Exterior for missions 1-5 (js/bridge_view.js registry).
+   Structure: .bridge-viewport[data-view="elysium"] > .viewport-world > .elys-layer[data-depth] (js/art/elysium_art.js).
+   Depth contract: data-depth 0 (sky) to 1 (nearest). A future pan moves each layer by depth x distance; the world may later
+   be wider than the viewport. No hotspot layer exists. Original art; no images, fonts or inline styles.
+   Palette (kept in sync with ELYSIUM_PALETTE by a unit test): cyan #2de2d0, teal #14a89a, magenta #ff4fd8, violet #a98bff, deep #070a24.
+   Painted world (task 9.3 corrective): each layer holds one <canvas> painted once by js/elysium_ui.js (js/art/elysium_painter.js).
+   The SVG layers further down are the fallback when canvas is unavailable.
+   Animation (transform and opacity only), 8 keyframes: sway, mist, pulse, spore-a, spore-b, shaft (SVG fallback and shared)
+   plus frond and breathe (painted). Painted world animates 8 elements: fronds sway (1), canopy and giants breathe (2),
+   three glow groups pulse (3), two mist layers drift (reused keyframe, 2); spores drift in two SVG groups (2 more). No blur filters. */
+.bridge-viewport[data-view="elysium"]::before { display: none; }
+.bridge-viewport[data-view="elysium"] { background: #070a24; }
+.bridge-viewport > .viewport-world { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.elys-layer { position: absolute; inset: 0 -4%; pointer-events: none; --elys-sway: 0.4%; }
+.mission-stage .bridge-viewport .viewport-world svg { display: block; width: 100%; height: 100%; filter: none; }
+
+/* Sky: aurora gradient, ringed giant, two moons, stars. */
+.elys-sky {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 22% 8%, rgba(169, 139, 255, 0.55), transparent 55%),
+    radial-gradient(ellipse at 78% 0%, rgba(45, 226, 208, 0.42), transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 79, 216, 0.30), transparent 60%),
+    linear-gradient(180deg, #0a0c3a 0%, #1a1156 45%, #12306a 80%, #0f4a62 100%);
+}
+.elys-star { fill: #e8fbff; opacity: 0.75; }
+.elys-giant-body { fill: #6d4fd6; }
+.elys-giant { opacity: 0.92; }
+.elys-ring { stroke: #a98bff; stroke-opacity: 0.7; }
+.elys-ring-front { stroke: #ffb3ef; stroke-opacity: 0.8; }
+.elys-moon-halo { fill: #2de2d0; opacity: 0.16; }
+.elys-moon-body { fill: #d6fff9; }
+.elys-moon-1 .elys-moon-halo { fill: #ff4fd8; }
+.elys-moon-1 .elys-moon-body { fill: #ffd6f6; }
+
+/* Painted world: every canvas fills its layer; the bitmap keeps the viewport aspect so nothing is distorted. */
+.elys-canvas { display: block; width: 100%; height: 100%; }
+.elys-sky:has(> .elys-canvas) { background: linear-gradient(180deg, #060720, #2f1d78 45%, #d85d7e 80%); }
+.elys-fronds { transform-origin: 50% 100%; animation: elys-frond 7s ease-in-out infinite alternate; }
+.elys-canopy { transform-origin: 50% 100%; animation: elys-breathe 15s ease-in-out infinite alternate; }
+.elys-giants { transform-origin: 50% 100%; animation: elys-breathe 23s ease-in-out -6s infinite alternate; }
+.elys-glow-a { animation: elys-pulse 4.4s ease-in-out infinite alternate; }
+.elys-glow-b { animation: elys-pulse 5.8s ease-in-out -2.3s infinite alternate; }
+.elys-glow-c { animation: elys-pulse 7.3s ease-in-out -4.1s infinite alternate; }
+
+/* Distant floating rocks and arch: soft silhouettes in sky haze. */
+.elys-rock, .elys-arch { fill: #2a2a78; opacity: 0.55; }
+.elys-arch { opacity: 0.45; }
+
+/* Forest layers: darker and more saturated with depth, fog fading the far ones. */
+.elys-forest-far .elys-silhouette { fill: #1d2f7a; opacity: 0.7; }
+.elys-forest-mid .elys-silhouette { fill: #101a55; opacity: 0.92; }
+.elys-forest-near .elys-silhouette { fill: #070a24; }
+.elys-vines { stroke: #14a89a; stroke-opacity: 0.55; }
+.elys-forest-near .elys-vines { stroke: #2de2d0; stroke-opacity: 0.45; }
+.elys-halo { opacity: 0.16; }
+.elys-forest-far .elys-halo { opacity: 0.1; }
+.elys-hue-cyan .elys-halo, .elys-hue-cyan .elys-core { fill: #2de2d0; }
+.elys-hue-teal .elys-halo, .elys-hue-teal .elys-core { fill: #14a89a; }
+.elys-hue-magenta .elys-halo, .elys-hue-magenta .elys-core { fill: #ff4fd8; }
+.elys-hue-violet .elys-halo, .elys-hue-violet .elys-core { fill: #a98bff; }
+
+/* Mist: depth fog bands (gradients only). */
+.elys-mist-far { inset: 0 -12%; }
+.elys-mist-near { inset: 0 -12%; }
+.elys-band { position: absolute; left: 0; right: 0; display: block; height: 34%; }
+.elys-mist-far .elys-band { background: linear-gradient(180deg, transparent, rgba(169, 139, 255, 0.22), transparent); }
+.elys-mist-near .elys-band { background: linear-gradient(180deg, transparent, rgba(45, 226, 208, 0.2), transparent); }
+.elys-band-1 { bottom: 14%; }
+.elys-band-2 { bottom: 40%; height: 26%; }
+.elys-band-3 { bottom: -4%; height: 30%; }
+
+/* Light shafts and spores. */
+.elys-shaft { opacity: 0.55; }
+.elys-spore { fill: #bffcf4; opacity: 0.8; }
+.elys-spore-group-2 .elys-spore { fill: #ffb3ef; }
+
+/* Motion: slow idle drift per depth; all of it off under reduced motion. */
+.elys-forest-far { --elys-sway: 0.5%; animation: elys-sway 80s ease-in-out infinite alternate; }
+.elys-forest-mid { --elys-sway: 1%; animation: elys-sway 56s ease-in-out infinite alternate; }
+.elys-forest-near { --elys-sway: 1.8%; animation: elys-sway 38s ease-in-out infinite alternate; }
+.elys-mist-far { animation: elys-mist 70s ease-in-out infinite alternate; }
+.elys-mist-near { animation: elys-mist 46s ease-in-out infinite alternate; }
+.elys-forest-mid .elys-pulse { animation: elys-pulse 4.6s ease-in-out infinite alternate; }
+.elys-forest-near .elys-pulse { animation: elys-pulse 3.4s ease-in-out -1.7s infinite alternate; }
+.elys-spore-group-1 { animation: elys-spore-a 14s ease-in-out infinite alternate; }
+.elys-spore-group-2 { animation: elys-spore-b 19s ease-in-out infinite alternate; }
+.elys-shafts { animation: elys-shaft 9s ease-in-out infinite alternate; }
+
+@keyframes elys-sway { from { transform: translateX(calc(var(--elys-sway) * -1)); } to { transform: translateX(var(--elys-sway)); } }
+@keyframes elys-mist { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@keyframes elys-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes elys-spore-a { from { transform: translateY(2px); opacity: 0.5; } to { transform: translateY(-8px); opacity: 0.95; } }
+@keyframes elys-spore-b { from { transform: translateY(-4px); opacity: 0.9; } to { transform: translateY(6px); opacity: 0.45; } }
+@keyframes elys-frond { from { transform: rotate(-0.9deg); } to { transform: rotate(1.1deg); } }
+@keyframes elys-breathe { from { transform: scale(1); } to { transform: scale(1.012); } }
+@keyframes elys-shaft { from { opacity: 0.55; } to { opacity: 1; } }
+
+@media (max-width: 519px) { .elys-giant { opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) {
+  .elys-layer, .elys-pulse, .elys-spore-group { animation: none !important; }
+}
+@media (forced-colors: active) {
+  .bridge-viewport > .viewport-world { display: none; }
+}

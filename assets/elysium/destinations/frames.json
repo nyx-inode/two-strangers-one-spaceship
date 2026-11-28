@@ -1,0 +1,139 @@
+{
+  "status": "real decoded video frames (AVAssetImageGenerator, zero tolerance, original resolution); not concept art",
+  "videoTrack": {
+    "fps": 24,
+    "frames": 190,
+    "videoDurationMs": 7917,
+    "containerDurationMs": 7929,
+    "lastFramePtsMs": 7875
+  },
+  "mae255VsLosslessPng": "1.05-1.46",
+  "frames": [
+    {
+      "file": "01_arrival_valley.webp",
+      "sourceVideo": "assets/Transitions /travel_01_02.mp4",
+      "frameIndex": 0,
+      "timestampMs": 0,
+      "timestampSeconds": 0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 253754,
+      "note": "first frame; clean, no fade-in"
+    },
+    {
+      "file": "02_waterfall_approach.webp",
+      "sourceVideo": "assets/Transitions /travel_01_02.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1280,
+        720
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 205106,
+      "note": "last decoded frame"
+    },
+    {
+      "file": "03_ancient_treeline.webp",
+      "sourceVideo": "assets/Transitions /travel_02_03.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 578498,
+      "note": "last decoded frame"
+    },
+    {
+      "file": "04_planet_vista.webp",
+      "sourceVideo": "assets/Transitions /travel_03_04.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 430572,
+      "note": "last decoded frame"
+    },
+    {
+      "file": "05_deep_forest_sanctuary.webp",
+      "sourceVideo": "assets/Transitions /travel_04_05.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 510022,
+      "note": "last decoded frame"
+    },
+    {
+      "file": "ending_starlight_synchrony.webp",
+      "sourceVideo": "assets/Ending Animations/Starlight Synchrony.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1280,
+        720
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 310630,
+      "note": "last decoded frame"
+    },
+    {
+      "file": "ending_glorious_detour.webp",
+      "sourceVideo": "assets/Ending Animations/Glorious Detour.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1280,
+        720
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 264660,
+      "note": "last decoded frame"
+    },
+    {
+      "file": "ending_beautifully_unqualified.webp",
+      "sourceVideo": "assets/Ending Animations/Beautifully Unqualified.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1280,
+        720
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 292114,
+      "note": "last decoded frame"
+    },
+    {
+      "file": "ending_questionable_success.webp",
+      "sourceVideo": "assets/Ending Animations/Questionable Success.mp4",
+      "frameIndex": 189,
+      "timestampMs": 7875,
+      "timestampSeconds": 7.875,
+      "resolution": [
+        1280,
+        720
+      ],
+      "encoding": "WebP (Chrome canvas.toDataURL quality 0.95, lossy)",
+      "bytes": 231516,
+      "note": "last decoded frame"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+.bridge-viewport > .viewport-world.scene-world { position: absolute; inset: 0; z-index: 1; }
+/* PROP-02 exterior scene backdrop (js/art/scene_backdrop.js). Static plate per mission with a motion highlight masked to the
+   object already in the plate. Only transform and opacity animate. */
+.viewport-world.scene-world { position: absolute; inset: 0; overflow: hidden; background: #06081e; }
+.scene-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; animation: elys-art-in 0.9s ease-out both; }
+.scene-arrival .scene-plate, .scene-waterfall .scene-plate { object-position: 50% 42%; }
+.scene-treeline .scene-plate { object-position: 50% 45%; }
+.scene-planet .scene-plate { object-position: 50% 40%; }
+.scene-sanctuary .scene-plate { object-position: 50% 50%; }
+/* Plate frame: reproduces object-fit: cover with object-position (0.5, --py) so child percentages are plate percentages. */
+.scene-cam { container-type: size; }
+.scene-waterfall { --ar: 1.8441; --py: 0.42; }
+.scene-treeline { --ar: 1.1571; --py: 0.45; }
+.scene-planet { --ar: 1.1571; --py: 0.4; }
+.scene-sanctuary { --ar: 1.2017; --py: 0.5; }
+.scene-frame {
+  position: absolute;
+  width: max(100cqw, calc(100cqh * var(--ar, 1.5)));
+  height: max(100cqh, calc(100cqw / var(--ar, 1.5)));
+  left: calc((100cqw - max(100cqw, calc(100cqh * var(--ar, 1.5)))) * 0.5);
+  top: calc((100cqh - max(100cqh, calc(100cqw / var(--ar, 1.5)))) * var(--py, 0.5));
+}
+.scene-frame .scene-plate { object-fit: fill; }
+/* Rotating planet (js/planet_ui.js paints the sphere). Box = painted disc plus 4 px, as percent of the 545 x 471 plate. */
+.scene-planet-canvas { position: absolute; left: 55.6%; top: -2.97%; width: 47.34%; height: 54.78%; pointer-events: none; display: block; }
+/* Falling-water highlight: a tall motion texture scrolls downward inside a mask region over the baked cascade; spray breathes. */
+.scene-water { position: absolute; pointer-events: none; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.scene-water-strip { position: absolute; inset: 0; overflow: hidden; }
+.scene-water-img { position: absolute; left: 0; top: 0; width: 100%; height: 200%; opacity: 0.5; mix-blend-mode: screen; animation: scene-water-fall 3.4s linear infinite; }
+.scene-water-spray { position: absolute; left: -40%; right: -40%; bottom: -8%; height: 34%; background: radial-gradient(ellipse at 50% 60%, rgba(214, 244, 255, 0.5), transparent 70%); opacity: 0.4; animation: elys-spray 5s ease-in-out infinite alternate; }
+@keyframes scene-water-fall { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.scene-water-waterfall-0 { left: 34%; top: 8%; width: 30%; height: 48%; }
+.scene-water-waterfall-0 .scene-water-img { animation-duration: 3.2s; }
+.scene-water-waterfall-1 { left: 58%; top: 10%; width: 18%; height: 44%; }
+.scene-water-waterfall-1 .scene-water-img { animation-duration: 3.8s; animation-delay: -1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-plate, .scene-water-img, .scene-water-spray { animation: none !important; }
+}
+/* ---- Atmosphere over the plate ---- */
+.scene-cam { position: absolute; inset: 0; transform-origin: 50% 58%; }
+.scene-mist { position: absolute; left: -10%; right: -10%; pointer-events: none; opacity: 0.55; will-change: transform, opacity; }
+.scene-mist-low { bottom: -4%; height: 38%; background: radial-gradient(ellipse at 30% 70%, rgba(120, 220, 230, 0.28), transparent 62%), radial-gradient(ellipse at 75% 80%, rgba(170, 140, 255, 0.24), transparent 60%); animation: scene-mist-drift 18s ease-in-out infinite alternate; }
+.scene-mist-high { top: 28%; height: 30%; background: radial-gradient(ellipse at 60% 50%, rgba(160, 235, 255, 0.14), transparent 65%); opacity: 0.4; animation: scene-mist-drift 26s ease-in-out infinite alternate-reverse; }
+@keyframes scene-mist-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+.scene-spores { position: absolute; inset: 0; pointer-events: none; }
+.scene-spores .elys-spore-canvas { display: block; width: 100%; height: 100%; }
+/* ---- Cinematic travel (6.2 s, same as JOURNEY_MS) ----
+   The departure plate dollies forward and dissolves; the destination starts nearer, fades in and settles with a slight bank;
+   mist rushes past and the spore canvas streams (js/spore_ui.js flight factor). Transform and opacity only. */
+.scene-from { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; pointer-events: none; user-select: none; display: none; transform-origin: 50% 58%; }
+.mission-stage[data-journey="flying"] .scene-from { display: block; animation: scene-leave 6.2s ease-in-out both; }
+.mission-stage[data-journey="flying"] .scene-cam { animation: scene-arrive 6.2s cubic-bezier(0.2, 0.55, 0.15, 1) both; }
+.mission-stage[data-journey="flying"] .scene-plate { animation: none; }
+.mission-stage[data-journey="flying"] .scene-mist { animation: scene-mist-rush 6.2s ease-in-out both; }
+.mission-stage[data-journey="flying"] .scene-world { animation: scene-bank 6.2s ease-in-out both; }
+@keyframes scene-leave {
+  0% { opacity: 1; transform: scale(1) rotate(0deg); }
+  30% { opacity: 1; transform: scale(1.25) rotate(0.4deg); }
+  62% { opacity: 0; transform: scale(1.6) rotate(0.8deg); }
+  100% { opacity: 0; transform: scale(1.8) rotate(0.8deg); }
+}
+@keyframes scene-arrive {
+  0%, 22% { opacity: 0; transform: scale(1.3); }
+  58% { opacity: 1; transform: scale(1.14); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes scene-mist-rush {
+  0% { opacity: 0.4; transform: translateX(-8%) scale(1); }
+  45% { opacity: 0.95; transform: translateX(6%) scale(1.5); }
+  100% { opacity: 0.5; transform: translateX(0) scale(1); }
+}
+@keyframes scene-bank {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  40% { transform: rotate(-0.7deg) scale(1.04); }
+  70% { transform: rotate(0.4deg) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-mist, .scene-world, .scene-cam, .scene-from { animation: none !important; }
+  .scene-from, .scene-spores { display: none !important; }
+}
+@media (max-width: 600px) { .scene-mist-high { display: none; } }
