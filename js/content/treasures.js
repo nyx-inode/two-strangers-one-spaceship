@@ -97,3 +97,23 @@ export const TREASURES = Object.freeze([
   }),
 ]);
 export const treasureByCode = (code) => TREASURES.find((t) => t.code === code) ?? null;
+/**
+ * SD-14 Phase 2 (13.2): the nine PHYSICAL treasures that carry a redeemable favour: the five catalogue treasures above plus four
+ * promoted Mission 1 herrings (user decision). Data only. `TREASURES` stays the five that the local chest prototype and Explore Mode
+ * use; the chest, hotspots and discovery paths for the promoted four are task 13.3. `art` names the existing builder:
+ * 'treasure' = buildTreasureArt(code), 'sprite' = buildTreasureSprite(code). The rock and the pebble share one sprite (no distinct
+ * existing art fits; see docs/ELYSIUM_TREASURE_REWARDS.md).
+ */
+const physical = (id, name, source, art, extra = {}) => Object.freeze({ id, name, source, art: Object.freeze(art), ...extra });
+export const PHYSICAL_TREASURES = Object.freeze([
+  physical('dramatic_lightbulb', 'One Very Dramatic Lightbulb', 'promoted_herring', { kind: 'sprite', code: 'vine_bulb' }, { from: 'vine' }),
+  physical('magical_mushroom', 'Magical Mushroom', 'promoted_herring', { kind: 'sprite', code: 'cap_mushroom' }, { from: 'mushl' }),
+  physical('confident_rock', 'Rock With Confidence Issues', 'promoted_herring', { kind: 'sprite', code: 'glow_pebble', shared: true }, { from: 'river' }),
+  physical('whispering_seed', 'Whispering Seed', 'catalogue', { kind: 'treasure', code: 'whispering_seed' }),
+  physical('autograph_pebble', 'Pebble That Will Not Be Taking Autographs', 'promoted_herring', { kind: 'sprite', code: 'glow_pebble', shared: true }, { from: 'river' }),
+  physical('babel_pearl', 'Babel Pearl', 'catalogue', { kind: 'treasure', code: 'babel_pearl' }),
+  physical('starlight_compass', 'Starlight Compass', 'catalogue', { kind: 'treasure', code: 'starlight_compass' }),
+  physical('frozen_memory_shard', 'Frozen Memory Shard', 'catalogue', { kind: 'treasure', code: 'frozen_memory_shard' }),
+  physical('heart_of_the_cosmos', 'Heart of the Cosmos', 'catalogue', { kind: 'treasure', code: 'heart_of_the_cosmos' }),
+]);
+export const physicalTreasureById = (id) => PHYSICAL_TREASURES.find((t) => t.id === id) ?? null;

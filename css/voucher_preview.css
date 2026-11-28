@@ -1,0 +1,24 @@
+/* SD-14 Phase 2: local-only treasure voucher preview. Loaded by js/vouchers/preview_ui.js only. System fonts, no inline styles. */
+html, body { overflow: auto; height: auto; }
+.vp { display: block; max-width: 1200px; margin: 0 auto; padding: 1rem; color: #e8e6f2; background: #0b0a18; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; min-height: 100vh; }
+.vp h1 { font-size: 1.4rem; margin: 0 0 0.5rem; color: #f3dba6; }
+.vp h2 { font-size: 1.1rem; margin: 0 0 0.6rem; color: #e8cf94; }
+.vp-note { font-size: 0.9rem; color: #cfc3e8; margin: 0 0 1rem; }
+.vp-section { margin: 1.5rem 0; }
+.vp-ref-img { display: block; width: min(100%, 420px); height: auto; border-radius: 6px; }
+.vp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 0.75rem; }
+.vp-thumb { display: flex; flex-direction: column; gap: 0.4rem; align-items: center; min-height: 44px; padding: 0.4rem; border: 1px solid #3c324e; border-radius: 8px; background: #111023; color: #e8e6f2; font: inherit; cursor: pointer; }
+.vp-thumb:focus-visible, .vp-input:focus-visible, .vp-button:focus-visible { outline: 3px solid #f3dba6; outline-offset: 2px; }
+.vp-thumb-name { font-size: 0.8rem; text-align: center; }
+.vp-canvas { display: block; width: 100%; height: auto; background: #111023; }
+.vp-main { max-width: 760px; margin: 0 auto; border-radius: 6px; }
+.vp-stage { padding: 0.5rem 0; }
+.vp-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0.6rem; align-items: end; }
+.vp-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+.vp-label { color: #cfc3e8; }
+.vp-input { min-height: 44px; padding: 0.4rem; border-radius: 6px; border: 1px solid #564868; background: #1a1830; color: #f2f0fa; font: inherit; }
+.vp-field input[type="checkbox"] { width: 24px; height: 24px; }
+.vp-button { min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 6px; border: 1px solid #b29458; background: #1a1830; color: #f3dba6; font: inherit; cursor: pointer; }
+.vp-button[aria-pressed="true"] { background: #3a2f55; }
+.vp-primary { background: #f3dba6; color: #111023; font-weight: 700; }
+.vp-button:disabled { opacity: 0.45; cursor: not-allowed; }

@@ -33,6 +33,7 @@ Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass
 | Gameplay UX polish (section 10, SD-10) | Approved; 10.1 and 10.2 implemented on automated checks; 10.3 documentation done | Planned / Not Implemented. Browser and audio checks Not Tested |
 | Immersive cinematic environment (section 11, SD-11) | Approved; 11.1 done (assets and manifest only); 11.2 implemented on automated checks and offline headless Chrome, visual result partial (see entry); 11.3 implemented and browser-verified (see entry); 11.4 implemented, alignment verified in headless Chrome (see entry); 11.5-11.6 not started | Planned / Not Implemented. Real-GPU, Safari/Firefox, mobile-device and GitHub Pages checks Not Tested |
 | After Hours: AIRLOCK (section 12, SD-12) | Approved; 12.1-12.4 implemented, and the live guarded portion of 12.5 passed | Browser route acceptance is Not Tested; task 12.5 remains open |
+| Elysium treasure overhaul (section 13, SD-14) | Approved; phases 1-2 (13.1, 13.2) authorised, 13.3 needs approval after the 13.2 visual review, 13.4 not started | Planned / Not Implemented. No SQL applied. Browser checks Not Tested |
 
 ### Decision index
 | ID | One line | Location |
@@ -50,6 +51,7 @@ Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass
 | SD-11 | Immersive cinematic environment upgrade (ELYSIUM Season 1), tasks 11.1-11.6 | "Scope_Decision SD-11" |
 | SD-12 | After Hours: AIRLOCK (Captain's Quarters), one adult two-player game, tasks 12.1-12.5 | "Scope_Decision SD-12" |
 | SD-13 | Spicy 18+ may use direct adult terminology (refines the SD-12 content ceiling); authored bank content architecture | "Scope_Decision SD-13" |
+| SD-14 | Elysium treasure hunt, redeemable favours and shareable vouchers, tasks 13.1-13.4 (phases 1-2 authorised) | "Scope_Decision SD-14" |
 
 ### Verified and unverified functionality
 - Verified by automated tests: pure logic (outcomes, endings JS, Ships_AI, journal, validators, state, sync, view-models), mount reconcile, cards, avatars, stage, SVG helper, scene capability, target guard.
@@ -2169,3 +2171,66 @@ The 11.4 ambient engine is reused. Every effect is low alpha, and none of them w
 - **Model note.** The session context reports Claude Sonnet 5.5. Which model executed each sub-agent batch cannot be verified from the agent, so no per-batch attribution is claimed.
 - **Known limitations.** Editorial quality is unrated and the checks are mechanical; jokes, tone and fairness need the user's review of the three documents. Duplicate detection is lexical. spi-117 ("Lights On") was kept and may be replaced. The review sample has no seat for rare formats. Starters are not checked for repeats by the validator. Browser behaviour beyond the one headless Chrome run (Safari, Firefox, real phones, real GPU), the production game route, and live Supabase behaviour are Not Tested. At 1280 x 900 the Romantic generator view shows a large empty area above the quarters panel (existing layout, not changed).
 - **Status.** Task 12.2 stays open pending editorial approval. No other task status was changed. No gameplay, SQL, asset, dependency or Captain's Quarters behaviour changed.
+
+## Scope_Decision SD-14: Elysium treasure hunt, redeemable favours and shareable vouchers (APPROVED by the user)
+
+Documentation record only. Implementation is phased; only phases 1-2 are authorised now.
+
+- **Baseline.** Commit `7521efd`, tag `checkpoint-pre-elysium-overhaul`, branch `feature/elysium-treasure-overhaul`; clean tree verified before work began.
+- **Golden Ticket reference asset.** `assets/Artwork relics/ElysiumTicket.png`, 846x900 px, sha256 `2a73acb26e3d3cc775750b8b707784e4edf7d384db32fe4bc666ae69bb3fc5fc`, tracked in git. Preserve byte-for-byte (no edit, re-encode or move).
+- **Scope summary.**
+  - Every physical treasure is obtainable and auto-deposited into the Elysium Treasure Chest. Existing artwork and quirky names are unchanged.
+  - An authored bank of exactly 50 favours with stable ids replaces the decorative descriptions.
+  - Five preferred fixed mappings: One Very Dramatic Lightbulb -> 01 The Confession Pass; Magical Mushroom -> 11 Netflix Royalty Pass; Rock With Confidence Issues -> 21 The Wardrobe Director; Whispering Seed -> 31 The Golden Ticket (with `ElysiumTicket.png` as its dedicated reward artwork); Pebble That Will Not Be Taking Autographs -> 02 Love Letter Delivery. Any name discrepancy against the real catalogue is reported, not silently fixed.
+  - Assignment is deterministic, adventure-stable, independent of discovery order, and versioned.
+  - One reusable, data-driven voucher renderer modelled on the Golden Ticket design.
+  - Exports: original voucher (about 0.94 aspect), Instagram Story 1080x1920, feed 1080x1350. Web Share API with save and copy fallbacks.
+  - Single-use redemption with states Available, Requested, Accepted/Awaiting fulfilment, Redeemed, Expired. Separate redemption and fulfilment deadlines. Redeemed and expired vouchers are kept as souvenirs.
+  - The cockpit Collectible section is removed completely.
+  - Post-adventure Elysium revisit and missed-treasure hunting, without replaying missions or cinematics.
+  - Existing saves stay compatible.
+  - Local-only treasure preview through the existing preview gate.
+  - Excluded: new artwork, AI services, new dependencies, production deploy, AIRLOCK changes (task 12.2 stays open; 12.4 and 12.5 are not started by this decision).
+- **Headline deviation (deliberate, user's explicit instruction).** The voucher headline is the ARTIFACT name. The reference artwork uses the reward title as headline with the artifact on a small line above it.
+- **Visual reference observations** (from inspecting the actual image): deep navy background; centred three-line header (TWO STRANGERS, ONE SPACESHIP / gold "✧ ELYSIUM ✧" / TREASURE REWARD CERTIFICATE); diagonal trail of small grey star dots; two soft purple concentric ellipses as a halo behind a central gold illustration; two gold four-point sparkles; small-caps "DISCOVERED ARTIFACT · NAME" line; gold bold title; white description; muted italic note; thin divider; two-column grey labels with gold values (VALIDITY / REDEMPTIONS); outlined gold rounded status pill (UNREDEEMED); centred footer "Some treasures are worth more than gold." The text is embedded in the PNG, so other vouchers recreate the layout on canvas, and the Golden Ticket uses a non-destructive source-rectangle draw of the ticket and halo region.
+- **Phases.**
+  1. Audit and reward foundation (task 13.1).
+  2. Voucher renderer, five-voucher preview and PNG export; STOP for user visual approval (task 13.2).
+  3. Integration (task 13.3), only after approval.
+  4. Final verification (task 13.4).
+- **Authorisation.** Only phases 1-2 now. No SQL migrations are applied in phases 1-2.
+- **Credits.** Per SD-08; no estimate given.
+- **Status.** Planned / Not Implemented. Browser and device checks Not Tested.
+
+## SD-14 Phase 1 (task 13.1): audit and reward foundation (checkpoint)
+- **Delivered (not wired into the game):** `docs/ELYSIUM_TREASURE_REWARDS.md` (audit, 50-favour table, mappings, rules, versioning, Phase 3 SQL needs); `scripts/artwork_baseline.mjs` and `docs/ELYSIUM_ARTWORK_BASELINE.json` (44 asset hashes plus 17 SVG builder markup hashes; `--verify` also compares against `7521efd`; ElysiumTicket.png sha256 `2a73acb2...c5fc` confirmed); `js/content/rewards.js` (50 rewards, `BANK_VERSION` 1); `js/content/reward_assignment.js` (`ASSIGNMENT_VERSION` 1, `assignRewards`, `assignmentFor`); `tests/unit/rewards.test.js`.
+- **Findings.** 5 catalogue treasures, only Whispering Seed reachable (Mission 1 is the only Explore Mode mission). Four of the five user names (lightbulb, mushroom, rock, pebble) are Mission 1 red-herring lines, not catalogue treasures, and "rock" and "pebble" are the same hotspot, so rewards 01, 02, 11, 21 are reserved and unassigned pending a user decision. Discovery and chest are in-memory only; PROP-03 SQL is not deployed (proposal file only). Collectibles (6, server, feed endings) and treasures (5, local) are separate systems. The cockpit Collectible section is the `collectible-chip` block in `renderReveal` (`js/main.js`) with CSS in `css/stage.css`.
+- **Tests.** Focused run (rewards, treasure-chest, explore): 34 pass, 0 fail. Full suite not run. Browser checks Not Tested. No SQL applied, no artwork, AIRLOCK or gameplay change.
+
+## SD-14 Phase 2 (task 13.2): voucher renderer, five-voucher preview and PNG export (checkpoint)
+- **Delivered (not wired into the game):** `js/vouchers/` (layout, renderer, preview data, gate, preview UI), `css/voucher_preview.css`, one gated branch in `js/main.js`, `tests/unit/vouchers.test.js`, screenshots in `docs/screenshots/vouchers/`. Details, measured reference colours, headline decision, Golden Ticket handling, export sizes and fidelity assessment: `docs/ELYSIUM_TREASURE_REWARDS.md` section "Voucher renderer".
+- **Preview:** `/?preview=treasure#/preview/treasure`, local host only.
+- **Decisions.** Artifact name is the headline (user override), reward title is the small line `UNLOCKED · TITLE`; the Golden Ticket voucher follows the reference exactly. Rock and pebble share one existing sprite (no distinct art).
+- **Tests.** `vouchers.test.js` 15 pass; with `rewards.test.js` 24 pass, 0 fail. `node --check` clean, `git diff --check` clean, security grep adds no new hits (pre-existing `.style.setProperty` in `js/explore_ui.js`). `node scripts/artwork_baseline.mjs --verify`: 44 files and 17 SVG builders match.
+- **Browser (headless Chrome, macOS, local http server).** Preview at 1440x900 and 390x844 (no horizontal overflow); 11 PNG exports viewed and compared with `ElysiumTicket.png`; click-to-open, status/format change, longest-name toggle and Save PNG blob (image/png, named file) exercised through CDP; forced image failure returns `ok:false` with a non-blank canvas.
+- **Not Tested.** Safari, Firefox, real phones, native share, disk download, production.
+- **Status.** Implemented on automated checks and headless Chrome; the user's visual approval is PENDING. **13.3 must not start** until the user approves. No SQL, no artwork, no AIRLOCK change.
+
+## SD-14 Phase 2 corrections (task 13.2 follow-up)
+- **Scope.** User-approved voucher design, corrections only; 13.3 not started (no gameplay wiring, chest, cockpit, hotspots, SQL, persistence or sharing integration). No artwork, AIRLOCK, task 12.2 or dependency change. Branch `feature/elysium-treasure-overhaul`; nothing committed.
+- **Catalogue (user decision, supersedes the earlier no-new-treasures limit).** Nine physical treasures in `PHYSICAL_TREASURES` (`js/content/treasures.js`): the five catalogue treasures plus `dramatic_lightbulb`, `magical_mushroom`, `confident_rock`, `autograph_pebble`. `TREASURES` stays five (chest and Explore tests unchanged). Fixed rewards 01/11/21/31/02; the other four draw from 45, keyed by treasure id only. `ASSIGNMENT_VERSION` 2; no persisted assignment exists, so no migration.
+- **Rock and Pebble artwork.** Still the shared `glow_pebble` sprite. Inspected the art library, `assets/elysium/*` and the three relic JPEGs; none fits (reasons in the doc). Needs new artwork if the user wants a difference.
+- **Validity root cause.** The stress fixture kept reward 31 but swapped in Netflix text, and validity was a pre-computed string on the data. Now derived only from reward definition plus timestamps via the new `js/content/reward_timing.js` (redemption deadline, fulfilment deadline, active duration, `isExpired` applying only to the redemption deadline).
+- **Presentation.** New status labels (internal ids kept); divider and bar inset 40; art +15%; balanced headline wrap; Story recomposed (1.2 scale over 846x1600 logical, safe zones asserted); personalisation by owner role; preview extended to nine treasures, 50 rewards, fixtures labelled as test fixtures; `voucher_export.js` returns images only.
+- **Tests (focused only).** reward-timing, rewards, vouchers, treasure-chest, explore: 67 pass, 0 fail. `node --check` clean on `js/content` and `js/vouchers`, `git diff --check` clean, security grep on `js/vouchers`, `js/content`, `index.html` finds nothing. `node scripts/artwork_baseline.mjs --verify`: 44 files and 17 SVG builders match the JSON and 7521efd. Full suite not run.
+- **Browser (headless Chrome 2x, local http.server, temp harness deleted).** 17 PNGs plus a preview screenshot in `docs/screenshots/vouchers/`, all viewed. Observed: ticket crop is the real PNG; divider and bar now clearly inset; Netflix 31-days-ago voucher shows `Until <date>`, EXPIRED, dimmed art; two-line headline balanced after a fix (first export left "Me" alone on the second line); Story keeps header, art, text and bar inside the safe zones with empty bands only in the safe areas; personalised line reads `For Sam · from Alex` for a Co-Pilot owner; redeemed stamp overlaps the halo edge as designed. Honest caveats: the compass and the mushroom art now slightly exceed the inner halo (still inside the outer one); the shared rock/pebble art looks identical; the preview reference image is the unedited original and still reads UNREDEEMED. Not Tested: Safari, Firefox, real phones, share sheets, real GPU, production.
+- **Phase 3 plan** written in `docs/ELYSIUM_TREASURE_REWARDS.md` (placements per frame, revisit flow, migration, collectible removal and ending-independence tests, SQL `sql/06_elysium_treasures.sql`, sharing). Pending user decisions: entitlement ownership (A independent per player, recommended, or B per discoverer); moving the Whispering Seed to M5 and Heart to M4; fate of the `river` herring.
+- **Status.** 13.2 corrections complete on automated checks and headless Chrome. 13.3 not started and still needs the user's approval.
+## SD-14 Phase 2 final approval (task 13.2 closed)
+- **Approval.** The user gave FINAL visual approval of Phase 2 (voucher design and revised Story composition). 13.3 not started.
+- **Final corrections.** Validity wording now comes from one rule in `js/content/reward_timing.js` (`validityLabelAt(now)`): expired -> `Expired on D`, active timed -> `Until D`, unknown deadline -> `Within 30 days of discovery`, no expiry -> `Anytime`. Dates are en-GB, always UTC. The Golden Ticket (31) shows `Anytime`, following the user's rule for rewards without expiry. Expired artwork is no longer faded; only the EXPIRED pill marks it. REDEEMED stamp unchanged.
+- **Fixture finding.** The 31-day fixture uses the real clock (system date 28 Nov 2026): discovered 28 Oct 2026 + 30 days = 27 Nov 2026, so the old "Until 27 Nov 2026" was correct arithmetic. Only the wording was wrong. No date bug.
+- **Exports.** `feed-lightbulb.png` opened and inspected: no defects. `expired-netflix-31-days.png` re-exported (full colour, "Expired on 27 Nov 2026").
+- **Tests.** rewards, reward-timing, vouchers: 44 pass, 0 fail. Baseline `--verify` passes.
+- **Approved decisions for Phase 3 (not implemented).** Ownership Option A: one shared room discovery plus independent per-player entitlements, both referencing the same assigned reward. Nine treasures and five fixed mappings approved. Assignment version 2 is persisted with the reward-definition version. Locations: M1 lightbulb in the yellow vine lights, mushroom is the large purple mushroom; M2 Babel Pearl in blue sparks between the falls, Pebble on wet shoreline rocks (replaces the old river decoy); M3 Starlight Compass on the floating islands, Rock on the cliff beside the falls; M4 Frozen Memory Shard in cyan root veins, Heart of the Cosmos at the light at the tunnel's end; M5 Whispering Seed and Golden Ticket in the roots of the sunlit tree. Mission fields of Whispering Seed and Heart of the Cosmos change accordingly. Shared `glow_pebble` sprite accepted for Rock and Pebble. Minor illustration overlap approved.
+- **Not Tested.** Safari, Firefox, real phones, production.

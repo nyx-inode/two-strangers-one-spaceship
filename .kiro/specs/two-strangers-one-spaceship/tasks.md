@@ -441,7 +441,7 @@ Rules:
   - [x] 12.1 SQL schema, RLS and RPCs for AIRLOCK (`sql/05_after_hours.sql`)
     - New tables for sessions, rounds, sealed answers and question fingerprints; RLS with the decisions privacy model; SECURITY DEFINER RPCs with fixed `search_path`, explicit grants to `authenticated`, revoked from public/anon; Realtime publication unchanged (no answer content published)
     - Acceptance: partner sealed answer unreadable before reveal via direct queries; own sealed answer readable only by its author until both have sealed; answers deleted at session end and stale sessions (older than 24 h) purged on next access; only fingerprints persist; Layer A tests extended in `tests/sql/` under the existing target guard; static review done; live verification recorded in task 12.5
-  - [-] 12.2 Procedural question generator
+  - [ ] 12.2 Procedural question generator
     - Revision (SD-13): the combinatorial grammar was replaced by an authored question bank (`js/after_hours/bank/`); stage 1 of 4 (architecture, validator, preview review tools, tests) done with placeholders only; stages 2-4 author the real questions per category. Still open. See `docs/PROJECT_RECORD.md`.
     - Pure module: combinatorial grammar seeded by a server-issued session seed, four intensity levels (Slow Burn, Rising Heat, Dangerously Close, Uncharted Territory) with escalation, Breach follow-ups from revealed answers, fingerprint and token-overlap deduplication against room history, content validation against the ceiling (bold and suggestive, never graphically explicit; no minors, non-consent, coercion, real-person details or illegal content)
     - Acceptance: both clients generate identical prompts from the same seed and state; no repeated or near-duplicate prompts in a room; property tests (fast-check) plus unit tests; no external LLM
@@ -454,6 +454,23 @@ Rules:
   - [ ] 12.5 Two-player verification, privacy checks and regression
     - Live two-session run on the approved throwaway project after the user applies the SQL; direct-query privacy checks; security grep from development-workflow.md
     - Acceptance: both clients see identical prompts; partner answer unreadable before reveal; answers deleted at session end; only fingerprints persist; no regression to existing tests (`node --test` green); anything not run is labelled Not Tested
+
+- [ ] 13. Elysium treasure overhaul (SD-14; user-approved, phased)
+
+  - Scope recorded in docs/PROJECT_RECORD.md as SD-14. Only 13.1 and 13.2 are authorised now. No SQL migrations applied in those phases; no new artwork, AI services, dependencies, production deploy or AIRLOCK changes. Credits follow SD-08. `assets/Artwork relics/ElysiumTicket.png` is preserved byte-for-byte
+  - [x] 13.1 Phase 1: audit and reward foundation
+    - Catalogue audit with the real artifact count and discovery-path coverage (every treasure obtainable); artwork hash baseline (ElysiumTicket.png sha256 recorded); bank of exactly 50 favours with stable ids; deterministic, adventure-stable, discovery-order-independent, versioned assignment with the five fixed mappings (name discrepancies reported); persistence and SQL needs identified, not applied
+    - Acceptance: focused tests green (`node --test`); docs/ELYSIUM_TREASURE_REWARDS.md started; anything not run in a browser labelled Not Tested
+  - [x] 13.2 Phase 2: voucher renderer, five-voucher preview, local preview and PNG export (stop for visual approval)
+    - Reusable data-driven renderer modelled on the Golden Ticket with the artifact name as headline; five representative vouchers plus the Golden Ticket reference; original, Story (1080x1920) and feed (1080x1350) formats; Available and Redeemed states; long-name test; local-only preview via the existing preview gate
+    - Acceptance: exported PNGs actually inspected; CSP respected; STOP and wait for user visual approval before 13.3
+    - Corrections note (SD-14 Phase 2 corrections): nine physical treasures (`PHYSICAL_TREASURES`), shared `js/content/reward_timing.js` (validity now derived from reward + timestamps), new status labels, inset divider/bar, recomposed Story, owner-role personalisation, preview extended to nine treasures and 50 rewards, Phase 3 plan in docs/ELYSIUM_TREASURE_REWARDS.md. Rock and Pebble still share one sprite. 13.3 not started.
+  - [ ] 13.3 Phase 3: treasure hunt and Elysium integration (requires approval after 13.2)
+    - Auto-deposit into the Treasure Chest, redemption lifecycle (Available, Requested, Accepted/Awaiting fulfilment, Redeemed, Expired) with redemption and fulfilment deadlines, souvenirs kept, Web Share with save/copy fallbacks, cockpit Collectible section removed, post-adventure Elysium revisit and missed-treasure hunting, existing-save compatibility; SQL only as the user applies it
+    - Acceptance: security and privacy rules preserved; no replay of missions or cinematics needed; tests green
+  - [ ] 13.4 Phase 4: final verification
+    - Full `node --test`, security grep from development-workflow.md, browser checks actually performed and recorded
+    - Acceptance: results recorded in docs/PROJECT_RECORD.md; anything not run labelled Not Tested
 
 ## Notes
 
@@ -527,7 +544,11 @@ Rules:
     { "id": 56, "tasks": ["12.1", "12.2"] },
     { "id": 57, "tasks": ["12.3"] },
     { "id": 58, "tasks": ["12.4"] },
-    { "id": 59, "tasks": ["12.5"] }
+    { "id": 59, "tasks": ["12.5"] },
+    { "id": 60, "tasks": ["13.1"] },
+    { "id": 61, "tasks": ["13.2"] },
+    { "id": 62, "tasks": ["13.3"] },
+    { "id": 63, "tasks": ["13.4"] }
   ]
 }
 ```

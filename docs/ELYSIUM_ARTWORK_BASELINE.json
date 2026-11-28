@@ -1,0 +1,248 @@
+{
+  "baseCommit": "7521efd",
+  "ticket": {
+    "path": "assets/Artwork relics/ElysiumTicket.png",
+    "sha256": "2a73acb26e3d3cc775750b8b707784e4edf7d384db32fe4bc666ae69bb3fc5fc"
+  },
+  "files": {
+    "assets/Artwork relics/ElysiumTicket.png": {
+      "sha256": "2a73acb26e3d3cc775750b8b707784e4edf7d384db32fe4bc666ae69bb3fc5fc",
+      "bytes": 157238,
+      "tracked": true
+    },
+    "assets/Artwork relics/RvCazDjDugkqxhX4LnuYn49hDwYpEKGxv_QyLRC8ohuBkQsRuRkD5OsIqsb1qpqojEEWAcR99zyMt2TebalIQcidbbAfM51CzCoYhVdhDZkQ15KKoLXPG5aiFHjfpkILYsiHOdcmiiBh9K33qDdY5jTlwKe7B_GTWJf_aDKvuC-nVN6_gmYh6w4qedum2WSV.jpeg": {
+      "sha256": "1f7381ae6d8aa1552e8a3560bbef9cb33bf7829169279df78e13f98745a6be01",
+      "bytes": 238433,
+      "tracked": true
+    },
+    "assets/Artwork relics/gzDF_ZkF5e1JODd-6IIg9wo2KkDHpJUQPsvf2lXK7w99Ycs7pOGgRup4GSPZXPUwYqfjoduwr4lU3VaHwQrJqFl-6625o6t3BfYhTS7mJV-Jfuo7ArLll8pJbY7Ktke-IRn8L2CN3zwjjMYkar7pdXMpX3jLN9gd-4QANMENVgrpmypehxcOBk3KVskYGIPd.jpeg": {
+      "sha256": "3aaee0b3a612f4e9d843e01e186ab02a1753095f94919350a71a486f84695706",
+      "bytes": 107271,
+      "tracked": true
+    },
+    "assets/Artwork relics/mLLYyNlscZ54_VnFWd9mXCv3T_HUQVQRr--7r1qjXbW48diQsxFScwz65juXxrQdpZK8XeNugIeg-UkOBbR7_gy2-mm16Fcv3eZPiz662_dRTwtWylZnHjBuXqHjSW7cRKqTzpr0Xss0FQZb4ZRAdFb6zFMGPk4KnSpe3Yu65Bl0kuk6Rj-0NrYWCn-hOoLl.jpeg": {
+      "sha256": "71c0d349a1871abe610f3eaf379ff3fe2b547abc13414415418f26cf4fa9aa08",
+      "bytes": 49659,
+      "tracked": true
+    },
+    "assets/Ending Animations/Beautifully Unqualified.mp4": {
+      "sha256": "307027be56f5d6cfd9c8183d8e75a082f25bf8335fa38052fcc0739c56d659cb",
+      "bytes": 5525919,
+      "tracked": true
+    },
+    "assets/Ending Animations/Glorious Detour.mp4": {
+      "sha256": "c47c0313308bbf596d7345b7d187931b5f2eb702ad16533ac3b081656cc9a1a2",
+      "bytes": 5690778,
+      "tracked": true
+    },
+    "assets/Ending Animations/Questionable Success.mp4": {
+      "sha256": "ea19a3b8b6b53329a27a8f71a7e75af3b4b875f592444d2589314300891d69ab",
+      "bytes": 5590957,
+      "tracked": true
+    },
+    "assets/Ending Animations/Starlight Synchrony.mp4": {
+      "sha256": "e5ec763e587bf9deedf14436fe2403d14edac751aac90d0b6febd3e4242daaf7",
+      "bytes": 6449068,
+      "tracked": true
+    },
+    "assets/Transitions /travel_01_02.mp4": {
+      "sha256": "ba99cb9f21ddeacd859d03268c5b9e50ac8ec96afc5dbdb7fdcf57497819ed4b",
+      "bytes": 10332868,
+      "tracked": true
+    },
+    "assets/Transitions /travel_02_03.mp4": {
+      "sha256": "1f6fe9668607e7e8a1dae887ee249aaa2daf583674db42db953fa4b14eebe210",
+      "bytes": 17603850,
+      "tracked": true
+    },
+    "assets/Transitions /travel_03_04.mp4": {
+      "sha256": "921e19f953b21fc9782893f2b041ba8403355a61fa0c870195968b66217e1ef9",
+      "bytes": 12473278,
+      "tracked": true
+    },
+    "assets/Transitions /travel_04_05.mp4": {
+      "sha256": "b20af1eab11205b356c9cd54de2a8d39b7c479de32b86265c0531043a4999967",
+      "bytes": 14346406,
+      "tracked": true
+    },
+    "assets/elysium/CREDITS.md": {
+      "sha256": "1975a068bfa0b4e6b4dcdf4c2ec30fcefc4fb03cae9b5be3ecf6ae24ff15c0dc",
+      "bytes": 968,
+      "tracked": true
+    },
+    "assets/elysium/bioluminescent_points.webp": {
+      "sha256": "ca3f0612976fdd296a09add84331f513c453f0d07bb6e77e75989f6c94a3d525",
+      "bytes": 17352,
+      "tracked": true
+    },
+    "assets/elysium/destinations/01_arrival_valley.webp": {
+      "sha256": "b9d588bd1da666bff5b4842bd613288d7f8ea9bd97af94fe0e1db64c5387bf90",
+      "bytes": 253754,
+      "tracked": true
+    },
+    "assets/elysium/destinations/02_waterfall_approach.webp": {
+      "sha256": "286413874db12d1fa1595e2ee79326e1cbfcb32a2ea9d629c703d9797875c9b5",
+      "bytes": 205106,
+      "tracked": true
+    },
+    "assets/elysium/destinations/03_ancient_treeline.webp": {
+      "sha256": "fc9422fbcd8e128116fdef5d02a6bc26c9345f2879f553bb71a351280589e8f3",
+      "bytes": 578498,
+      "tracked": true
+    },
+    "assets/elysium/destinations/04_planet_vista.webp": {
+      "sha256": "5ad25305b9cfb37f7cf7d3a5a50b3a604a4ee927250f75a82cb2df964adafd1e",
+      "bytes": 430572,
+      "tracked": true
+    },
+    "assets/elysium/destinations/05_deep_forest_sanctuary.webp": {
+      "sha256": "44aae2cae70ca9f62e55eabf0079b2e35ede32a94f6335c6b646187f539bfd98",
+      "bytes": 510022,
+      "tracked": true
+    },
+    "assets/elysium/destinations/ending_beautifully_unqualified.webp": {
+      "sha256": "aa7ea76f05c2220a399b1cd41998fbf5ae7ccc16b1423bc9d8e4c09b1f82d55d",
+      "bytes": 292114,
+      "tracked": true
+    },
+    "assets/elysium/destinations/ending_glorious_detour.webp": {
+      "sha256": "5b59c2f4a028c1451f9c74aa0bd22e849acb70d660bef0b9d7ceca5527201413",
+      "bytes": 264660,
+      "tracked": true
+    },
+    "assets/elysium/destinations/ending_questionable_success.webp": {
+      "sha256": "c97dea04e8a6aed4d9d829dd6a470c35b58088dc56d27d704aa8e0447c4d0024",
+      "bytes": 231516,
+      "tracked": true
+    },
+    "assets/elysium/destinations/ending_starlight_synchrony.webp": {
+      "sha256": "0f007a1ee0ca441784cc37313708803f8b70f3b48ce33008c82a46ba25903211",
+      "bytes": 310630,
+      "tracked": true
+    },
+    "assets/elysium/destinations/frames.json": {
+      "sha256": "46b8842bbb439c0a741c45878b3701ca4bff7d3ec1bab15c28308888cc78e2b1",
+      "bytes": 3901,
+      "tracked": true
+    },
+    "assets/elysium/elysium_desktop.webp": {
+      "sha256": "fc4bfad1c61a8c3320422b8c71044ea2774eaff36156331b3825e661afe48d1c",
+      "bytes": 327430,
+      "tracked": true
+    },
+    "assets/elysium/elysium_mobile.webp": {
+      "sha256": "739ee6adf0b1f7c90466582f0655b45244bdf9bf600940fd136a99dcb088e814",
+      "bytes": 68274,
+      "tracked": true
+    },
+    "assets/elysium/elysium_tablet.webp": {
+      "sha256": "fb0b3ff6bcbafa258e3471d70a86daaa3778fd2ae2f3dae9092983cce60e29d4",
+      "bytes": 160366,
+      "tracked": true
+    },
+    "assets/elysium/foreground_edges.webp": {
+      "sha256": "7423b13ba61cc6245ab5a34f7330cdd83ecd8ae80a32d89fad3d3b21dbeaf9fd",
+      "bytes": 142342,
+      "tracked": true
+    },
+    "assets/elysium/mist_overlay.webp": {
+      "sha256": "37eb1a8874a128ab47a0eedb92801b6ffadb08d847a2741e6a7345dde66efa08",
+      "bytes": 22898,
+      "tracked": true
+    },
+    "assets/elysium/motion/planet_rings.webp": {
+      "sha256": "4499c149b7335cc0f96d3718b12715f15510223029250feee14d45be802696f5",
+      "bytes": 190272,
+      "tracked": true
+    },
+    "assets/elysium/motion/planet_sphere.webp": {
+      "sha256": "ec81c8f1f6b3110b93f0a57165e943febabafaf6f86b984a6239c79e4d2544ee",
+      "bytes": 266652,
+      "tracked": true
+    },
+    "assets/elysium/motion/waterfall_01.webp": {
+      "sha256": "31ef149c1602b6db9beb9e22e1ff3fe1f4060a790d1c514e33de33127d0c2523",
+      "bytes": 64894,
+      "tracked": true
+    },
+    "assets/elysium/scenes/01_arrival_valley.webp": {
+      "sha256": "67732c40f2d5e869ca89600ff452e1e999989fcc796b1a439e3021ead1d25e65",
+      "bytes": 138964,
+      "tracked": true
+    },
+    "assets/elysium/scenes/02_waterfall_approach.webp": {
+      "sha256": "ae9b708c9af929dc96b9ded70b191c7b66a178a0400945571a00bcd80115be02",
+      "bytes": 168976,
+      "tracked": true
+    },
+    "assets/elysium/scenes/03_ancient_treeline.webp": {
+      "sha256": "87c8c3a572a610c83be90b2971775ae8af14dbbb498f930aa994cde8c85910cf",
+      "bytes": 129416,
+      "tracked": true
+    },
+    "assets/elysium/scenes/04_planet_vista.webp": {
+      "sha256": "ce3a7870f49545309a7184b14c9cccf77504c881feb93b1b8a550deb43386392",
+      "bytes": 106544,
+      "tracked": true
+    },
+    "assets/elysium/scenes/05_deep_forest_sanctuary.webp": {
+      "sha256": "e33cde6ec938b9a6f54e711bc1a8a0f30607cee867c2c61c909ea993a267795d",
+      "bytes": 132352,
+      "tracked": true
+    },
+    "assets/elysium/scenes/MOTION_INTEGRATION.md": {
+      "sha256": "c072e2f0a46060bcb20d879257e6ac90a66a1016bfdcb13a4b98b1251835dee9",
+      "bytes": 1326,
+      "tracked": true
+    },
+    "assets/elysium/scenes/README.txt": {
+      "sha256": "1f1a09fbb8261ceaeaf5220b8730723242f14646a62b635e362615ed676f8641",
+      "bytes": 587,
+      "tracked": true
+    },
+    "assets/elysium/scenes/layers/planet_cloud_bands.png": {
+      "sha256": "18f68906ae7a838f94df4bc6a4b19d6485c699fc30b53d92a6afffc282c70b1f",
+      "bytes": 461308,
+      "tracked": true
+    },
+    "assets/elysium/scenes/layers/planet_sphere.webp": {
+      "sha256": "ec81c8f1f6b3110b93f0a57165e943febabafaf6f86b984a6239c79e4d2544ee",
+      "bytes": 266652,
+      "tracked": true
+    },
+    "assets/elysium/scenes/layers/water_motion_01.png": {
+      "sha256": "3926da393a93ff73c8efdd01518765e92d617f2700b85ca3ae72bda8d5bbabaf",
+      "bytes": 17957,
+      "tracked": true
+    },
+    "assets/elysium/scenes/layers/water_motion_02.png": {
+      "sha256": "9de3678bebdc68ff044d5f08c423c2f19e3673cbcc0ef1741484f70234b098b4",
+      "bytes": 17702,
+      "tracked": true
+    },
+    "assets/elysium/scenes/manifest.json": {
+      "sha256": "5ae91b594d5bfc69ccabe1d4cb1aa9722eea5be87a0dfdb93267a0028872e6cd",
+      "bytes": 2112,
+      "tracked": true
+    }
+  },
+  "svgBuilders": {
+    "buildTreasureArt:whispering_seed": "7e1279e46738c2d4d40d7412a08a4958141e32cf7cefcbf78bd042c38b99fccf",
+    "buildTreasureSprite:whispering_seed": "d239f2418570776e9c519f2c74f122337b4c27331bd839875f190dc8f8ec6015",
+    "buildTreasureArt:babel_pearl": "4aed04a22f339804075cf6b2430e2afc395ed37363aef02f205fc0b44e1b0dfd",
+    "buildTreasureSprite:babel_pearl": "c454ac8f25b03219d7df27d0d06d7d55a5f41921ef83d83a3c89b62f59c908f8",
+    "buildTreasureArt:starlight_compass": "523f9e81d3bfc009d8c4b27a196e89113d0a584d64ccb9f61ac4b85fcb7deda2",
+    "buildTreasureSprite:starlight_compass": "c2e262c032ea075aacaed7a80c26fab74f7b433a502e8a5c0e5882430e132a93",
+    "buildTreasureArt:frozen_memory_shard": "da8b93ac156112e3ae505b08e31ff83312a170e8337039d3c1b9cfa4612dda38",
+    "buildTreasureSprite:frozen_memory_shard": "74c50c905527b190d445bb1decdcc532e8df73a9f2e1ecfec77bf9f3247dea8e",
+    "buildTreasureArt:heart_of_the_cosmos": "cae2792f94fd5e532c8dc992c6ec95dd6b27547b5c248934749bb668a6e2c4f5",
+    "buildTreasureSprite:heart_of_the_cosmos": "04a5f61c99b8512cc2fbf1be0744538628dcc8acfa5447a907be360161809450",
+    "buildTreasureArt:cap_mushroom": "51622a7437949acac7d79c3612fa781162f19939c73dc7dcd19a6687bebf7313",
+    "buildTreasureSprite:cap_mushroom": "d3e54a117042689a0712218dbbff641329e144e286efd2e4235b8155dad747b9",
+    "buildTreasureArt:vine_bulb": "c5871bc793888f65879a864687e009452041c7cd766dce9c2039e97c0b8f4162",
+    "buildTreasureSprite:vine_bulb": "14cc4a4203467c4577924d61f52bf9621dfc083e3bd6365dc9b5ab8db95df205",
+    "buildTreasureArt:glow_pebble": "c6dad908cc83b9d4d50a85c4378f6e2c93721709ff542081192a120f60ea8b6c",
+    "buildTreasureSprite:glow_pebble": "0fbcfc82fb7d4b91a3d730c990f86ac697da89429892147da2fa162e31725283",
+    "buildChestEmblem": "954f4923a69f3f2b93517b07d66c96055b4a8d4192b47951321cb8029a09eff2"
+  }
+}

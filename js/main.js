@@ -69,10 +69,13 @@ import { buildJournal, journalAvailable } from './journal.js';
 import { canAddJoke, inventoryView, jokeEntries, logAvailable, missionEntries } from './log_view.js';
 import { isRoomRoute, parseRoute } from './route.js';
 import { isPreviewAllowed } from './after_hours/preview_gate.js';
+import { isTreasurePreviewAllowed, TREASURE_HASH } from './vouchers/preview_gate.js';
 
 const app = document.getElementById('app');
 // Checked once at startup: local development host AND ?preview=airlock. When false the AIRLOCK preview route does not exist and its module is never fetched.
 const AIRLOCK_PREVIEW = isPreviewAllowed({ hostname: window.location.hostname, search: window.location.search });
+// SD-14 Phase 2: same rule for the treasure voucher preview (local host AND ?preview=treasure).
+const TREASURE_PREVIEW = isTreasurePreviewAllowed({ hostname: window.location.hostname, search: window.location.search });
 const sceneRoot = document.getElementById('scene-root');
 let sceneEnvironment;
 let paletteMission = null;
@@ -853,6 +856,11 @@ function render() {
     // Development only: reachable solely when the page was loaded with ?preview=airlock. No room, no server.
     import('./after_hours/preview_ui.js').then((module) => {
       if (window.location.hash === '#/preview/airlock') module.mountPreview(app);
+    });
+  } else if (TREASURE_PREVIEW && window.location.hash === TREASURE_HASH) {
+    // Development only: voucher renderer preview, no room, no server.
+    import('./vouchers/preview_ui.js').then((module) => {
+      if (window.location.hash === TREASURE_HASH) module.mountVoucherPreview(app);
     });
   } else {
     forgetInvite();
