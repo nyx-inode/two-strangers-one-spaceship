@@ -19,7 +19,7 @@ export function summary(found) {
   const count = TREASURES.filter((t) => found.includes(t.code)).length;
   return { count, total: TREASURES.length, label: `${count}/${TREASURES.length} Treasures Discovered` };
 }
-/** Five compartments in mission order. An undiscovered one shows only its number: no name, shape or hint of what it holds. */
+/** One compartment per catalogue treasure (nine), in mission order. An undiscovered one shows only its number: no name, shape or hint of what it holds. */
 export function compartments(found) {
   return TREASURES.map((t, i) => {
     const has = found.includes(t.code);
@@ -33,5 +33,5 @@ export function compartments(found) {
 export function inspection(code, found) {
   const t = treasureByCode(code);
   if (!t || !found.includes(code)) return null;
-  return { code: t.code, name: t.name, mission: `Mission ${t.mission}: ${t.missionTitle}`, description: t.description, aiLine: t.aiLine };
+  return { code: t.code, name: t.name, mission: `Mission ${t.mission}: ${t.missionTitle}`, description: t.description ?? '', aiLine: t.aiLine ?? '' };
 }

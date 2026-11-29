@@ -242,3 +242,155 @@ Web Share Level 2: build the PNG with `exportVoucherBlob`, `new File([blob], nam
 The user gave FINAL visual approval of Phase 2. Validity labels: `Expired on D` (expired), `Until D` (active timed), `Within 30 days of discovery` (deadline unknown), `Anytime` (no expiry, including the Golden Ticket). Dates are en-GB in UTC. Expired vouchers keep full-colour art; the EXPIRED pill alone marks them.
 
 Approved for Phase 3 (not implemented): ownership Option A (one shared room discovery, independent per-player entitlements referencing the same assigned reward); nine treasures and five fixed mappings; assignment version 2 persisted with the reward-definition version. Locations: M1 lightbulb in the yellow vine lights, mushroom is the large purple mushroom; M2 Babel Pearl in blue sparks between the falls, Pebble on wet shoreline rocks (replaces the old river decoy); M3 Starlight Compass on floating islands, Rock on the cliff beside the falls; M4 Frozen Memory Shard in cyan root veins, Heart of the Cosmos at the light at the tunnel's end; M5 Whispering Seed and Golden Ticket in the roots of the sunlit tree. The mission fields of Whispering Seed and Heart of the Cosmos change accordingly. The shared `glow_pebble` sprite is accepted for Rock and Pebble. Minor illustration overlap is approved.
+
+## Phase 3 step 1 (13.3): catalogue consolidation and persistence layer (no player-facing UI)
+Status: written and statically tested; **`sql/06_elysium_treasures.sql` is NOT applied to any database** (Not Tested live). Explore Mode, the chest flow and the cockpit are unchanged apart from the catalogue effects listed below.
+
+### Catalogue
+`js/content/treasures.js` `TREASURE_CATALOGUE` is the one nine-treasure list, in mission order: M1 `dramatic_lightbulb`, `magical_mushroom`; M2 `babel_pearl`, `autograph_pebble`; M3 `starlight_compass`, `confident_rock`; M4 `frozen_memory_shard`, `heart_of_the_cosmos`; M5 `whispering_seed`. Each entry has id, name (verbatim), mission, missionTitle, source, art key, and the legacy `description`/`aiLine` only for the five original treasures. `TREASURES` (adds `code`), `PHYSICAL_TREASURES` and `SORTED_TREASURE_IDS` (stable sorted ids, used by `reward_assignment.js`, the SQL parity test and the client) are derived. Whispering Seed is now Mission 5 and Heart of the Cosmos Mission 4. Until step 2 the Explore hotspot still awards `whispering_seed` in Mission 1, so the local chest shows "Mission 5" for it. Known temporary mismatch.
+Chest side effects (no artwork change, baseline verified): the local chest now has nine compartments ("n/9"); promoted treasures reuse their existing sprite; inspection hides empty description and Ship's AI lines.
+
+### Schema (all new, `if not exists`, RLS on, clients SELECT only via `is_room_member`)
+- `elysium_reward_assignments(room_id, treasure_id, reward_id, assignment_version, bank_version, created_at)`, primary key (room, treasure), unique (room, reward).
+- `elysium_discoveries(room_id, treasure_id, discovered_by, discovered_at)`, primary key (room, treasure), FK to the assignment row.
+- `elysium_entitlements(id, room_id, treasure_id, owner_user_id, reward_id, status, redemption_deadline, requested_at, deferred_at, accepted_at, fulfilment_deadline, active_until, redeemed_at, created_at, updated_at)`, unique (room, treasure, owner), status in available / requested / accepted / redeemed, CHECKs tie each timestamp to its status. One row per owner and treasure plus a row lock means at most one active request per entitlement. "Expired" is derived, never stored.
+- Treasure ids are constrained by a CHECK list (and by FKs on the other two tables); reward ids by `^(0[1-9]|[1-4][0-9]|50)$`.
+
+### RPCs (SECURITY DEFINER, `search_path = public, pg_temp`, owner postgres, revoked from public/anon, granted to authenticated, explicit `p_room_id`, membership check)
+`elysium_discover(room, treasure)`, `elysium_request(room, entitlement)`, `elysium_respond(room, entitlement, accept|decline|defer)`, `elysium_cancel`, `elysium_fulfil`. Errors: `not_member`, `not_owner`, `not_copilot`, `bad_treasure`, `not_yet_reachable`, `expired`, `invalid_transition`. Repeats of request, accept, decline-when-available, cancel-when-available and defer are no-ops returning the current row; a second `elysium_fulfil` raises `invalid_transition` (a favour is consumed once). Decline and defer never consume; decline returns the favour to available (a Netflix pass declined after its deadline reads expired). Server time only. Internal helpers (assignment, rules, deadlines) have no client grant. Realtime publication untouched; clients poll with `readElysium`.
+
+### Mission gating
+Discovery is allowed when the treasure's mission <= `rooms.current_mission`, or once `rooms.status = 'completed'`; a `waiting` room (one player) is refused. Players cannot take future-mission treasures early, and every missed treasure stays obtainable after the ending.
+
+### Server-side assignment and parity
+`elysium_assign_rewards(room)` reimplements `assignRewards` (fixed mappings, FNV-1a on `<room id>|rewards|a2|b1`, mulberry32, Fisher-Yates over the 45 other rewards, 32-bit maths in bigint). The client never sends reward ids, deadlines or owners. Equality is guarded three ways: (1) `tests/unit/elysium_parity.test.js` parses every constant out of the SQL and runs a line-by-line BigInt port against `assignRewards` for 300 uuids plus a property; (2) the same file checks the SQL reward-rule rows against `REWARDS` and a server timing model against `resolveTiming` (property test); (3) the live test compares the stored assignment of a real room with `assignRewards`. The port proves the algorithm, not that Postgres executes it identically, so step (3) is the real proof and is pending.
+Timing (mirrors `reward_timing.js`): redemption deadline = discovery + 30 days for reward 11 only; fulfilment deadlines from `accepted_at` (17 +30 d, 05 next day 12:00 UTC, 26 +24 h, 49 +48 h, 50 opens +30 d, 02 prompt); `active_until` for 09 (7 days) and 28 (24 h) is set at fulfil from `redeemed_at`, as the JS module does (the brief said at accept; the JS module is the approved single source). Only `elysium_request` checks the deadline, and only for an `available` entitlement, so a request or acceptance never expires.
+
+### Client
+`js/api.js`: `discoverTreasure`, `requestRedemption`, `respondToRedemption`, `cancelRedemption`, `fulfilRedemption`, `readElysium`, plus in-tone messages for the new codes. `js/elysium/treasure_state.js` `buildTreasureStates({ rows, userId, now })` merges rows into nine records (discovered, reward only if discovered, `mine`, `partner`, display status via `reward_timing` including EXPIRED). It uses no client-only state.
+
+### Test assertions changed (intentional)
+`treasure-chest.test.js`: five -> nine treasures, mission order [1,1,2,2,3,3,4,4,5], counts "n/9", nine compartments (2 found, 7 empty), demo store fills 9, Whispering Seed inspection says Mission 5, legacy copy required only for catalogue-source treasures. `rewards.test.js`: catalogue order and names now mission order, `TREASURES` is nine and derived, sorted-id export checked. `vouchers.test.js`: name order updated, fixed rewards asserted by id instead of position. `explore.test.js` unchanged and passing.
+
+### Manual application
+Run `sql/06_elysium_treasures.sql` in the approved throwaway project's SQL Editor after 01-05 (it is idempotent), then `node --test tests/sql/elysium_treasures.test.js`. Until then the live test skips with "pending user SQL application".
+
+## Phase 3 step 2 (13.3): Explore Mode on all five missions, discovery and notification, revisit
+Status: client code written and statically tested; `sql/06_elysium_treasures.sql` is **still not applied to any database**, so this step is Not Tested against a live database. Browser behaviour was checked only in an offline, temporary CDP harness against a fake backend that mirrors the step 1 RPC/table contract (built and deleted in this session, not part of the repo).
+
+### Hotspots per mission
+Geometry is now frame-aware: `frameFor`/`aspectFor`/`geometryFor` in `js/content/treasures.js` read each mission's real destination frame from `js/cinematic/manifest.js`, so pan/zoom math always matches the actual art. Mission 1 keeps its own hardcoded panorama geometry (2.25:1, 1881x836); it is not a manifest frame.
+
+The approved wording for M3 and M4 ("floating islands… cliff beside the falls", "cyan root veins… tunnel's end") assumed frame content that the real `assets/elysium/destinations/03_ancient_treeline.webp` and `04_planet_vista.webp` do not show (03 is a river-forest scene with a sky gap and mossy rocks; 04 is a great tree with a horizon glow and floating islands, i.e. the two files' content is swapped relative to the plan in (a) above). Each treasure was kept in its approved mission and placed on the closest matching real feature instead, checked against screenshots and adjusted twice for legibility:
+- M1: vine lights and the purple mushroom unchanged; the `river` herring is removed (its mission now holds M2's shoreline pebble).
+- M2: Babel Pearl on the blue sparks between the falls; Autograph Pebble on the wet shoreline rocks.
+- M3 (river-forest frame): Starlight Compass hovering centre-forest; Rock With Confidence Issues among the river rocks. Herrings: a floating mango-like pod and a drifting teal bubble.
+- M4 (great-tree frame): Frozen Memory Shard as a floating shard left of the tree; Heart of the Cosmos glowing at the tree's roots. Herring: a drifting orb.
+- M5 (root-tunnel frame): Whispering Seed glowing among the tunnel roots, leading to the Golden Ticket. Herring: a mushroom cluster.
+
+All hotspots are small (subtle, not call-out sized), named for the place they sit in rather than the treasure ("the light among the roots", not "Whispering Seed"), and reachable by keyboard/tab and by touch (44 px touch targets in `css/discovery.css`/`css/explore.css`).
+
+### Gating
+`missionReached(room, mission)`: a completed room always allows every mission; a `waiting` room allows none; an active room allows `mission <= current_mission`. Explore never calls any mutating RPC except `elysium_discover`, and the cockpit's Explore and the standalone Revisit Explore use two separate controller instances so neither leaks state into the other or into mission play. Explore is disabled during unsettled travel/ending cinematics (same guard as the existing launch button).
+
+### Discovery, notification, Golden Ticket
+`js/elysium/discovery.js` is a small session controller (`refresh`, `discover`, dedup of in-flight/duplicate clicks, a `pending` queue for finds the server can't yet save). A find calls `elysium_discover` and shows a notice with the reward art, name, "Unlocked · <reward title>", the reward description, "Safely stored in your Elysium Treasure Chest", and "Continue Exploring"/"View Treasure" (the latter opens the existing, not-yet-redesigned chest tab — the chest UI itself is unchanged in this step). Herrings are inert. Re-clicking an already-found spot shows the existing "already found" line and raises no new notice or request. The Whispering Seed uses a two-stage reveal ("Open the Seed" first) ending in the Golden Ticket, rendered with the real `assets/Artwork relics/ElysiumTicket.png` asset (846x900, cropped the same way the existing voucher renderer crops it). If the SQL objects are missing, the notice reads "Found (not yet saved)" with no reward and no "View Treasure" button; the find is retried in the background (throttled 30 s while unavailable vs 3 s normally) and is saved, without being refabricated client-side, once the server responds. A partner sees a brief, non-disruptive banner ("Your `<role>` found `<name>`.") on the next poll, never by polling decisions, and it clears itself.
+
+### Revisit Explored Worlds
+A new route `#/room/<id>/explore` (added to `js/route.js` as `isRevisitRoute`) lists the five missions with "`n` of `n` treasures found" per mission and a total, and opens read-only Explore for any of them without replaying a mission or touching `rooms` state. Entry points are on the journal/completed-room screen and on the ending screen (`js/cinematic/ending_ui.js`, new optional `onRevisit` button), and were checked against all four ending codes. Each player's progress is independent, matching the per-player discovery model.
+
+### Known limitation (unchanged from step 1 plan, part (c))
+The old in-memory Whispering Seed prototype (`treasure_demo.js`) is still not recoverable: no timestamp, no table, nothing to copy. A player simply rediscovers it through Explore/Revisit once the SQL is applied; the server records that as the first, real discovery.
+
+### Tests
+New: `tests/unit/explore_missions.test.js` (frame/hotspot data, generated CSS rules, viewpoints, property-based pan/zoom bounds, gating, the discovery session's idempotency/offline-degradation/legacy-queue/partner-notice/throttling behaviour, notice DOM, Golden Ticket asset path and crop math, revisit rows/screen/routes, and greps that the cockpit's Explore and the standalone Revisit Explore never share state). Updated: `tests/unit/explore.test.js` for Mission 1's reduced spot count after removing the `river` herring. Fixed a pre-existing collision in `js/api.js`'s error mapping where the `'expired'` substring matched inside "JWT expired"; added an explicit `session_expired` check ahead of it (needed to keep `tests/unit/remote-sync.test.js` and `tests/unit/treasure_state.test.js` green with the new `not_deployed` error code). Full regression sweep (cockpit, treasure-chest, treasure_state, elysium*, after_hours_route, stage, ending-controller, cinematic-manifest, rewards, vouchers, elysium_parity, remote-sync, after_hours_airlock) passes. `node --check` on every touched file, `git diff --check`, and the security grep for `innerHTML`/`insertAdjacentHTML`/`service_role`/inline `.style.` are all clean. `node scripts/artwork_baseline.mjs --verify` confirms no artwork or generated-SVG output changed.
+
+### Browser verification (offline harness, headless Chrome, fake backend; harness deleted after use)
+39 scripted checks, all passing: per-mission Explore at 1440x900 and 390x844; gating (active mission 2 exposes only mission 2; revisit route refuses pre-completion); double-click dedup (one discover call); notice content and viewport fit at both sizes; focus moves into the notice and back to "Explore" on return; re-clicking a found spot shows "already found" with no new notice; a herring causes no request; the call surface during exploring is limited to `elysium_discover`/`touch_presence`; the partner sees the find banner without clicking and it clears itself; the completed-room revisit list and per-mission counts; the Golden Ticket two-stage reveal including the exact asset path and 846x900 dimensions; revisit renders for all four ending codes; and the missing-SQL "found (not yet saved)" notice followed by a successful background save once the vault becomes available. Real GPU, Safari/Firefox, phones and a live two-browser run against a real database remain Not Tested.
+
+## Phase 3 step 3 (13.3): Treasure Chest, redemption workflow, sharing, cockpit collectible removal
+Status: client code written, statically tested and checked in an offline headless Chrome harness. `sql/06_elysium_treasures.sql` is **still not applied to any database**, so persistence, RLS and the real RPCs are Not Tested live. **13.3 is not complete.**
+
+### Treasure Chest ("Your Elysium Treasures")
+Files: `js/elysium/chest_view.js` (pure: progress `n / 9`, cards, filters, detail model, incoming requests), `collection.js` (controller: filter, detail, redemption, sharing), `chest_ui.js` (DOM builders, voucher painting), `share.js`, `css/treasure_collection.css`. The Ship's Log "Treasure Chest" tab now shows server data (`createDiscovery` rows through `buildTreasureStates`), not the in-page demo store. The old lid-animation chest module stays in the repo (still tested) but is no longer mounted. The six Keepsakes block stays below the collection.
+Cards: original treasure artwork, name, favour title, status label. Undiscovered slots show only a number (the key is `slot-n`, so ids do not leak). Filters: All discovered (discovered cards, then concealed slots), Ready to redeem, Pending (requested or accepted), Redeemed, Expired. Detail: the approved voucher canvas (renderer unchanged), full description, validity (`Until D` / `Expired on D` / `Anytime`), my status and my copilot's status, and the actions Redeem Favour, Share Reward Card, Save PNG, Return to Treasure Chest (outside the exported image). Entry points: Ship's Log tab, "View Treasure" in the discovery notice, "Open your Elysium Treasures" on the journal (the page after the ending) and on Revisit Explored Worlds, and a gentle banner on the cockpit and revisit screens when the partner has summoned a favour.
+
+### Redemption states and transitions (server rules from step 1; the UI only offers what the state allows)
+available -> requested (owner, after a confirm step showing the full reward and the one-line "playful invitations" note) -> accepted (partner: Challenge Accepted, Consider It Done, Let's Arrange It) -> redeemed (owner: Mark as fulfilled).
+requested -> available: owner Cancel request, or partner Decline. Partner "Not right now" keeps it requested and marks it deferred. Nothing but fulfil consumes a favour. An available entitlement past its deadline shows EXPIRED, Redeem is disabled with a reason, and the server refuses it too. One action runs at a time (busy state); after every RPC, success or failure, the vault is re-read (`discovery.reload()`) and the screen shows what the rows say. Server errors appear in the api.js tone. No proof uploads. Each player's entitlement is separate and both statuses are always shown.
+Polling: the discovery signature now includes entitlement status, so a partner's request re-renders on the next existing poll (no new Realtime).
+
+### Sharing
+Share Reward Card opens a preview of the real voucher (Original 1692x1800, Story 1080x1920, Feed 1080x1350). Personalisation is off by default; when on it uses the two role labels in the right owner order (the game stores no names). Share: `navigator.canShare({ files })` first, then `navigator.share({ files, title, text })`; `AbortError` shows nothing and changes nothing; no support points to Save PNG. Save PNG downloads a blob; Copy Message uses `clipboard.writeText` with the user's two message texts (Golden Ticket variant included). `share.js` imports no API module; tests prove no RPC (not even a read) runs on share, save or copy. A failed render shows an error and saves nothing. No automatic posting and no Instagram integration is claimed.
+
+### Cockpit collectible removal
+Removed the `collectible-chip` block in `renderReveal` and its rules in `css/stage.css` (including the forced-colours selector). The `.result-badges` row is created only when a badge exists, so no empty placeholder is left. Untouched: collectible data, `submit_decision`/`advance_mission` acquisition, outcome associations, `computeEnding`, the journal "Collectibles" list, the Mission Log "found:" text, the Ship's AI.
+
+### Ending preservation evidence
+`tests/unit/treasure_collection.test.js`: a fixture table of seven histories gives the same `computeEnding` codes with or without treasure, entitlement or reward data around, plus a property test; SHA-256 of `js/content/endings.js` (`a9b511af...`) and `sql/04_compute_ending.sql` (`b0beba1b...`) are pinned (and `git status` shows both unmodified); a static scan shows `js/elysium/**` imports neither endings nor collectibles and names no mission RPC; an API spy shows redemption flows call only request, respond, cancel, fulfil and read.
+
+### Browser (offline harness, headless Chrome, fake backend with step 1 semantics, deleted afterwards)
+The harness mounts the real `chest_ui`, `collection` and `discovery` modules with two fake clients; it does **not** run `main.js`. 60 scripted checks passed: chest with six discovered treasures in all five statuses and three concealed slots at 1440x900, 768x1024, 390x844, 320x568 (no horizontal overflow); filters; detail with both statuses; request, cancel, copilot defer and decline, accept, owner fulfil with the REDEEMED stamp; expired Redeem disabled; share previews at the three sizes (canvas dimensions checked); Share through a simulated `navigator.share` (PNG file, title, text); canShare false path; Save PNG (real PNG decoded, 1080x1350 and 1692x1800); Copy Message exact; no redemption call during sharing; all controls at least 44 px. Screenshots were viewed. **Not Tested:** the cockpit reveal screen in a browser (covered by static tests only), `main.js` wiring in a browser, native share sheets, real clipboard permission, real devices, Safari/Firefox, a live database.
+
+### Remaining blockers for 13.3
+1. The user applies `sql/06_elysium_treasures.sql` to the throwaway project.
+2. `node --test tests/sql/elysium_treasures.test.js` then runs live (it skips with "pending user SQL application" today).
+3. A live two-browser run of discover, request, accept, fulfil.
+Suggested commit message for steps 1-3: `Add ELYSIUM treasure rewards: nine-treasure catalogue and SQL (unapplied), all-mission discovery and revisit, Treasure Chest with redemption workflow and sharing, remove cockpit collectible chip`.
+
+## Phase 3 live verification: database
+
+Step 1 of 2 for task 13.3 (database layer only; the two-browser run is step 2). **Task 13.3 stays open.**
+
+- **Target.** Hostname confirmed from `.env.test` and `config.js` (hostname only): `dqzzmdwimuwdtpfpwhcp.supabase.co`, the single approved throwaway project. The test target guard allows nothing else. Production was not touched.
+- **Method.** `node --test tests/sql/elysium_treasures.test.js`, run twice (30 s apart). Three anonymous users (captain, copilot, outsider) are created once per run and reused by every test; each test makes its own disposable room. No destructive operations. No rate limit was hit.
+- **Counts (both runs).** 4 tests: **3 passed, 0 failed, 1 skipped** (the expiry fixture, pending user action). The tests executed, they were not skipped as "SQL not applied". Static suites `elysium_sql`, `elysium_parity`, `treasure_state`: 22 of 22 pass. `node --check` and `git diff --check` clean.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Migration applied (3 tables, 5 RPCs exist) | Passed | Tests call all five RPCs; none returns "function not found". No defects found, no corrective SQL needed (`sql/07_*` not created). |
+| Members read via RLS; outsider filtered and unfiltered reads empty | Passed | Test 2, all three tables |
+| Client INSERT/UPDATE/DELETE refused on all three tables (member and outsider), data unchanged | Passed | Test 2 |
+| Outsider cannot use any RPC on another room | Passed | `not_member` for all five RPCs |
+| Internal helpers not client-callable | Passed | `elysium_assign_rewards`, `elysium_reward_rule`: permission denied |
+| Server assignment equals `assignRewards` (nine, five fixed mappings 01/11/21/31/02, four others unique, reread identical) | Passed | Tests 1 and 3 (two different rooms) |
+| Netflix (11): deadline = discovered_at + 30 days exactly, equal to `resolveTiming`; Golden Ticket (31) and all others: no deadline | Passed | Test 3 |
+| Full collection through real `submit_decision`/`advance_mission`: 9 discoveries, 18 entitlements (9 + 9), 9 unique rewards | Passed | Test 3 |
+| Gating: future-mission treasure rejected (`not_yet_reachable`), accepted once reached | Passed | Test 3, every mission step |
+| Concurrent discovery from both clients: one discovery, two entitlements; repeats and retries are no-ops | Passed | Tests 1 and 3 |
+| Redemption: request, accept, fulfil -> redeemed; decline -> available; defer keeps requested; cancel -> available; double fulfil rejected | Passed | Test 1 |
+| Wrong-role transitions rejected; partner's entitlement unchanged by redemption | Passed | Test 1 |
+| Request refused when past the redemption deadline | **Not Tested (pending user action)** | Needs the backdate fixture below |
+| Accepted request past its deadline stays fulfillable | **Not Tested (pending user action)** | Same fixture |
+
+### Pending user action: expiry fixture
+Clients cannot backdate server timestamps, and no bypass was added. To run the two timing cases:
+1. Run `ELYSIUM_EXPIRY_FIXTURE=1 node --test tests/sql/elysium_treasures.test.js` (optionally `ELYSIUM_EXPIRY_WAIT_SECONDS`, default 300).
+2. The test prints `ELYSIUM_EXPIRY_FIXTURE expiring_available_id=... accepted_id=...` and polls.
+3. While it waits, paste those two ids into `docs/sql_test_snippets/elysium_expiry_fixture.sql` and run it in the throwaway project's SQL Editor (expects 2 rows returned).
+4. The test detects the backdated deadlines and asserts `expired` on the request and a successful fulfil of the accepted entitlement.
+
+## Phase 3 live verification: application (task 13.3, step 2 of 2)
+Run against the throwaway project (host checked: `dqzzmdwimuwdtpfpwhcp.supabase.co`, hostname only), real `index.html` + `main.js` served from `python3 -m http.server`, Google Chrome headless driven over CDP, two isolated profiles (Captain, Co-Pilot). Disposable rooms only (1 UI-played room, 4 ending rooms, 4 small fixtures for the defect checks). Ending rooms were built by each browser's OWN session calling the public RPCs (`submit_decision`, `advance_mission`) from the page, with pairs derived from `OUTCOMES`; the server's `compute_ending` produced all four codes. Only 2 anonymous sign-ins were used (profiles reused); no rate limit was hit. Screenshots: `docs/screenshots/elysium_live/`.
+
+| | Result | Evidence |
+|---|---|---|
+| A Explore, discovery, partner | **Passed** | Explore on M1-M5 for both players; hotspots clicked by DOM coordinates; notice has art, name, `Unlocked · <title>`, favour text, "Safely stored...", Continue Exploring / View Treasure; the partner sees "Your captain found ..." after polling; `decisions` stayed 0 after discoveries; both players' entitlements share one `reward_id`. |
+| B Nine treasures, one room | **Passed** | Chest 9 / 9; rows: 9 discoveries, 18 entitlements, 9 unique rewards; fixed 01, 11, 21, 31, 02 present, others unique. |
+| C Simultaneous / duplicates | **Passed** | Same-moment clicks (mushroom, compass): 1 discovery, 2 entitlements; the loser gets the partner note. Repeated clicks, reload, offline then retry (also a fast retry 0.3 s after reconnecting) create no duplicates. One early retry 1.5 s after reconnecting showed no notice and did not reproduce in two later tries (Not reproduced). |
+| D Golden Ticket | **Passed** | Seed stage, then the real `ElysiumTicket.png` crop (natural width 846); reward 31; validity "Anytime"; partner gets the same; voucher canvas 1692x1800; reload creates nothing. |
+| E Redemption | **Passed** (expiry live **pending**) | Request -> copilot banner after polling -> accept -> owner fulfils -> REDEEMED stamp (copilot's own entitlement stayed available). Decline, defer ("not right now"), cancel, offline request then retry, triple click on request and on fulfil = one transition. API wrapper rejects: not owner, not copilot, invalid transition, bad treasure; unaccepted fulfil, repeated fulfil, request on redeemed all rejected. Cancel on an `available` favour is an accepted no-op. Expired cases need the user's SQL fixture (pending); EXPIRED/disabled Redeem only covered by existing unit fixtures. |
+| F Refresh / reconnect | **Passed** | Reload on chest, dialog or explore returns to the cockpit (nothing is routed), never the journal; chest detail survives a 7 s offline period; 14 s of polling on chest, dialog, explore and revisit routes never changed the route. |
+| G Post-adventure | **Passed** | 4 ending rooms: Revisit Explored Worlds, 5 environments open, missed treasures found (9 / 9), chest + redeem + save PNG in revisit; room signature (`ending_code`, status, missions, sorted choices, collectibles) identical before/after; ending video not replayed on revisit. Live ending video (Questionable Success) plays and shows the card. Travel videos M1-M5 play in both browsers. |
+| H Cockpit | **Passed** | Reveal screen has no collectible chip/section/gap (DOM + screenshot); collectibles still persisted (3 distinct for the played path); Keepsakes sit in the chest; endings unchanged. |
+| I Sharing | **Passed** (expired **pending**) | Lightbulb, Mushroom, Golden Ticket, Heart of the Cosmos (random reward): PNGs 1692x1800, 1080x1920, 1080x1350, valid PNG signature, 100+ sampled colours; personalisation off by default; Copy Message text matches the specified template; `canShare` true in this Chrome but the native sheet never answers in headless, so `canShare` false (fallback message), AbortError (silent) and other error (message) were simulated; entitlements identical before/after; drawn text had no room id, link, token or answers. Expired card: preview fixture only. |
+| J Viewports / browsers | **Passed** (Chrome); Firefox **Not Tested** | 1440x900, 390x844, 320x568: notice and chest fit, no horizontal scroll, buttons >= 44 px. At 320 the notice overlaps the header HUD (readable). Firefox starts headless but the screenshot showed only the background before the app drew: Not Tested. Safari, real devices, native share sheets: Not Tested. |
+
+### Defects found and fixed (each with a regression test)
+1. Incoming-favour banner stretched `.connection-status` over the "Look around" pill and blocked the click (`css/panorama.css`, `css/explore.css`; `tests/unit/explore.test.js`).
+2. Moving to a second room without reloading carried local finds into it: the legacy store queued them as silent discoveries, and Explore reported "already found" (`js/treasure_demo.js` `enterDemoRoom`, `js/explore_ui.js` `resetSession`, `js/main.js`; tests in `treasure-chest.test.js` and `explore.test.js`).
+
+### Observations (not fixed)
+- A partner's request is not shown while the copilot is inside Explore; it appears on returning to the cockpit.
+- "Request sent..." text stays on the owner's detail after the copilot accepts.
+- The notice card hides part of the Ship's AI line at 1440x900.

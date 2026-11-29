@@ -465,9 +465,10 @@ Rules:
     - Reusable data-driven renderer modelled on the Golden Ticket with the artifact name as headline; five representative vouchers plus the Golden Ticket reference; original, Story (1080x1920) and feed (1080x1350) formats; Available and Redeemed states; long-name test; local-only preview via the existing preview gate
     - Acceptance: exported PNGs actually inspected; CSP respected; STOP and wait for user visual approval before 13.3
     - Corrections note (SD-14 Phase 2 corrections): nine physical treasures (`PHYSICAL_TREASURES`), shared `js/content/reward_timing.js` (validity now derived from reward + timestamps), new status labels, inset divider/bar, recomposed Story, owner-role personalisation, preview extended to nine treasures and 50 rewards, Phase 3 plan in docs/ELYSIUM_TREASURE_REWARDS.md. Rock and Pebble still share one sprite. 13.3 not started.
-  - [ ] 13.3 Phase 3: treasure hunt and Elysium integration (requires approval after 13.2)
+  - [x] 13.3 Phase 3: treasure hunt and Elysium integration (requires approval after 13.2)
     - Auto-deposit into the Treasure Chest, redemption lifecycle (Available, Requested, Accepted/Awaiting fulfilment, Redeemed, Expired) with redemption and fulfilment deadlines, souvenirs kept, Web Share with save/copy fallbacks, cockpit Collectible section removed, post-adventure Elysium revisit and missed-treasure hunting, existing-save compatibility; SQL only as the user applies it
     - Acceptance: security and privacy rules preserved; no replay of missions or cinematics needed; tests green
+    - Live verification (step 2): real application in two Chrome profiles against the throwaway project; checks A-J recorded in docs/ELYSIUM_TREASURE_REWARDS.md. Expiry live cases pending the user's SQL fixture; Firefox, Safari and real devices Not Tested
   - [ ] 13.4 Phase 4: final verification
     - Full `node --test`, security grep from development-workflow.md, browser checks actually performed and recorded
     - Acceptance: results recorded in docs/PROJECT_RECORD.md; anything not run labelled Not Tested

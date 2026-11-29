@@ -2,7 +2,7 @@
 // Independent of discovery order and of the order of `treasureIds`. Versioned: Phase 3 must persist the result (or at least the
 // versions) per room so that later bank or algorithm edits never change rewards a room already holds.
 import { REWARDS, BANK_VERSION, rewardById } from './rewards.js';
-import { PHYSICAL_TREASURES } from './treasures.js';
+import { SORTED_TREASURE_IDS } from './treasures.js';
 // Version 2 (13.2): nine physical treasures, five fixed mappings. Nothing is persisted yet (no room stores an assignment, the module is not
 // wired into the game), so there is no stored version-1 data to migrate. Phase 3 must persist assignmentVersion with each room's result.
 export const ASSIGNMENT_VERSION = 2;
@@ -12,7 +12,7 @@ export const FIXED_REWARD_MAPPINGS = Object.freeze({
 });
 /** Rewards reserved for the five fixed mappings. Never drawn by the shuffle. */
 export const FIXED_REWARD_IDS = Object.freeze(Object.values(FIXED_REWARD_MAPPINGS).sort());
-const CATALOGUE_IDS = Object.freeze(PHYSICAL_TREASURES.map((t) => t.id).sort());
+const CATALOGUE_IDS = SORTED_TREASURE_IDS;
 function hashString(value) {
   let hash = 2166136261;
   const text = String(value);

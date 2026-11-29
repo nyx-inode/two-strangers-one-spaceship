@@ -26,6 +26,14 @@ export const ERROR_MESSAGES = {
   duplicate_prompt: 'The ship has asked that one before. Finding a fresh one.',
   session_ended: 'This airlock session has ended. Step back onto the ship.',
   session_expired: 'Your session has expired. Please rejoin through the invitation link.',
+  // ELYSIUM treasures and favours (SD-14, 13.3)
+  not_owner: 'That favour belongs to your co-pilot. Hands off.',
+  not_copilot: 'Only the other crew member can answer that request. You cannot grant your own favours.',
+  bad_treasure: 'The ship has no record of that treasure.',
+  not_yet_reachable: 'That treasure is further along the journey. Finish the mission first.',
+  expired: 'That favour has lapsed. Some things really do have a shelf life.',
+  invalid_transition: 'That favour is not in a state where this can happen. Refreshing the view.',
+  not_deployed: 'The treasure vault is not connected to this ship yet. Your find is kept on this page only.',
   network: 'Could not reach the ship. Check your connection and retry.',
   unknown: 'Something went wrong on the ship. Please retry.',
 };
@@ -36,7 +44,11 @@ export function mapError(err) {
   if (!err) return { code: 'unknown', message: ERROR_MESSAGES.unknown, retryable: true };
   const rawMessage = typeof err.message === 'string' ? err.message.trim() : '';
   let code = KNOWN.has(rawMessage) ? rawMessage : null;
+  // An auth failure is never a lapsed favour: 'JWT expired' contains the word 'expired' (step 1 added that code).
+  if (!code && (err.status === 401 || /jwt/i.test(rawMessage))) code = 'session_expired';
   if (!code) code = [...KNOWN].find((candidate) => candidate !== 'unknown' && rawMessage.includes(candidate)) || null;
+  // The 06_elysium_treasures.sql objects are missing (PostgREST: PGRST202 function, PGRST205 table; Postgres: 42883, 42P01).
+  if (!code && (['PGRST202', 'PGRST205', '42883', '42P01'].includes(err.code) || /could not find the (function|table)/i.test(rawMessage))) code = 'not_deployed';
   if (!code && (err.code === '23505' || err.code === 'unique_violation')) code = 'already_locked';
   if (!code && KNOWN.has(err.code)) code = err.code;
   if (!code && (err.code === 'session_expired' || err.status === 401)) code = 'session_expired';
@@ -275,5 +287,39 @@ export async function readAfterHours(roomId) {
     if (error?.code !== 'session_expired') throw error;
     await recoverSession(client);
     return readAfterHoursOnce(client, roomId);
+  }
+}
+// ---- ELYSIUM treasures and favours (SD-14, task 13.3 step 1) ----
+// Writes go through SECURITY DEFINER RPCs only. The client sends a room id, a treasure id or an entitlement id and (for respond) an
+// action; it never sends reward ids, deadlines or owners. Reads are RLS-filtered: members see the room's assignments, discoveries
+// and BOTH players' entitlements.
+export const discoverTreasure = (roomId, treasureId) =>
+  rpc('elysium_discover', { p_room_id: roomId, p_treasure_id: treasureId });
+export const requestRedemption = (roomId, entitlementId) =>
+  rpc('elysium_request', { p_room_id: roomId, p_entitlement_id: entitlementId });
+/** action: 'accept' | 'decline' | 'defer'. Only the owner's partner may call it. */
+export const respondToRedemption = (roomId, entitlementId, action) =>
+  rpc('elysium_respond', { p_room_id: roomId, p_entitlement_id: entitlementId, p_action: action });
+export const cancelRedemption = (roomId, entitlementId) =>
+  rpc('elysium_cancel', { p_room_id: roomId, p_entitlement_id: entitlementId });
+export const fulfilRedemption = (roomId, entitlementId) =>
+  rpc('elysium_fulfil', { p_room_id: roomId, p_entitlement_id: entitlementId });
+async function readElysiumOnce(client, roomId) {
+  const [assignments, discoveries, entitlements] = await Promise.all([
+    readTable(client, 'elysium_reward_assignments', roomId),
+    readTable(client, 'elysium_discoveries', roomId),
+    readTable(client, 'elysium_entitlements', roomId),
+  ]);
+  return { assignments, discoveries, entitlements, readAt: Date.now() };
+}
+/** One RLS-filtered read of the room's assignments, discoveries and entitlements (both players'). */
+export async function readElysium(roomId) {
+  const client = await getClient();
+  try {
+    return await readElysiumOnce(client, roomId);
+  } catch (error) {
+    if (error?.code !== 'session_expired') throw error;
+    await recoverSession(client);
+    return readElysiumOnce(client, roomId);
   }
 }

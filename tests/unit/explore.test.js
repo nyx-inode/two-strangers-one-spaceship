@@ -15,22 +15,26 @@ const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8')
 const spots = T.spotsFor(1);
 const byId = (root, id) => allNodes(root).find((n) => n.getAttribute?.('id') === id);
 
-test('treasure feature is on by default and gates availability (mission 1, stationary, real art only)', () => {
+test('treasure feature is on by default and gates availability (reached mission, stationary, not settling, real art only)', () => {
   assert.equal(X.isExploreProto(), true);
   const ok = { missionNumber: 1, journeyPhase: 'idle', artOk: true };
   assert.equal(X.exploreAvailable(ok), true);
-  assert.equal(X.exploreAvailable({ ...ok, missionNumber: 2 }), false);
+  assert.equal(X.exploreAvailable({ ...ok, missionNumber: 2 }), true, 'every mission with hotspots is explorable (13.3 step 2)');
+  assert.equal(X.exploreAvailable({ ...ok, missionNumber: 6 }), false, 'no hotspots, no Explore');
+  assert.equal(X.exploreAvailable({ ...ok, reached: false }), false, 'unreached mission');
+  assert.equal(X.exploreAvailable({ ...ok, busy: true }), false, 'travel or ending still settling');
   assert.equal(X.exploreAvailable({ ...ok, journeyPhase: 'flying' }), false);
   assert.equal(X.exploreAvailable({ ...ok, journeyPhase: 'departing' }), false);
   assert.equal(X.exploreAvailable({ ...ok, artOk: false }), false);
   X.setExploreProto(false);
   assert.equal(X.exploreAvailable(ok), false);
 });
-test('spot data: one genuine, four herrings with three distinct lines, unique ids, inside the master, clear of seats and Return bar, apart', () => {
-  assert.equal(spots.length, 5);
-  assert.equal(spots.filter((s) => s.kind === 'genuine').length, 1);
+test('spot data (Mission 1): two genuine, two herrings with three distinct lines, unique ids, inside the master, clear of seats and Return bar, apart', () => {
+  assert.equal(spots.length, 4);
+  assert.equal(spots.filter((s) => s.kind === 'genuine').length, 2);
   const herrings = spots.filter((s) => s.kind === 'herring');
-  assert.equal(herrings.length, 4);
+  assert.equal(herrings.length, 2);
+  assert.equal(spots.some((s) => s.id === 'river'), false, 'the old river decoy is gone (the pebble lives in Mission 2)');
   herrings.forEach((h) => { assert.equal(new Set(h.lines).size, 3); h.lines.forEach((l) => assert.ok(l.length > 10 && l.length < 120)); });
   assert.equal(new Set(spots.map((s) => s.id)).size, spots.length);
   const r = T.SPOT_RULES;
@@ -59,17 +63,22 @@ test('pure state: open, discover, no repeated line back to back, genuine found t
   s = X.openExplore(s, 'choosing');
   assert.equal(X.pickSpot(s, 1, 'nope'), s, 'unknown id ignored');
   const seenLines = [];
-  for (let i = 0; i < 7; i += 1) { s = X.pickSpot(s, 1, 'vine'); seenLines.push(s.line.text); }
+  for (let i = 0; i < 7; i += 1) { s = X.pickSpot(s, 1, 'roots'); seenLines.push(s.line.text); }
   seenLines.slice(1).forEach((t, i) => assert.notEqual(t, seenLines[i]));
-  assert.ok(seenLines.every((t) => spots.find((x) => x.id === 'vine').lines.includes(t)));
+  assert.ok(seenLines.every((t) => spots.find((x) => x.id === 'roots').lines.includes(t)));
   assert.deepEqual(s.found, []);
-  s = X.pickSpot(s, 1, 'roots');
+  s = X.pickSpot(s, 5, 'sunroots');
   assert.equal(s.line.genuine, true);
-  assert.match(s.line.text, /Whispering Seed/);
-  assert.deepEqual(s.found, ['roots']);
-  const again = X.pickSpot(s, 1, 'roots');
+  assert.equal(s.line.fresh, true);
+  assert.equal(s.line.treasure, 'whispering_seed');
+  assert.match(s.line.text, /whispering/i);
+  assert.deepEqual(s.found, ['sunroots']);
+  const again = X.pickSpot(s, 5, 'sunroots');
   assert.match(again.line.text, /already found/);
-  assert.deepEqual(again.found, ['roots']);
+  assert.equal(again.line.fresh, false);
+  assert.deepEqual(again.found, ['sunroots']);
+  const known = X.pickSpot(X.openExplore(X.initialExplore(), 'choosing'), 5, 'sunroots', ['whispering_seed']);
+  assert.equal(known.line.fresh, false, 'a treasure the room already has is never announced as new');
   assert.equal(X.closeExplore(again).open, false);
   assert.equal(X.closeExplore(again).line, null);
 });
@@ -94,7 +103,7 @@ const ctx = (over = {}) => ({
   mission: 1, open: false, seen: [], found: [], line: null, nudge: false, views: T.viewpointsFor(1), viewIndex: 0, cameraTarget: () => ({ p: 0.5, z: 1 }),
   onOpen: noop, onClose: noop, onPick: noop, onLook: noop, onView: noop, onFocusSpot: noop, onDrag: noop, onDragEnd: noop, ...over,
 });
-test('DOM: closed shows only the launch button; open shows pane, Return, five identical-looking spots, location-only names', () => {
+test('DOM: closed shows only the launch button; open shows pane, Return, four identical-looking spots, location-only names', () => {
   const closed = buildExplore(doc, ctx());
   assert.equal(closed.length, 1);
   assert.equal(closed[0].getAttribute('id'), 'explore-launch');
@@ -102,8 +111,8 @@ test('DOM: closed shows only the launch button; open shows pane, Return, five id
   const nodes = allNodes(pane);
   assert.ok(byId(pane, 'explore-return'));
   const buttons = nodes.filter((n) => String(n.getAttribute?.('class') ?? '').split(' ').includes('explore-spot'));
-  assert.equal(buttons.length, 5);
-  assert.equal(buttons.filter((b) => allNodes(b).some((n) => String(n.getAttribute?.('class') ?? '').includes('treasure-sprite'))).length, 5);
+  assert.equal(buttons.length, 4);
+  assert.equal(buttons.filter((b) => allNodes(b).some((n) => String(n.getAttribute?.('class') ?? '').includes('treasure-sprite'))).length, 4);
   assert.equal(nodes.some((n) => String(n.getAttribute?.('class') ?? '').includes('explore-spot-art')), false);
   assert.deepEqual([...new Set(buttons.map((b) => b.getAttribute('data-state')))], ['new']);
   const labels = buttons.map((b) => b.getAttribute('aria-label'));
@@ -238,23 +247,28 @@ test('camera loop stops when settled and only runs while moving; reduced motion 
   assert.equal(frames.length, 0, 'reduced motion starts no loop');
   assert.deepEqual(reduced.camera(), reduced.cameraTarget());
 });
-test('genuine discovery records demonstration data and shows the notification once; herrings record nothing', async () => {
-  const demo = await import('../../js/treasure_demo.js');
-  demo.resetDemo();
-  const c = createExplore({ onChange: noop, doc, win: undefined });
-  c.open('choosing');
+test('genuine hotspot asks the session once; herrings and repeats ask nothing', async () => {
+  const asked = [];
+  const c = createExplore({ onChange: noop, doc, win: undefined, onDiscover: async (id) => { asked.push(id); return { status: 'new' }; } });
+  c.open('choosing', 1);
+  c.pick(1, 'roots');
+  assert.deepEqual(asked, [], 'a herring never reaches the server');
   c.pick(1, 'vine');
-  assert.deepEqual(demo.demoFound(), []);
-  c.pick(1, 'roots');
-  assert.deepEqual(demo.demoFound(), ['whispering_seed']);
-  const [pane] = buildExplore(doc, c.context(1, 'choosing'));
-  assert.ok(allNodes(pane).some((n) => /New Treasure Discovered!/.test(n.textContent)));
-  assert.ok(allNodes(pane).some((n) => /Demonstration only/.test(n.textContent)));
-  c.pick(1, 'roots');
-  const [again] = buildExplore(doc, c.context(1, 'choosing'));
-  assert.equal(allNodes(again).some((n) => /New Treasure Discovered!/.test(n.textContent)), false, 'a repeat is not announced as new');
+  c.pick(1, 'vine');
+  assert.deepEqual(asked, ['dramatic_lightbulb'], 'a double click sends one request');
   c.closeQuiet();
-  demo.resetDemo();
+});
+test('a failed save leaves the spot free to try again', async () => {
+  const asked = [];
+  const c = createExplore({ onChange: noop, doc, win: undefined, onDiscover: async (id) => { asked.push(id); return { status: 'error', error: { message: 'Could not reach the ship.' } }; } });
+  c.open('choosing', 1);
+  c.pick(1, 'vine');
+  await new Promise((r) => setTimeout(r, 0));
+  assert.deepEqual(c.state().found, []);
+  assert.match(c.state().line.text, /Could not reach/);
+  c.pick(1, 'vine');
+  assert.equal(asked.length, 2);
+  c.closeQuiet();
 });
 test('the explore world reuses the living layers and adds no ids that clash with the cockpit window', () => {
   const [pane] = buildExplore(doc, ctx({ open: true }));
@@ -266,4 +280,23 @@ test('the explore world reuses the living layers and adds no ids that clash with
   assert.ok(!ids.includes('elys-spore-canvas') && !ids.includes('elys-art-base'));
   assert.ok(byId(pane, 'explore-prev').disabled === true, 'first viewpoint: previous disabled');
   assert.ok(byId(pane, 'explore-next') && byId(pane, 'explore-view-name').textContent === 'Viewpoint: Mushroom grove');
+});
+test('13.3 live regression: the incoming-favour banner cannot cover or stretch over the Look around pill', () => {
+  const pano = read('css/panorama.css');
+  const header = pano.match(/\.glass-panel:has\(> \.mission-play > \.mission-stage\) \{[^}]*\}/)[0];
+  assert.match(header, /align-items:\s*flex-start/); // otherwise the status line stretches to the banner's height and intercepts clicks
+  assert.match(read('css/explore.css'), /\.glass-panel:has\(> \.treasure-banner\) \.explore-launch/);
+});
+test('13.3 live regression: resetSession forgets finds from a previous room, so a new room can discover the same spot', async () => {
+  const asks = [];
+  const e = createExplore({ onChange: () => {}, onDiscover: async (t) => { asks.push(t); return { status: 'new' }; }, knownTreasures: () => [] });
+  e.open('cockpit', 1); e.pick(1, 'vine'); await Promise.resolve();
+  assert.equal(asks.length, 1);
+  e.pick(1, 'vine'); await Promise.resolve();
+  assert.equal(asks.length, 1); // same room: asked once
+  e.resetSession();
+  assert.equal(e.isOpen(), false);
+  assert.deepEqual(e.state().found, []);
+  e.open('cockpit', 1); e.pick(1, 'vine'); await Promise.resolve();
+  assert.equal(asks.length, 2); // new room: asked again
 });

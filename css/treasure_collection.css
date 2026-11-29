@@ -1,0 +1,68 @@
+/* SD-14 13.3 step 3: "Your Elysium Treasures" (js/elysium/chest_ui.js). Dark glass, gold and teal, same family as the chest and the
+   discovery notice. Only transform and opacity animate. Touch targets are at least 44 px. No inline styles. */
+.treasure-collection { margin: 1rem 0; max-width: 60rem; }
+.treasure-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+.treasure-emblem { flex: none; width: 3.4rem; height: 3.4rem; padding: 0.5rem; border-radius: 0.9rem; border: 1px solid rgba(130, 210, 255, 0.45); background: linear-gradient(180deg, #343b66, #0c1030); box-shadow: 0 0 14px rgba(45, 226, 208, 0.2); }
+.treasure-emblem svg { width: 100%; height: 100%; }
+.treasure-title { margin: 0; }
+.treasure-progress { margin: 0.1rem 0 0; font-weight: 800; font-size: 1.2rem; color: #ffe9a8; letter-spacing: 0.04em; }
+.treasure-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem; }
+.treasure-filter, .treasure-button, .treasures-entry {
+  min-width: 44px; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid rgba(150, 220, 255, 0.6); border-radius: 999px;
+  background: rgba(14, 12, 42, 0.85); color: var(--text, #fff); font: inherit; font-size: 0.92rem; cursor: pointer;
+}
+.treasure-filter.is-active, .treasure-button.is-primary { border-color: rgba(255, 226, 150, 0.95); background: rgba(70, 52, 120, 0.9); color: #fff6d8; }
+.treasure-button:disabled, .treasure-filter:disabled { opacity: 0.55; cursor: not-allowed; }
+.treasure-filter:focus-visible, .treasure-button:focus-visible, .treasure-card:focus-visible, .treasures-entry:focus-visible, .treasure-input:focus-visible { outline: 3px solid #2de2d0; outline-offset: 3px; }
+.treasures-entry { margin: 0.5rem 0.5rem 0.5rem 0; }
+.treasure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.treasure-item { min-width: 0; }
+.treasure-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 100%; min-height: 11rem; box-sizing: border-box; padding: 0.7rem 0.5rem;
+  border: 1px solid rgba(255, 226, 150, 0.55); border-radius: 0.9rem; background: radial-gradient(ellipse at 50% 0%, rgba(80, 200, 255, 0.22), #0a0c2a 75%);
+  color: var(--text, #fff); font: inherit; text-align: center; cursor: pointer;
+}
+.treasure-card.is-empty { cursor: default; justify-content: center; border-style: dashed; border-color: rgba(150, 220, 255, 0.35); background: rgba(6, 8, 32, 0.6); }
+.treasure-number { font-size: 2rem; font-weight: 800; color: rgba(190, 230, 255, 0.55); }
+.treasure-art { display: block; width: 4.2rem; height: 4.2rem; }
+.treasure-art svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 0.4rem rgba(255, 220, 138, 0.6)); }
+.treasure-name { font-size: 0.95rem; line-height: 1.2; overflow-wrap: anywhere; }
+.treasure-favour { font-size: 0.82rem; line-height: 1.2; color: #d9ccff; overflow-wrap: anywhere; }
+.treasure-status { margin-top: auto; padding: 0.15rem 0.5rem; border: 1px solid #b29458; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; color: #f3dba6; }
+.treasure-card.status-redeemed .treasure-status { background: rgba(243, 219, 166, 0.16); }
+.treasure-card.status-expired .treasure-status { border-color: #9b97ad; color: #cfcbe0; }
+.treasure-card.status-requested .treasure-status, .treasure-card.status-accepted .treasure-status { border-color: #7fe8d8; color: #bff3ff; }
+.treasure-empty { grid-column: 1 / -1; opacity: 0.85; }
+.treasure-detail { display: grid; gap: 0.5rem; max-width: 40rem; }
+.treasure-detail-name { margin: 0; font-size: 1.3rem; }
+.treasure-voucher { display: flex; justify-content: center; }
+.treasure-canvas { display: block; width: 100%; max-width: 26rem; height: auto; border-radius: 0.8rem; border: 1px solid rgba(255, 226, 150, 0.4); background: #111023; }
+.treasure-canvas.format-story { max-width: 17rem; }
+.treasure-canvas.format-feed { max-width: 21rem; }
+.treasure-confirm-title { margin: 0; font-weight: 800; font-size: 1.1rem; color: #ffe9a8; }
+.treasure-desc { margin: 0; line-height: 1.4; }
+.treasure-small { margin: 0; font-size: 0.85rem; opacity: 0.92; }
+.treasure-sides { display: grid; gap: 0.2rem; padding: 0.6rem 0.8rem; border: 1px solid rgba(150, 220, 255, 0.35); border-radius: 0.8rem; background: rgba(6, 8, 32, 0.6); }
+.treasure-side { margin: 0; }
+.treasure-side-status { color: #f3dba6; letter-spacing: 0.03em; }
+.treasure-side-status.status-expired { color: #cfcbe0; }
+.treasure-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.3rem 0; }
+.treasure-confirm, .treasure-share, .treasure-incoming, .treasure-banner { padding: 0.8rem; border: 1px solid rgba(255, 226, 150, 0.7); border-radius: 0.9rem; background: rgba(14, 12, 42, 0.92); display: grid; gap: 0.4rem; }
+.treasure-incoming, .treasure-banner { margin: 0.5rem 0; }
+.treasure-incoming-text { margin: 0; font-weight: 700; color: #ffe9a8; }
+.treasure-banner p { margin: 0; }
+.treasure-error { margin: 0; padding: 0.5rem 0.7rem; border-radius: 0.6rem; border: 1px solid #ffb4a8; background: rgba(80, 20, 30, 0.7); color: #ffe3de; }
+.treasure-note { margin: 0; color: #a9f5ea; }
+.treasure-field, .treasure-check { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.treasure-check input { width: 1.4rem; height: 1.4rem; }
+.treasure-input { min-height: 44px; padding: 0.3rem 0.6rem; font: inherit; border-radius: 0.5rem; }
+.treasure-share-stage { display: flex; justify-content: center; }
+@media (max-width: 420px) {
+  .treasure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treasure-card { min-height: 10rem; }
+  .treasure-actions .treasure-button { flex: 1 1 100%; }
+}
+@media (forced-colors: active) {
+  .treasure-card, .treasure-filter, .treasure-button, .treasure-sides, .treasure-confirm, .treasure-share, .treasure-incoming, .treasure-banner { border-color: CanvasText; }
+  .treasure-filter.is-active { background: Highlight; color: HighlightText; }
+}

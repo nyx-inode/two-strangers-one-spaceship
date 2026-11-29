@@ -1,15 +1,16 @@
 // PROP-03 Ship's Log treasure chest (local demonstration). Closed by default; the player opens it from the log. Per-player and
 // presentational only: no API call, no Realtime, no persistence. The lid is CSS 3D (transform and opacity only).
 import { el, on } from './render.js';
-import { buildTreasureArt, buildChestEmblem } from './art/treasure_art.js';
+import { buildTreasureArt, buildTreasureSprite, buildChestEmblem } from './art/treasure_art.js';
 import { demoFound } from './treasure_demo.js';
+import { physicalTreasureById } from './content/treasures.js';
 import {
   initialChest, openChest, finishOpen, closeChest, finishClose, resetChest, selectTreasure, deselectTreasure, escapeChest,
   summary, compartments, inspection, isStageShown, OPEN_MS, CLOSE_MS,
 } from './treasure_chest_view.js';
 
 /** Keepsakes section: the six outcome-earned collectibles, shown inside the chest below the treasure hunt. Plain text only. */
-function buildKeepsakes(doc, keepsakes) {
+export function buildKeepsakes(doc, keepsakes) {
   const got = keepsakes.filter((item) => item.collected).length;
   const section = el('section', undefined, { class: 'chest-keepsakes', 'aria-label': 'Keepsakes' });
   section.append(el('h4', `Keepsakes (${got} of ${keepsakes.length})`, { class: 'chest-keepsakes-title' }));
@@ -28,6 +29,14 @@ function buildKeepsakes(doc, keepsakes) {
   return section;
 }
 
+/** Chest picture for a catalogue treasure: the treasure art itself, or (promoted treasures) the existing sprite with the chest sizing class. */
+export function artFor(code, scope, doc) {
+  const a = physicalTreasureById(code)?.art;
+  if (a?.kind !== 'sprite') return buildTreasureArt(code, scope, doc);
+  const sprite = buildTreasureSprite(a.code, `chest-${scope}-${code}`, doc);
+  sprite.setAttribute('class', `treasure-art treasure-art-${code}`);
+  return sprite;
+}
 /** Pure DOM builder. view: { phase, selected, found[], keepsakes[] }, handlers: { onOpen, onClose, onSelect, onBack, onEscape }. */
 export function buildChest(doc, view, handlers) {
   const sum = summary(view.found);
@@ -57,7 +66,7 @@ export function buildChest(doc, view, handlers) {
   for (const c of compartments(view.found)) {
     if (c.found) {
       const slot = el('button', undefined, { type: 'button', id: `chest-slot-${c.code}`, class: 'chest-slot is-found', 'aria-label': c.label, 'aria-pressed': view.selected === c.code ? 'true' : 'false' });
-      slot.append(buildTreasureArt(c.code, 'slot', doc), el('span', c.name, { class: 'chest-slot-name' }));
+      slot.append(artFor(c.code, 'slot', doc), el('span', c.name, { class: 'chest-slot-name' }));
       on(slot, 'click', () => handlers.onSelect(c.code));
       tray.append(slot);
     } else {
@@ -77,14 +86,14 @@ export function buildChest(doc, view, handlers) {
   if (info) {
     const panel = el('div', undefined, { id: 'chest-inspect', class: 'chest-inspect', role: 'region', 'aria-label': `${info.name}, inspection` });
     const art = el('div', undefined, { class: 'chest-inspect-art' });
-    art.append(buildTreasureArt(info.code, 'inspect', doc));
+    art.append(artFor(info.code, 'inspect', doc));
     const text = el('div', undefined, { class: 'chest-inspect-text' });
     text.append(
       el('h4', info.name, { class: 'chest-inspect-name' }),
       el('p', info.mission, { class: 'chest-inspect-mission' }),
-      el('p', info.description, { class: 'chest-inspect-desc' }),
-      el('p', `Ship's AI: ${info.aiLine}`, { class: 'chest-inspect-ai' }),
     );
+    if (info.description) text.append(el('p', info.description, { class: 'chest-inspect-desc' }));
+    if (info.aiLine) text.append(el('p', `Ship's AI: ${info.aiLine}`, { class: 'chest-inspect-ai' }));
     const back = el('button', 'Back to the compartments', { type: 'button', id: 'chest-back', class: 'chest-button' });
     on(back, 'click', () => handlers.onBack());
     text.append(back);

@@ -63,7 +63,7 @@ body:is([data-ending="cockpit-out"], [data-ending="loading"], [data-ending="play
 .ending-overlay[data-step="1"] .ending-title, .ending-overlay[data-step="2"] .ending-title, .ending-overlay[data-step="3"] .ending-title, .ending-overlay[data-step="4"] .ending-title,
 .ending-overlay[data-step="2"] .ending-destination, .ending-overlay[data-step="3"] .ending-destination, .ending-overlay[data-step="4"] .ending-destination,
 .ending-overlay[data-step="3"] .ending-text, .ending-overlay[data-step="4"] .ending-text { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.9s ease, transform 0.9s ease; }
-.ending-actions { opacity: 0; visibility: hidden; pointer-events: none; }
+.ending-actions { display: grid; gap: 0.6rem; opacity: 0; visibility: hidden; pointer-events: none; }
 .ending-overlay[data-step="4"] .ending-actions { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.9s ease; }
 .ending-journal { min-height: 48px; min-width: 14rem; justify-self: center; text-align: center; font-size: 1rem; }
 .ending-overlay[data-instant="true"] :is(.ending-card, .ending-title, .ending-destination, .ending-text, .ending-actions, .ending-veil) { transition: none; }

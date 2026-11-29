@@ -19,6 +19,12 @@ import {
   skipRound,
   endAfterHours,
   revealBlackBox,
+  discoverTreasure,
+  readElysium,
+  requestRedemption,
+  respondToRedemption,
+  cancelRedemption,
+  fulfilRedemption,
 } from './api.js';
 import { createAirlockController } from './after_hours/airlock_controller.js';
 import { buildAirlockScreen, focusStageHeading } from './after_hours/airlock_ui.js';
@@ -60,14 +66,20 @@ import { getEnding } from './content/endings.js';
 import { generateShipsAI } from './ai/ships_ai.js';
 import { buildShipsAiTerminal, installTerminalGlobals, setTerminalNotifier, terminalAudio, terminalIsDone } from './terminal_ui.js';
 import { JOKE_MAX, validateJoke } from './validate.js';
-import { createExplore } from './explore_ui.js';
-import { exploreAvailable, setExploreProto, isExploreProto } from './explore.js';
-import { createChest } from './treasure_chest_ui.js';
+import { buildExplore, createExplore } from './explore_ui.js';
+import { exploreAvailable, setExploreProto, isExploreProto, missionReached } from './explore.js';
+import { createDiscovery } from './elysium/discovery.js';
+import { buildPartnerNotice, partnerNoticeText } from './elysium/discovery_ui.js';
+import { revisitAvailable, revisitRows, countLabel, TOTAL_TREASURES } from './elysium/revisit_view.js';
+import { buildRevisitEntry, buildRevisitScreen } from './elysium/revisit_ui.js';
+import { buildKeepsakes } from './treasure_chest_ui.js';
+import { createCollection } from './elysium/collection.js';
+import { buildCollection, buildChestEntry, buildIncomingBanner, paintCardArt, paintVouchers } from './elysium/chest_ui.js';
 import { buildSceneBackdrop } from './art/scene_backdrop.js';
-import { fillDemo } from './treasure_demo.js';
+import { fillDemo, markFound, demoFound, enterDemoRoom } from './treasure_demo.js';
 import { buildJournal, journalAvailable } from './journal.js';
 import { canAddJoke, inventoryView, jokeEntries, logAvailable, missionEntries } from './log_view.js';
-import { isRoomRoute, parseRoute } from './route.js';
+import { isRevisitRoute, isRoomRoute, parseRoute } from './route.js';
 import { isPreviewAllowed } from './after_hours/preview_gate.js';
 import { isTreasurePreviewAllowed, TREASURE_HASH } from './vouchers/preview_gate.js';
 
@@ -110,10 +122,80 @@ const journey = createJourney({
 });
 // PROP-03 Mission 1 Explore Mode prototype: local to this browser, default off, enabled for review with ?explore=1. No API calls.
 if (new URLSearchParams(window.location.search).get('explore') === '0') setExploreProto(false);
-const explore = createExplore({ onChange: () => rerenderRoom() });
+// 13.3 step 2: Explore Mode covers all five missions. A genuine hotspot asks the discovery session (one elysium_discover request per
+// treasure); the server decides rewards, ownership and timestamps. The in-page demo store only feeds the not-yet-redesigned chest.
+let discovery = null;
+let discoveryRoomId = null;
+let latestRoom = null; // newest room row seen by the room or revisit route (mission gate for the client)
+let pendingChestTab = false;
+let pendingChestTreasure = null;
+// 13.3 step 3: the collection controller (filters, detail, redemption, sharing) for the current room; its role is set on every render.
+let collection = null;
+let collectionRole = null;
+const rerenderActive = () => { if (isRevisitRoute(window.location.hash)) rerenderRevisit(); else rerenderRoom(); };
+async function discoverGenuine(treasureId) {
+  if (!discovery) return { status: 'error', error: { message: 'The ship is not ready for that yet. Try again in a moment.' } };
+  const result = await discovery.discover(treasureId);
+  if (result.status === 'new' || result.status === 'local') markFound(treasureId);
+  return result;
+}
+const exploreHooks = { onDiscover: discoverGenuine, knownTreasures: () => discovery?.foundIds() ?? [] };
+const explore = createExplore({ onChange: () => rerenderRoom(), ...exploreHooks });
+// Revisit Explored Worlds has its own controller so its view state never touches the cockpit's Explore pane.
+const revisitExplore = createExplore({ onChange: () => rerenderRevisit(), closeFocusId: (mission) => `revisit-open-${mission}`, ...exploreHooks });
+function ensureDiscovery(roomId, userId) {
+  if (discovery && discoveryRoomId === roomId) return discovery;
+  if (enterDemoRoom(roomId)) { explore.resetSession(); revisitExplore.resetSession(); } // local finds never follow a player into a different room
+  discovery?.dispose();
+  discoveryRoomId = roomId;
+  discovery = createDiscovery({
+    api: { read: readElysium, discover: discoverTreasure }, roomId, userId, getRoom: () => latestRoom,
+    onChange: () => rerenderActive(), legacyIds: () => demoFound(),
+  });
+  collection = createCollection({
+    source: discovery, roomId, getRole: () => collectionRole,
+    api: { request: requestRedemption, respond: respondToRedemption, cancel: cancelRedemption, fulfil: fulfilRedemption },
+    onChange: () => rerenderActive(),
+  });
+  return discovery;
+}
+// Context handed to the Explore pane: found treasures, the notification, the partner's find, handlers.
+function discoveryContext(partnerRole) {
+  const d = discovery;
+  const partnerId = d?.partnerNoticeId() ?? null;
+  return {
+    foundTreasures: d?.foundIds() ?? [], notice: d?.noticeView() ?? null,
+    partnerNoticeText: partnerId ? partnerNoticeText(partnerId, partnerRole) : null,
+    onNoticeContinue: () => d?.dismissNotice(), onNoticeReveal: () => d?.revealTicket(), onNoticeView: (id) => openTreasureChest(id),
+  };
+}
+const partnerRoleOf = (state) => (playerRole(state) === 'captain' ? 'copilot' : 'captain');
+// "View Treasure" and the entry buttons open the Ship's Log Treasure Chest tab (optionally on one treasure's detail).
+function openTreasureChest(treasureId) {
+  discovery?.dismissNotice();
+  collection?.reset();
+  if (treasureId) collection?.select(treasureId);
+  explore.closeQuiet();
+  revisitExplore.closeQuiet();
+  logOpen = true;
+  journalOpen = false;
+  if (isRevisitRoute(window.location.hash) && discoveryRoomId) {
+    pendingChestTab = true;
+    pendingChestTreasure = treasureId ?? null;
+    journalCheckedRoom = discoveryRoomId; // skip the completed-room journal-first rule for this entry
+    window.location.hash = `#/room/${encodeURIComponent(discoveryRoomId)}`;
+    return;
+  }
+  logTab = 'chest';
+  rerenderRoom();
+}
+function moveFocusToNotice() {
+  if (!discovery?.consumeFocus()) return;
+  const target = document.getElementById('elysium-reveal') || document.getElementById('elysium-continue');
+  target?.focus?.();
+}
 // PROP-03 local treasure chest (Ship's Log). Demonstration data only; ?demo=all fills every compartment for visual review.
 if (new URLSearchParams(window.location.search).get('demo') === 'all') fillDemo();
-const chest = createChest({ onChange: () => rerenderRoom() });
 // PROP-02 exterior scenes: each mission looks out on its own ELYSIUM plate (missions 2-5; mission 1 keeps the original panorama).
 // On by default; ?scenes=0 returns to the single panorama.
 const scenesOn = new URLSearchParams(window.location.search).get('scenes') !== '0';
@@ -144,6 +226,7 @@ const travel = travelUi?.controller ?? null;
 const endingUi = scenesOn ? createEndingUi({
   shell: sceneShell, audio: terminalAudio(), ambient: sceneAmbient, anchor: app,
   onJournal: () => { journalOpen = true; rerenderRoom(); },
+  onRevisit: () => { if (lastState?.room) goRevisit(lastState.room.id); },
   onChange: () => { setTimeout(rerenderRoom, 0); }, // never re-mount from inside a mount
 }) : null;
 const ending = endingUi?.controller ?? null;
@@ -170,6 +253,7 @@ function mountRoom(state, sync) {
   endingInput = null;
   mount(app, roomScreen(state, sync));
   syncScene(state);
+  paintCollection();
   if (endingUi) {
     const input = endingInput;
     endingInput = null;
@@ -178,6 +262,7 @@ function mountRoom(state, sync) {
     if (input) ending.observe(input);
   }
   explore.afterRender();
+  moveFocusToNotice();
 }
 let sceneCovered = false;
 // The opaque panorama hides the WebGL canvas, so its render loop is paused while the mission stage shows the artwork.
@@ -290,28 +375,76 @@ function missionLogSection(state, sync) {
   }
   return frag;
 }
+// 13.3 step 3: the Treasure Chest tab. Server discoveries and entitlements (never the in-page demo store); keepsakes stay below.
+function treasureCollectionPanel(state) {
+  collectionRole = playerRole(state);
+  const keepsakes = inventoryView(state);
+  const after = keepsakes.length ? buildKeepsakes(document, keepsakes) : null;
+  const holder = el('div', undefined, { class: 'log-tabpanel', id: 'log-panel-chest', role: 'tabpanel', 'aria-label': 'Treasure Chest' });
+  if (!collection) { holder.append(el('p', 'The treasure chest is warming up…', { role: 'status' })); return holder; }
+  holder.append(buildCollection(document, collection.view(), collectionHandlers(), { unavailable: discovery?.available() === false, after }));
+  return holder;
+}
+function collectionHandlers() {
+  const c = collection;
+  return {
+    onFilter: (id) => c.setFilter(id),
+    onSelect: (id) => { c.select(id); focusSoon('treasure-detail-name'); },
+    onBack: () => { const was = c.snapshot().selectedId; c.back(); if (was) focusSoon(`treasure-card-${was}`); },
+    onAskRedeem: () => { c.askRedeem(); focusSoon('redeem-confirm-title'); },
+    onCancelConfirm: () => { c.cancelConfirm(); focusSoon('redeem-favour'); },
+    onConfirmRedeem: () => c.confirmRedeem(),
+    onCancelRequest: () => c.cancelRequest(),
+    onFulfil: () => c.fulfil(),
+    onRespond: (treasureId, action) => c.respond(action, treasureId),
+    onOpenShare: () => { c.openShare(); focusSoon('share-title'); },
+    onCloseShare: () => { c.closeShare(); focusSoon('share-open'); },
+    onFormat: (f) => c.setShareFormat(f),
+    onPersonalise: (on2) => c.setPersonalise(on2),
+    onShare: () => c.shareCard(),
+    onSave: (fromShare) => c.savePng(fromShare ? { format: c.snapshot().sharing.format, personalise: c.snapshot().sharing.personalise } : {}),
+    onCopy: () => c.copyMessage(),
+  };
+}
+const focusSoon = (id) => window.requestAnimationFrame?.(() => document.getElementById(id)?.focus?.());
+// After a mount: thumbnails and the voucher canvases. Skipped unless the collection is on screen.
+function paintCollection() {
+  if (!collection || !document.getElementById('elysium-treasures')) return;
+  paintCardArt(document, collection.view());
+  paintVouchers(document, collection);
+}
+// Gentle notice on the cockpit and revisit screens when the partner has summoned a favour (appears on the next poll).
+function incomingBanner() {
+  const items = collection?.view().incoming ?? [];
+  return items.length ? buildIncomingBanner(items, (id) => openTreasureChest(id)) : null;
+}
 function shipsLogPanel(state, sync) {
-  // The chest keeps the focus while its lid is animating, so hold the Treasure Chest tab during those phases.
-  const tab = chest.isOpen() ? 'chest' : logTab;
-  const box = el('section', undefined, { class: `ships-log${chest.isOpen() ? ' chest-focus' : ''}`, 'aria-label': 'Ships Log' });
+  const tab = logTab;
+  const box = el('section', undefined, { class: 'ships-log', 'aria-label': 'Ships Log' });
   box.append(el('h2', 'Ships Log'));
   const tabs = el('div', undefined, { class: 'log-tabs', role: 'tablist', 'aria-label': 'Ships Log sections' });
   const tabDefs = [['missions', 'Mission Log'], ['chest', 'Treasure Chest']];
   for (const [id, label] of tabDefs) {
     const button = el('button', label, { type: 'button', id: `log-tab-${id}`, class: `log-tab${tab === id ? ' is-active' : ''}`, role: 'tab', 'aria-selected': tab === id ? 'true' : 'false', 'aria-controls': `log-panel-${id}` });
-    on(button, 'click', () => { if (chest.isOpen()) return; logTab = id; rerenderRoom(); });
+    on(button, 'click', () => { logTab = id; rerenderRoom(); });
     tabs.append(button);
   }
   box.append(tabs);
   if (tab === 'missions') box.append(missionLogSection(state, sync));
-  else box.append(chest.build(inventoryView(state)));
+  else box.append(treasureCollectionPanel(state));
   const back = el('button', 'Back to the mission', { type: 'button', id: 'close-log' });
-  on(back, 'click', () => { logOpen = false; logTab = 'missions'; chest.reset(); rerenderRoom(); });
+  on(back, 'click', () => { logOpen = false; logTab = 'missions'; collection?.reset(); rerenderRoom(); });
   box.append(back);
   return box;
 }
 
 // SD-12 (12.4): the Captain's Quarters entry. Completed rooms only (buildQuartersEntry returns null otherwise).
+// 13.3 step 2: Revisit Explored Worlds, completed rooms only. Navigation only: no room state is written.
+function goRevisit(roomId) { window.location.hash = `#/room/${encodeURIComponent(roomId)}/explore`; }
+function revisitEntry(state) {
+  if (!revisitAvailable(state)) return null;
+  return buildRevisitEntry(() => goRevisit(state.room.id));
+}
 function quartersEntry(state) {
   return buildQuartersEntry(state, { onEnter: () => { window.location.hash = `#/room/${encodeURIComponent(state.room.id)}/after-hours`; } });
 }
@@ -358,11 +491,14 @@ function journalPanel(state) {
   journal.jokes.forEach((joke) => jokes.append(el('li', `${joke.mine ? 'You' : 'Your partner'}: ${joke.text}`)));
   box.append(jokes);
 
+  box.append(buildChestEntry(() => openTreasureChest()));
   const back = el('button', 'Back to the mission', { type: 'button', id: 'close-journal' });
   on(back, 'click', () => { journalOpen = false; rerenderRoom(); });
   box.append(back);
   const quarters = quartersEntry(state);
   if (quarters) box.append(quarters);
+  const revisit = revisitEntry(state);
+  if (revisit) box.append(revisit);
   return box;
 }
 
@@ -377,12 +513,14 @@ function missionPanel(state, sync) {
   const box = el('section', undefined, { class: 'mission-play', 'aria-label': 'Mission console' });
   const flying = journey.phase();
   const artOk = isArtEnabled() && !artHasFailed();
+  // 13.3 step 2: the room must have reached this mission, and no travel or ending cinematic may be settling.
+  const settling = Boolean(travel?.isBusy()) || Boolean(ending?.active());
   const canExplore = view.phase !== 'loading' && view.phase !== 'preparing'
-    && exploreAvailable({ missionNumber: view.missionNumber, journeyPhase: flying, artOk });
-  if (!canExplore && explore.isOpen()) explore.closeQuiet(); // a journey or another mission always wins over exploring
+    && exploreAvailable({ missionNumber: view.missionNumber, journeyPhase: flying, artOk, reached: missionReached(state.room, view.missionNumber), busy: settling });
+  if (explore.isOpen() && (!canExplore || explore.mission() !== view.missionNumber)) explore.closeQuiet(); // a journey or another mission always wins over exploring
   box.append(buildStage(state, view, regions, {
     journey: { phase: flying, from: journey.from(), onSkip: () => journey.skip() },
-    explore: canExplore ? explore.context(view.missionNumber, view.phase) : null,
+    explore: canExplore ? explore.context(view.missionNumber, view.phase, discoveryContext(partnerRoleOf(state))) : null,
     sceneBackdrop: scenesOn ? buildSceneBackdrop : null,
     persistentScene: scenesOn,
   }));
@@ -460,16 +598,6 @@ function renderReveal(regions, view, state, sync, mission) {
   }
   const badges = [];
   if (view.outcomeCategory) badges.push(el('p', `Outcome: ${view.outcomeCategory}`, { class: 'outcome-badge' }));
-  const collectible = view.collectibleCode ? getCollectible(view.collectibleCode) : null;
-  if (collectible) {
-    const chip = el('div', undefined, { class: 'collectible-chip' });
-    chip.append(
-      el('span', 'Collectible', { class: 'chip-label' }),
-      el('strong', collectible.name, { class: 'chip-name' }),
-      el('span', collectible.description, { class: 'chip-desc' }),
-    );
-    badges.push(chip);
-  }
   if (badges.length) {
     const row = el('div', undefined, { class: 'result-badges' });
     row.append(...badges);
@@ -660,6 +788,14 @@ function roomScreen(state, sync) {
     return errorScreen('Access denied', 'This room is unavailable to the current anonymous session. No room data was loaded.');
   }
   const children = [el('p', `You are the ${role === 'captain' ? 'Captain' : 'Co-Pilot'}.`), connectionLine(state)];
+  collectionRole = role;
+  const banner = !(logOpen && logTab === 'chest') && !explore.isOpen() ? incomingBanner() : null;
+  if (banner) children.push(banner);
+  const partnerFind = discovery?.partnerNoticeId();
+  if (partnerFind && !explore.isOpen()) {
+    const note = buildPartnerNotice(partnerFind, partnerRoleOf(state));
+    if (note) children.push(note);
+  }
   if (state.error) {
     const retry = el('button', 'Retry connection', { type: 'button' });
     on(retry, 'click', () => sync.refresh());
@@ -694,6 +830,8 @@ function roomScreen(state, sync) {
       }
       const quarters = quartersEntry(state);
       if (quarters) children.push(quarters);
+      const revisit = revisitEntry(state);
+      if (revisit) children.push(revisit);
     }
   }
   return panel(`Room ${state.room.id.slice(0, 8)}`, 'room-title', children);
@@ -708,7 +846,10 @@ async function loadRoom(route, generation) {
       userId: currentSession.user.id,
       onState: (state) => {
         if (generation !== routeGeneration) return;
+        latestRoom = state.room ?? latestRoom;
+        ensureDiscovery(route.param, currentSession.user.id);
         mountRoom(state, sync);
+        if (state.room && state.room.status !== 'waiting') discovery.refresh(); // the partner's finds arrive with the normal poll
       },
     });
     activeSync = sync;
@@ -728,6 +869,79 @@ async function loadRoom(route, generation) {
         isConnectionError ? () => loadRoom(route, generation) : () => { window.location.hash = '#/'; },
       ));
     }
+  }
+}
+
+// ---- Revisit Explored Worlds (13.3 step 2) ----------------------------------------------------------------------------------
+// Own route (#/room/<id>/explore), own sync, own Explore controller. It reads the room and the vault and renders a list; opening a
+// world is local view state. No mission, answer, ending or cinematic code runs here and the cockpit environment is not touched.
+let revisitState = null;
+function mountRevisit(state) {
+  // Same guard as mountRoom: a late callback from another route must never overwrite this screen (or be overwritten by it).
+  if (!isRevisitRoute(window.location.hash)) return;
+  revisitState = state;
+  const roomHash = `#/room/${encodeURIComponent(state.room?.id ?? '')}`;
+  if (!state.room || !playerRole(state)) {
+    mount(app, errorScreen('Access denied', 'This room is unavailable to the current anonymous session. No room data was loaded.'));
+    return;
+  }
+  if (!revisitAvailable(state)) {
+    mount(app, errorScreen('Not quite yet', 'The explored worlds open once the voyage is finished.', 'Back to the ship', () => { window.location.hash = roomHash; }));
+    return;
+  }
+  const rows = revisitRows(state.room, (mission) => discovery.missionCount(mission));
+  const found = rows.reduce((n, r) => n + r.found, 0);
+  const partnerId = discovery.partnerNoticeId();
+  const note = partnerId ? buildPartnerNotice(partnerId, partnerRoleOf(state)) : null;
+  const open = revisitExplore.isOpen();
+  const screen = buildRevisitScreen(rows, {
+    onOpen: (mission) => revisitExplore.open('revisit', mission),
+    onBack: () => { window.location.hash = roomHash; },
+  }, { inert: open, partnerNotice: note, summary: `${countLabel(found, TOTAL_TREASURES)} across all five worlds.` });
+  collectionRole = playerRole(state);
+  const children = [screen];
+  const incoming = open ? null : incomingBanner();
+  if (incoming) screen.append(incoming);
+  if (!open) screen.append(buildChestEntry(() => openTreasureChest()));
+  if (open) {
+    const pane = el('div', undefined, { id: 'revisit-pane', class: 'revisit-explore' });
+    pane.append(...buildExplore(document, revisitExplore.context(revisitExplore.mission(), 'revisit', { ...discoveryContext(partnerRoleOf(state)), returnLabel: 'Back to the worlds' })));
+    children.push(pane);
+  }
+  mount(app, ...children);
+  revisitExplore.afterRender();
+  moveFocusToNotice();
+}
+function rerenderRevisit() {
+  if (revisitState) mountRevisit(revisitState);
+}
+async function loadRevisit(route, generation) {
+  revisitState = null;
+  mount(app, loadingScreen());
+  try {
+    currentSession = currentSession || await startSession();
+    ensureDiscovery(route.param, currentSession.user.id);
+    const sync = createRoomSync({
+      roomId: route.param,
+      userId: currentSession.user.id,
+      onState: (state) => {
+        if (generation !== routeGeneration) return;
+        latestRoom = state.room ?? latestRoom;
+        mountRevisit(state);
+        if (state.room?.status === 'completed') discovery.refresh();
+      },
+    });
+    activeSync = sync;
+    await sync.start();
+  } catch (error) {
+    if (generation !== routeGeneration) return;
+    const connection = error.code === 'network' || error.code === 'unknown';
+    mount(app, errorScreen(
+      connection ? 'Connection problem' : 'Access denied',
+      error.message || (connection ? ERROR_MESSAGES.network : ERROR_MESSAGES.not_member),
+      connection ? 'Retry connection' : 'Create a new room',
+      connection ? () => loadRevisit(route, generation) : () => { window.location.hash = '#/'; },
+    ));
   }
 }
 
@@ -825,8 +1039,12 @@ function render() {
   travel?.reset();
   ending?.reset();
   explore.closeQuiet();
-  chest.reset();
-  logTab = 'missions';
+  revisitExplore.closeQuiet();
+  collection?.reset();
+  if (pendingChestTab && pendingChestTreasure) collection?.select(pendingChestTreasure);
+  pendingChestTreasure = null;
+  logTab = pendingChestTab ? 'chest' : 'missions';
+  pendingChestTab = false;
   sceneShell.setActive(false);
   coverScene(false);
   activeSync?.stop();
@@ -850,6 +1068,8 @@ function render() {
   } else if (route.name === 'room') {
     if (invite && invite.roomId !== route.param) forgetInvite();
     loadRoom(route, routeGeneration);
+  } else if (route.name === 'revisit') {
+    loadRevisit(route, routeGeneration);
   } else if (route.name === 'after_hours') {
     loadAfterHours(route, routeGeneration);
   } else if (AIRLOCK_PREVIEW && window.location.hash === '#/preview/airlock') {

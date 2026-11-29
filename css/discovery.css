@@ -1,0 +1,78 @@
+/* SD-14 13.3 step 2: treasure discovery notification, Golden Ticket reveal, partner notice, revisit list.
+   Same dark glass and gold accents as the Explore pane. Only transform and opacity animate; no inline styles. */
+.elysium-notice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  box-sizing: border-box;
+  width: min(92%, 25rem);
+  max-height: 86%;
+  overflow-y: auto;
+  padding: 1rem 1.1rem 1.1rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 226, 150, 0.85);
+  border-radius: 1.1rem;
+  background: rgba(14, 12, 42, 0.94);
+  box-shadow: 0 0 1.6rem rgba(120, 220, 255, 0.4), 0 0 0.8rem rgba(255, 215, 120, 0.45);
+  color: var(--text, #fff);
+  text-align: center;
+  animation: notice-in 0.55s ease-out both;
+}
+.elysium-notice.is-golden { border-color: rgba(255, 214, 110, 1); box-shadow: 0 0 2.2rem rgba(255, 205, 90, 0.6), 0 0 0.9rem rgba(255, 240, 180, 0.5); }
+.notice-art { width: 6.2rem; height: 6.2rem; }
+.notice-art svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 0.5rem rgba(255, 220, 138, 0.8)); }
+.notice-kicker { margin: 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #ffe9a8; }
+.notice-name { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.notice-sub { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+.notice-unlocked { margin: 0.2rem 0 0; font-weight: 700; color: #ffe9a8; }
+.notice-desc { margin: 0; font-size: 0.92rem; line-height: 1.35; }
+.notice-stored { margin: 0; font-size: 0.85rem; color: #a9f5ea; }
+.notice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.4rem; }
+.notice-action {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgba(150, 220, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(8, 12, 40, 0.85);
+  color: var(--text, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+.notice-primary { border-color: rgba(255, 226, 150, 0.95); background: rgba(70, 52, 10, 0.9); }
+.notice-action:hover { background: rgba(30, 44, 100, 0.9); }
+.notice-primary:hover { background: rgba(110, 80, 14, 0.95); }
+.notice-action:focus-visible { outline: 3px solid #2de2d0; outline-offset: 3px; }
+/* The Golden Ticket: ElysiumTicket.png (846x900) shown through the renderer's crop (x 6, y 118, 834 x 430). The file is never changed. */
+.golden-crop { position: relative; width: 100%; aspect-ratio: 834 / 430; overflow: hidden; border-radius: 0.5rem; animation: ticket-in 0.9s ease-out both; }
+.golden-crop-img { position: absolute; display: block; width: 101.4388%; height: auto; left: -0.7194%; top: -27.4419%; user-select: none; -webkit-user-drag: none; }
+.elysium-partner-notice {
+  margin: 0;
+  max-width: 34rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 226, 150, 0.6);
+  border-radius: 0.8rem;
+  background: rgba(14, 12, 42, 0.86);
+  color: var(--text, #fff);
+  text-align: center;
+  animation: notice-fade 0.6s ease-out both;
+}
+@keyframes notice-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 0.6rem)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes ticket-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes notice-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .elysium-notice, .golden-crop, .elysium-partner-notice { animation: none; } }
+
+/* Revisit Explored Worlds: a plain list screen; the pane opens over it. */
+.revisit-list { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.6rem; }
+.revisit-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.8rem; border: 1px solid rgba(150, 220, 255, 0.4); border-radius: 0.8rem; background: rgba(8, 12, 40, 0.6); }
+.revisit-item h3 { margin: 0; font-size: 1rem; }
+.revisit-item p { margin: 0; font-size: 0.85rem; }
+.revisit-open { min-height: 44px; min-width: 44px; padding: 0.4rem 1rem; border: 1px solid rgba(150, 220, 255, 0.7); border-radius: 999px; background: rgba(8, 12, 40, 0.85); color: var(--text, #fff); font: inherit; cursor: pointer; }
+.revisit-open:disabled { opacity: 0.45; cursor: default; }
+.revisit-open:focus-visible { outline: 3px solid #2de2d0; outline-offset: 3px; }
+.revisit-explore { position: fixed; inset: 0; z-index: 20; background: #070a24; }

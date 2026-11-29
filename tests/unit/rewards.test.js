@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import fc from 'fast-check';
 import { REWARDS, BANK_VERSION, CATEGORIES, rewardById, GOLDEN_TICKET_ART } from '../../js/content/rewards.js';
 import { assignRewards, assignmentFor, ASSIGNMENT_VERSION, FIXED_REWARD_MAPPINGS, FIXED_REWARD_IDS } from '../../js/content/reward_assignment.js';
-import { TREASURES, PHYSICAL_TREASURES } from '../../js/content/treasures.js';
+import { TREASURES, PHYSICAL_TREASURES, SORTED_TREASURE_IDS } from '../../js/content/treasures.js';
 
 const CODES = PHYSICAL_TREASURES.map((t) => t.id);
 const TICKET_SHA = '2a73acb26e3d3cc775750b8b707784e4edf7d384db32fe4bc666ae69bb3fc5fc';
@@ -69,18 +69,22 @@ test('Golden Ticket art path is exact, exists, and matches the baseline hash', (
   const base = JSON.parse(readFileSync(new URL('../../docs/ELYSIUM_ARTWORK_BASELINE.json', import.meta.url), 'utf8'));
   assert.equal(base.files[GOLDEN_TICKET_ART].sha256, TICKET_SHA);
 });
-test('catalogue: nine physical treasures with stable ids; the chest catalogue stays at five', () => {
+test('catalogue: ONE nine-treasure catalogue in mission order; TREASURES and PHYSICAL_TREASURES derive from it (13.3 step 1)', () => {
   assert.equal(PHYSICAL_TREASURES.length, 9);
   assert.deepEqual(PHYSICAL_TREASURES.map((t) => t.id), [
-    'dramatic_lightbulb', 'magical_mushroom', 'confident_rock', 'whispering_seed', 'autograph_pebble',
-    'babel_pearl', 'starlight_compass', 'frozen_memory_shard', 'heart_of_the_cosmos',
+    'dramatic_lightbulb', 'magical_mushroom', 'babel_pearl', 'autograph_pebble', 'starlight_compass',
+    'confident_rock', 'frozen_memory_shard', 'heart_of_the_cosmos', 'whispering_seed',
   ]);
-  assert.deepEqual(PHYSICAL_TREASURES.map((t) => t.name).slice(0, 5), [
-    'One Very Dramatic Lightbulb', 'Magical Mushroom', 'Rock With Confidence Issues', 'Whispering Seed', 'Pebble That Will Not Be Taking Autographs',
+  assert.deepEqual(PHYSICAL_TREASURES.map((t) => t.mission), [1, 1, 2, 2, 3, 3, 4, 4, 5]);
+  assert.deepEqual(PHYSICAL_TREASURES.map((t) => t.name), [
+    'One Very Dramatic Lightbulb', 'Magical Mushroom', 'Babel Pearl', 'Pebble That Will Not Be Taking Autographs', 'Starlight Compass',
+    'Rock With Confidence Issues', 'Frozen Memory Shard', 'Heart of the Cosmos', 'Whispering Seed',
   ]);
   assert.equal(new Set(CODES).size, 9);
-  assert.equal(TREASURES.length, 5);
-  for (const t of TREASURES) assert.equal(PHYSICAL_TREASURES.find((p) => p.id === t.code).source, 'catalogue');
+  assert.equal(TREASURES.length, 9);
+  assert.deepEqual(TREASURES.map((t) => t.code), CODES);
+  assert.deepEqual([...SORTED_TREASURE_IDS], [...CODES].sort());
+  assert.equal(PHYSICAL_TREASURES.filter((t) => t.source === 'catalogue').length, 5);
 });
 test('assignment: fixed mappings, 45-reward pool for the rest, no duplicates, versioned', () => {
   const out = assignRewards({ adventureSeed: 'room-1', treasureIds: CODES, bankVersion: BANK_VERSION });

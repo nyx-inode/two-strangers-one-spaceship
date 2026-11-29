@@ -37,6 +37,11 @@ export function createEndingUi(options) {
   const actions = make(doc, 'div', { id: 'ending-actions', class: 'ending-actions' });
   const journal = make(doc, 'button', { id: 'ending-journal-offer', type: 'button', class: 'ending-journal' }, 'Open the Adventure Journal');
   actions.appendChild(journal);
+  // 13.3 step 2: an optional second action. It only navigates (Revisit Explored Worlds); it never touches the cinematic.
+  const revisit = options.onRevisit
+    ? make(doc, 'button', { id: 'ending-revisit', type: 'button', class: 'ending-journal ending-revisit' }, 'Revisit Explored Worlds')
+    : null;
+  if (revisit) actions.appendChild(revisit);
   card.append(copy, actions);
   overlay.append(veil, card);
   if (options.anchor?.parentNode) options.anchor.parentNode.insertBefore(overlay, options.anchor);
@@ -101,6 +106,8 @@ export function createEndingUi(options) {
   const onJournal = () => { try { options.onJournal?.(); } catch { /* ignore */ } };
   skipButton.addEventListener('click', onSkip);
   journal.addEventListener('click', onJournal);
+  const onRevisit = () => { try { options.onRevisit?.(); } catch { /* ignore */ } };
+  if (revisit) revisit.addEventListener('click', onRevisit);
   doc.addEventListener('visibilitychange', onVis);
 
   return {
@@ -117,10 +124,11 @@ export function createEndingUi(options) {
       const shown = refreshVisibility();
       if (shown && !was && controller.phase() === 'resting') focusHeading();
     },
-    setJournalEnabled(enabled) { journal.disabled = !enabled; },
+    setJournalEnabled(enabled) { journal.disabled = !enabled; if (revisit) revisit.disabled = !enabled; },
     destroy() {
       skipButton.removeEventListener('click', onSkip);
       journal.removeEventListener('click', onJournal);
+      if (revisit) revisit.removeEventListener('click', onRevisit);
       doc.removeEventListener('visibilitychange', onVis);
       controller.reset();
       skipButton.remove?.();

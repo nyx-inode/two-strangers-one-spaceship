@@ -20,6 +20,7 @@ body:has(.mission-play > .mission-stage) #app {
   flex-wrap: wrap;
   justify-content: center;
   align-content: flex-start;
+  align-items: flex-start; /* 13.3 live fix: a tall incoming-favour banner must not stretch the status line over the Look around button */
   gap: 0 0.6rem;
   min-height: 100vh;
   min-height: 100dvh;

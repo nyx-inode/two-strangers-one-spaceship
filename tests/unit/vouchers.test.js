@@ -230,10 +230,11 @@ test('every other voucher uses the artifact name as headline and the reward titl
 
 test('nine physical treasures resolve to valid data and existing art', () => {
   assert.deepEqual(NINE_IDS.map((id) => artifactById(id).name), [
-    'One Very Dramatic Lightbulb', 'Magical Mushroom', 'Rock With Confidence Issues', 'Whispering Seed', 'Pebble That Will Not Be Taking Autographs',
-    'Babel Pearl', 'Starlight Compass', 'Frozen Memory Shard', 'Heart of the Cosmos',
+    'One Very Dramatic Lightbulb', 'Magical Mushroom', 'Babel Pearl', 'Pebble That Will Not Be Taking Autographs', 'Starlight Compass',
+    'Rock With Confidence Issues', 'Frozen Memory Shard', 'Heart of the Cosmos', 'Whispering Seed',
   ]);
-  assert.deepEqual(NINE_IDS.slice(0, 5).map((id) => artifactById(id).rewardId), ['01', '11', '21', '31', '02']);
+  const fixed = { dramatic_lightbulb: '01', magical_mushroom: '11', confident_rock: '21', whispering_seed: '31', autograph_pebble: '02' };
+  for (const [id, reward] of Object.entries(fixed)) assert.equal(artifactById(id).rewardId, reward, id);
   for (const t of TREASURES) assert.ok(artifactById(t.code), t.code);
   const doc = makeDocument();
   for (const a of PREVIEW_ARTIFACTS) {

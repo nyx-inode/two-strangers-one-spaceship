@@ -85,20 +85,6 @@
   font-weight: 700;
   text-transform: capitalize;
 }
-.collectible-chip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.5rem;
-  min-width: 0;
-  padding: 0.3rem 0.8rem;
-  border: 1px dashed var(--stage-accent);
-  border-radius: var(--radius-md);
-  background: rgba(8, 11, 39, 0.6);
-  font-size: 0.85rem;
-}
-.chip-label { color: var(--stage-accent); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
-.chip-desc { color: var(--muted); flex-basis: 100%; }
 
 /* Primary action and status strip */
 .stage-action { display: grid; }
@@ -120,7 +106,7 @@
 @media (forced-colors: active) {
   .pip { border-color: CanvasText; }
   .pip-done, .pip-current { background: Highlight; }
-  .stage-caption, .collectible-chip, .mission-play .outcome-badge { border-color: CanvasText; }
+  .stage-caption, .mission-play .outcome-badge { border-color: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mission-stage, .mission-stage * { transition: none !important; animation: none !important; }

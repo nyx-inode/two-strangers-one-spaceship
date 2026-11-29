@@ -19,4 +19,14 @@ export function fillDemo() {
   notify();
 }
 export function resetDemo() { found.clear(); notify(); }
+// 13.3 live fix: the page can move from one room to another without reloading (create or join a second room). The local finds belong to
+// the room they were made in, so entering a different room clears them; otherwise they were queued as "legacy" finds and silently
+// discovered in the new room.
+let demoRoom = null;
+export function enterDemoRoom(roomId) {
+  const changed = demoRoom !== null && demoRoom !== roomId;
+  demoRoom = roomId;
+  if (changed) resetDemo();
+  return changed;
+}
 export function subscribeDemo(fn) { listeners.add(fn); return () => listeners.delete(fn); }

@@ -3,6 +3,9 @@
    transform and opacity animate. Hotspot positions at the end are generated from js/content/treasures.js (percent of the master)
    and checked by tests/unit/explore.test.js. */
 .explore[data-camera] { --p: 0.5; --z: 1; }
+/* Frame aspect: the Mission 1 master is exactly 2.25:1; missions 2-5 use the 16:9 destination frames. */
+.explore { --ar: 2.25; }
+.explore:not([data-mission="1"]) { --ar: 1.7778; }
 /* Launch control: a small optional pill under the header line, never over the HUD controls. */
 .explore-launch {
   position: absolute;
@@ -21,6 +24,8 @@
   text-shadow: 0 1px 3px rgba(2, 4, 18, 1), 0 0 6px rgba(2, 4, 18, 0.9);
   cursor: pointer;
 }
+/* 13.3 live fix: while the incoming-favour banner is in the header, the pill sits below it instead of under it. */
+@media (min-width: 601px) { .glass-panel:has(> .treasure-banner) .explore-launch { top: calc(max(env(safe-area-inset-top), 0.4rem) + 7rem); } }
 /* SD-11 11.6: on narrow screens the header wraps to three lines and the pill sat under the Ships Log button; it now has its own row. */
 @media (max-width: 600px) { .explore-launch { top: 8.4rem; } }
 .explore-launch:hover { background: rgba(140, 170, 240, 0.3); }
@@ -35,13 +40,13 @@
 /* The world: one frame with the master's exact 2.25:1 ratio. Translate and scale keep its edges outside the pane for every p in
    0..1 and every z >= 1 (the zoom is about the pane centre). */
 .explore-world {
-  --range: calc(100cqw - max(100cqw, calc(100cqh * 2.25)));
-  --mt: calc((100cqh - max(100cqh, calc(100cqw / 2.25))) * 0.35);
+  --range: calc(100cqw - max(100cqw, calc(100cqh * var(--ar))));
+  --mt: calc((100cqh - max(100cqh, calc(100cqw / var(--ar)))) * 0.35);
   position: absolute;
   left: 0;
   top: 0;
-  width: max(100cqw, calc(100cqh * 2.25));
-  height: max(100cqh, calc(100cqw / 2.25));
+  width: max(100cqw, calc(100cqh * var(--ar)));
+  height: max(100cqh, calc(100cqw / var(--ar)));
   margin-top: var(--mt);
   transform-origin: 0 0;
   transform: translate(calc(var(--range) * var(--p) * var(--z) + 50cqw * (1 - var(--z))), calc((50cqh - var(--mt)) * (1 - var(--z)))) scale(var(--z));
@@ -96,7 +101,6 @@
   animation: none;
 }
 @keyframes explore-sprite-breathe { from { opacity: 0.78; transform: translate(-50%, -50%) scale(0.96); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
-@keyframes explore-note-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: translateY(0); } }
 /* Bottom bar: discovery notice and Ship's AI line (transient, let clicks through) above the viewpoint row. */
 .explore-bar {
   position: absolute;
@@ -125,23 +129,6 @@
   pointer-events: none;
 }
 .explore-ai:empty { display: none; }
-.explore-discovery {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 34rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid rgba(255, 226, 150, 0.8);
-  border-radius: 0.9rem;
-  background: rgba(20, 16, 50, 0.82);
-  box-shadow: 0 0 1.4rem rgba(120, 220, 255, 0.45), 0 0 0.6rem rgba(255, 215, 120, 0.4);
-  color: var(--text, #fff);
-  text-align: center;
-  pointer-events: none;
-  animation: explore-note-in 0.5s ease-out both;
-}
-.explore-discovery-title { font-size: 1.05rem; color: #ffe9a8; }
-.explore-discovery-demo { font-size: 0.75rem; opacity: 0.8; }
 .explore-hint, .explore-view-name {
   margin: 0;
   color: var(--text, #fff);
@@ -168,14 +155,24 @@
 /* Reduced motion: a still world (no water, spores, drift or sway), no glint; the camera also jumps instead of easing (JS). */
 @media (prefers-reduced-motion: reduce) {
   .explore-world .elys-wf-frame, .explore-world .elys-planet-glow, .explore-spores { display: none; }
-  .explore-mist, .explore-points, .explore-fg, .explore-spot .treasure-sprite, .explore-discovery { animation: none; }
+  .explore-mist, .explore-points, .explore-fg, .explore-spot .treasure-sprite { animation: none; }
   .explore-world { will-change: auto; }
 }
 /* Never shown during a journey; the controller also closes it. */
 .mission-stage[data-journey] .explore, .mission-stage[data-journey] .explore-launch { display: none; }
-/* Hotspot positions (centre, percent of the master). */
+/* Hotspot positions (centre, percent of the mission's own frame: the 1881x836 master for Mission 1, the 16:9 destination frames for 2-5). Generated from js/content/treasures.js and checked by tests. */
+.explore-spot-vine { left: 27.75%; top: 35.65%; }
+.explore-spot-mushr { left: 95.16%; top: 83.37%; }
 .explore-spot-roots { left: 36.84%; top: 50.84%; }
 .explore-spot-mushl { left: 8.77%; top: 86.36%; }
-.explore-spot-vine { left: 27.75%; top: 35.65%; }
-.explore-spot-river { left: 61.14%; top: 76.56%; }
-.explore-spot-mushr { left: 95.16%; top: 83.37%; }
+.explore-spot-sparks { left: 51.56%; top: 53.47%; }
+.explore-spot-shore { left: 54.69%; top: 78.47%; }
+.explore-spot-teal { left: 14.84%; top: 51.39%; }
+.explore-spot-sky { left: 51.56%; top: 24.07%; }
+.explore-spot-rocks { left: 65.73%; top: 72.69%; }
+.explore-spot-blooms { left: 79.17%; top: 77.78%; }
+.explore-spot-veins { left: 52.08%; top: 54.63%; }
+.explore-spot-horizon { left: 34.74%; top: 47.69%; }
+.explore-spot-islands { left: 11.2%; top: 30.56%; }
+.explore-spot-sunroots { left: 21.88%; top: 64.81%; }
+.explore-spot-caps { left: 67.19%; top: 64.81%; }
