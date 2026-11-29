@@ -64,12 +64,18 @@
 .treasure-check input { width: 1.4rem; height: 1.4rem; }
 .treasure-input { min-height: 44px; padding: 0.3rem 0.6rem; font: inherit; border-radius: 0.5rem; }
 .treasure-share-stage { display: flex; justify-content: center; }
+.treasure-bulk-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.8rem; }
+.treasure-bulk-dialog { display: grid; gap: 0.45rem; max-width: 38rem; margin: 0 0 0.9rem; padding: 0.8rem; border: 1px solid rgba(255, 226, 150, 0.7); border-radius: 0.9rem; background: rgba(14, 12, 42, 0.94); }
+.treasure-bulk-dialog h4, .treasure-bulk-dialog p { margin: 0; }
+@media (max-width: 420px) {
+  .treasure-bulk-actions .treasure-button { flex: 1 1 100%; }
+}
 @media (max-width: 420px) {
   .treasure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .treasure-card { min-height: 10rem; }
   .treasure-actions .treasure-button { flex: 1 1 100%; }
 }
 @media (forced-colors: active) {
-  .treasure-card, .treasure-filter, .treasure-button, .treasure-sides, .treasure-confirm, .treasure-share, .treasure-incoming, .treasure-banner { border-color: CanvasText; }
+  .treasure-card, .treasure-filter, .treasure-button, .treasure-sides, .treasure-confirm, .treasure-share, .treasure-bulk-dialog, .treasure-incoming, .treasure-banner { border-color: CanvasText; }
   .treasure-filter.is-active { background: Highlight; color: HighlightText; }
 }

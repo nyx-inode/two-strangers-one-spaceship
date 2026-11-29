@@ -16,7 +16,7 @@
 - Chronological entries (history, unchanged): Milestone 1 checkpoint, SD-02, SD-03, Milestone 2, Milestone 3, SD-04, Milestone 4 (tasks 4.0-4.15), SD-05, SD-06, SD-06 Phases A-B, SD-07, SD-08, SD-09, SD-10, SD-11
 
 ## Current status summary
-Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass automated tests. Nothing has been run against a live database or in a real browser since Milestone 2, so checkpoints 3.10 and 4.15 are not passed. Specs: [requirements](../.kiro/specs/two-strangers-one-spaceship/requirements.md), [design](../.kiro/specs/two-strangers-one-spaceship/design.md), [tasks](../.kiro/specs/two-strangers-one-spaceship/tasks.md). Rules: `.kiro/steering/`. Setup and tests: [SETUP](SETUP.md), [TESTING](TESTING.md).
+Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass automated tests. SD-14 treasure rewards, Treasure Chest collection sharing and the read-only public snapshot surface are complete and closed. SQL/07 is applied and verified on the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production remains pending. The accepted prior regression and user-performed browser evidence are recorded below. Ending gameplay balance verification is deferred. Specs: [requirements](../.kiro/specs/two-strangers-one-spaceship/requirements.md), [design](../.kiro/specs/two-strangers-one-spaceship/design.md), [tasks](../.kiro/specs/two-strangers-one-spaceship/tasks.md). Rules: `.kiro/steering/`. Setup and tests: [SETUP](SETUP.md), [TESTING](TESTING.md).
 
 ### Milestone table
 | Milestone | Status | Evidence |
@@ -33,7 +33,7 @@ Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass
 | Gameplay UX polish (section 10, SD-10) | Approved; 10.1 and 10.2 implemented on automated checks; 10.3 documentation done | Planned / Not Implemented. Browser and audio checks Not Tested |
 | Immersive cinematic environment (section 11, SD-11) | Approved; 11.1 done (assets and manifest only); 11.2 implemented on automated checks and offline headless Chrome, visual result partial (see entry); 11.3 implemented and browser-verified (see entry); 11.4 implemented, alignment verified in headless Chrome (see entry); 11.5-11.6 not started | Planned / Not Implemented. Real-GPU, Safari/Firefox, mobile-device and GitHub Pages checks Not Tested |
 | After Hours: AIRLOCK (section 12, SD-12) | Approved; 12.1-12.4 implemented, and the live guarded portion of 12.5 passed | Browser route acceptance is Not Tested; task 12.5 remains open |
-| Elysium treasure overhaul (section 13, SD-14) | Approved; 13.1-13.3 complete; 13.4 not started | Fresh live expiry evidence preserved: 4 passed, 0 failed, 0 skipped; route and primary unit regressions pass; browser/device checks not rerun or newly claimed |
+| Elysium treasure overhaul (section 13, SD-14) | Complete; 13.1–13.4 closed | SQL/07 applied and verified on `dqzzmdwimuwdtpfpwhcp.supabase.co`; accepted prior automated/live evidence and user-performed Treasure Chest/collection-sharing browser verification recorded; production pending; ending gameplay balance verification deferred |
 
 ### Decision index
 | ID | One line | Location |
@@ -51,7 +51,7 @@ Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass
 | SD-11 | Immersive cinematic environment upgrade (ELYSIUM Season 1), tasks 11.1-11.6 | "Scope_Decision SD-11" |
 | SD-12 | After Hours: AIRLOCK (Captain's Quarters), one adult two-player game, tasks 12.1-12.5 | "Scope_Decision SD-12" |
 | SD-13 | Spicy 18+ may use direct adult terminology (refines the SD-12 content ceiling); authored bank content architecture | "Scope_Decision SD-13" |
-| SD-14 | Elysium treasure hunt, redeemable favours and shareable vouchers, tasks 13.1-13.4 (phases 1-2 authorised) | "Scope_Decision SD-14" |
+| SD-14 | Elysium treasure hunt, redeemable favours and shareable vouchers, tasks 13.1-13.4; closed with production pending and gameplay balance deferred | "Scope_Decision SD-14" |
 
 ### Verified and unverified functionality
 - Verified by automated tests: pure logic (outcomes, endings JS, Ships_AI, journal, validators, state, sync, view-models), mount reconcile, cards, avatars, stage, SVG helper, scene capability, target guard.
@@ -2312,4 +2312,111 @@ Firefox, Firefox ESR, Chrome and Chromium binaries were unavailable. Real Firefo
 
 **Cleanup checks:** Focused SD-14 checks passed **74/74**. JavaScript syntax, `git diff --check`, the required security grep and `node scripts/artwork_baseline.mjs --verify` passed. The visible legacy Keepsakes section is no longer mounted; mission collectible data and ending logic remain intact. The user-performed Firefox Treasure Chest acceptance remains recorded as user evidence, not automation.
 
-**Final regression checkpoint:** The stale implementation-specific source assertion in `tests/unit/after_hours_route.test.js` was replaced with behavioral route protection. The focused AIRLOCK route suite completed **5 passed, 0 failed**. The AIRLOCK controller, SQL, question bank and gameplay were not changed. The primary `node --test tests/unit/*.test.js` run completed under a five-minute bound with **533 passed, 0 failed, 0 skipped** after per-file isolation; the earlier 120-second attempt is recorded as a timeout diagnosis, not a test failure. Task 13.3 is complete. Task 13.4 was not started, so no final-release claim is made.
+**Final regression checkpoint:** The stale implementation-specific source assertion in `tests/unit/after_hours_route.test.js` was replaced with behavioral route protection. The focused AIRLOCK route suite completed **5 passed, 0 failed**. The AIRLOCK controller, SQL, question bank and gameplay were not changed. The primary `node --test tests/unit/*.test.js` run completed under a five-minute bound with **533 passed, 0 failed, 0 skipped** after per-file isolation; the earlier 120-second attempt is recorded as a timeout diagnosis, not a test failure. Task 13.3 is complete. Task 13.4 is now closed by the later SD-14 closure entry.
+
+## SD-14 task 13.4 final verification and feature freeze (closed; production pending)
+
+**Baseline and scope.** The final verification uses the accepted `d014fb8` baseline on `feature/elysium-treasure-overhaul`. No production code, SQL, artwork, reward bank or assignment, AIRLOCK, mission, ending or voucher-design changes were made for this pass. The 533-test full-regression result, four live expiry tests, artwork baseline, user Firefox Treasure Chest acceptance and recorded real Chrome two-profile evidence are reused rather than repeated.
+
+### Verification classification
+
+- **Automated accepted evidence:** `d014fb8` recorded `node --test tests/unit/*.test.js` as **533 passed, 0 failed, 0 skipped**. The full suite was not rerun because no relevant production change followed it. The current focused SD-14 boundary run completed **194 passed, 0 failed, 0 skipped**.
+- **Static checks:** relevant changed JavaScript passed `node --check`; `git diff --check` passed. The nine catalogue/assignment mappings, reward timing/expiry labels, local route guard, sharing renderer privacy boundary and no-treasure-import boundary passed their focused checks. Mission collectibles/endings and the AIRLOCK bank are unchanged from the pre-SD-14 checkpoint. The live chest has no visible Keepsakes mount; the legacy demo-only builder remains isolated and is not used by the server-backed chest.
+- **Security:** the required grep completed. Its only matches are pre-existing plain-text comments and the approved CSSOM camera writes in `js/explore_ui.js`; no new `innerHTML`, `insertAdjacentHTML`, `service_role` or unsafe inline-style hit was introduced.
+- **Artwork:** `node scripts/artwork_baseline.mjs --verify` passed with 44 files and 17 SVG builders. `ElysiumTicket.png` remains at SHA-256 `2a73acb26e3d3cc775750b8b707784e4edf7d384db32fe4bc666ae69bb3fc5fc`.
+- **Live SQL:** accepted fresh expiry evidence remains **4 passed, 0 failed, 0 skipped**, covering both available-expired refusal and accepted-after-deadline fulfilment. It was not rerun.
+- **Browser evidence:** the user-performed Firefox Treasure Chest acceptance remains accepted user evidence, not automation. The recorded real Chrome two-profile run remains accepted for its A–J checks, including five environments, 9/9 chest, redemption, route restoration, Golden Ticket, sharing, four ending rooms and no mission/ending changes. No new browser smoke was possible because no browser binary is installed.
+
+### Remaining manual acceptance
+
+Reuse an existing completed room. The following are the required concise Firefox/two-player checks. Anything not actually run is **Not Tested**: cockpit → Explore, all five environments and 9/9 chest; detail → Back; one request/accept/fulfil plus decline/defer; refresh cockpit, Explore, Elysium, chest, detail and journal routes; Back/Forward; switch rooms without a reload; no visible Keepsakes; Golden Ticket; original/Story/feed Save PNG and Copy Message; all four ending rooms and confirmation that missions/endings are unchanged. The existing Chrome evidence is recorded separately and is not transferred to Firefox.
+
+### Freeze decision
+
+SD-14 is closed on `d014fb8` with the user's approval. Production application remains pending, and ending gameplay balance verification is deferred. The closure does not claim unrecorded browser/device, production or gameplay-balance checks.
+
+## User-directed SD-14 bulk Treasure Chest export follow-up
+
+This pass implements only bulk Elysium voucher export. At the time of that follow-up, task 13.4 was not yet closed; the later SD-14 closure records the final verification and user approval.
+
+**Changed:** `js/vouchers/bulk_export.js` (pure discovered-voucher data mapping and dependency-free store ZIP writer), `js/elysium/collection.js` (read-only bulk render/save controller), `js/elysium/chest_ui.js`, `js/main.js`, `css/treasure_collection.css` (two Chest actions and accessible format/personalisation dialog), and `tests/unit/bulk_export.test.js`.
+
+**Unchanged by scope:** catalogue and rewards data, redemption/API surface, AIRLOCK, SQL, artwork, and the existing single-voucher renderer/design. Bulk export reads the existing collection states, renders through the existing PNG hook, and never calls a redemption or discovery operation.
+
+**Focused verification:** `node --test tests/unit/bulk_export.test.js tests/unit/treasure_collection.test.js tests/unit/vouchers.test.js tests/unit/treasure-chest.test.js` passed **64/64**, with 0 failures and 0 skips. `node --check` on all changed JavaScript passed. `git diff --check` passed. The required security grep reported only pre-existing comments and approved CSSOM camera writes; no new unsafe sink was introduced. `node scripts/artwork_baseline.mjs --verify` passed with 44 files and 17 SVG builders, including the unchanged `ElysiumTicket.png` hash.
+
+**Not run:** full `node --test`, live SQL, and browser verification. Browser status for this follow-up is **Not Tested**, including actual multi-file download and ZIP inspection in a browser.
+
+## SD-14 collection-sharing correction and public snapshot follow-up (closed in SD-14 closure)
+
+**Status:** Implemented in the working tree; final verification and closure are recorded below.
+
+- Removed the combined collection/poster image surface, collection caption controls and role-label controls. Preserved individual voucher Share, Save PNG, Copy Message and ZIP export of individual vouchers.
+- Applied `sql/07_elysium_public_snapshots.sql` to the approved throwaway target `https://dqzzmdwimuwdtpfpwhcp.supabase.co`; production application remains pending. The migration source is retained as the repeatable SQL record. It adds owner-only create/revoke RPCs and a public token read RPC; the public read surface returns a frozen individual-voucher payload only and has no room or redemption access.
+- Added the read-only `#/gallery/<token>` route. It does not start a room session, load room state or expose redemption controls.
+- Focused verification for this follow-up: `node --test tests/unit/bulk_export.test.js tests/unit/treasure_collection.test.js tests/unit/public_snapshot.test.js tests/unit/vouchers.test.js` passed **60/60**.
+- Static checks for this follow-up: changed JavaScript `node --check` passed; `git diff --check` passed; the required security grep found only the existing text-only comments and approved CSSOM camera writes in `js/explore_ui.js`; `node scripts/artwork_baseline.mjs --verify` passed for 44 files and 17 SVG builders.
+- Full suite, live database application, real-browser route checks and deployment checks are **Not Tested**.
+
+## SQL/07 public snapshot verification (task 13.4 complete)
+
+**Scope:** This pass verified `sql/07_elysium_public_snapshots.sql` after it was applied to the approved throwaway target `https://dqzzmdwimuwdtpfpwhcp.supabase.co`. The source file remains the migration record for repeatable application; production application is pending. It used fresh disposable anonymous sessions and a newly created room. No reset, production target, full suite, or expensive regression run was performed.
+
+### Exact live evidence
+
+Command:
+
+```text
+node --test tests/sql/public_snapshots.test.js
+```
+
+Result: **1 passed, 0 failed, 0 skipped** in 7.526 seconds.
+
+The focused live test created a Captain, Co-Pilot and unrelated non-member with the public anon key, then verified:
+
+- owner snapshot creation succeeds and returns a 32-character opaque hexadecimal token;
+- direct reads of `elysium_public_snapshots` are denied to the owner client;
+- the payload contains only version plus individual `treasure_id`, `reward_id`, `status` and `discovered_at` fields;
+- the owner receives only the one discovered `magical_mushroom` entitlement, not the partner entitlement or undiscovered treasures;
+- an unauthenticated client and an authenticated non-member can read the same public payload without original room membership;
+- the payload contains no room id, owner id, token hash or entitlement id;
+- public readers cannot query entitlements or call `elysium_request`;
+- the non-owner revoke call fails with `snapshot_not_found`;
+- the owner revoke call succeeds;
+- malformed, unknown and revoked tokens all fail with `invalid_snapshot`;
+- both entitlements remain `available` before and after public reads and snapshot revocation.
+
+No genuine defect was found in the tested SQL/07 behavior.
+
+### Focused local evidence
+
+Command:
+
+```text
+node --test tests/sql/public_snapshots.test.js tests/unit/public_snapshot.test.js tests/unit/bulk_export.test.js
+```
+
+Result: **11 passed, 0 failed, 0 skipped**. This included the read-only gallery assertions, no-room/no-redemption route boundary, discovered-owner-only data mapping, individual PNG/ZIP behavior, deterministic ZIP entry names, duplicate/unsafe path rejection, and the no-redemption-API export assertion.
+
+Additional checks:
+
+| Command | Result |
+|---|---|
+| `node --check` on changed JavaScript, including `tests/sql/public_snapshots.test.js` | Pass; no syntax errors |
+| `git diff --check` | Pass; no whitespace errors |
+| `grep -rnE "innerHTML|insertAdjacentHTML|service_role|\\.style\\." js index.html` | Pass; only pre-existing text comments and approved CSSOM camera custom-property writes in `js/explore_ui.js` matched |
+| `node scripts/artwork_baseline.mjs --verify` | Pass; 44 files and 17 SVG builders match the JSON baseline and `7521efd` |
+
+### Browser and broader verification limits
+
+Browser verification is **Not Tested** by automated smoke in this pass because no browser binary was available; the user's final Treasure Chest and collection-sharing browser verification is accepted as manual evidence in the closure section below. Full `node --test`, SQL/07 privileged catalog assertions, deployment checks and production checks were also not run. Task 13.4 is complete; this focused SQL verification is retained as its evidence.
+
+## Scope_Decision SD-14 closure: Treasure Chest and collection sharing
+
+**Status:** Closed by user approval. Section 13 and task 13.4 are complete.
+
+- `sql/07_elysium_public_snapshots.sql` is applied and verified on the approved throwaway target `https://dqzzmdwimuwdtpfpwhcp.supabase.co`. Production application remains pending. No production mutation, push or deployment was performed.
+- The user-performed final Treasure Chest and collection-sharing browser verification is accepted as manual user evidence, not automation. The previously recorded real Chrome two-profile application run and its A–J checks are accepted prior evidence. The browser evidence covers the approved individual-voucher sharing and collection flows; no broader browser result is inferred.
+- Accepted prior verification was reused without rerunning expensive tests: the `d014fb8` baseline recorded 533 unit tests passed, the focused SD-14 boundary run recorded 194/194, the four live Elysium SQL expiry tests passed, and the focused SQL/07/unit run recorded 11 passed. These results remain evidence, not a new test execution in this closure pass.
+- Ending gameplay balance verification is deferred. Production checks, other browser/device coverage, and any checks not explicitly recorded above remain pending or Not Tested.
+- The SD-14 implementation and documentation changes are limited to the approved Treasure Chest, collection-sharing and public snapshot scope. Credentials, AIRLOCK gameplay and unrelated files are excluded from this closure commit.

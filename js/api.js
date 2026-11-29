@@ -33,6 +33,8 @@ export const ERROR_MESSAGES = {
   not_yet_reachable: 'That treasure is further along the journey. Finish the mission first.',
   expired: 'That favour has lapsed. Some things really do have a shelf life.',
   invalid_transition: 'That favour is not in a state where this can happen. Refreshing the view.',
+  invalid_snapshot: 'That public treasure link is invalid or has been revoked.',
+  snapshot_not_found: 'That public treasure snapshot is no longer available.',
   not_deployed: 'The treasure vault is not connected to this ship yet. Your find is kept on this page only.',
   network: 'Could not reach the ship. Check your connection and retry.',
   unknown: 'Something went wrong on the ship. Please retry.',
@@ -304,6 +306,9 @@ export const cancelRedemption = (roomId, entitlementId) =>
   rpc('elysium_cancel', { p_room_id: roomId, p_entitlement_id: entitlementId });
 export const fulfilRedemption = (roomId, entitlementId) =>
   rpc('elysium_fulfil', { p_room_id: roomId, p_entitlement_id: entitlementId });
+export const createPublicSnapshot = (roomId) => rpc('create_elysium_public_snapshot', { p_room_id: roomId });
+export const revokePublicSnapshot = (snapshotId) => rpc('revoke_elysium_public_snapshot', { p_snapshot_id: snapshotId });
+export const readPublicSnapshot = (token) => rpc('read_elysium_public_snapshot', { p_token: token });
 async function readElysiumOnce(client, roomId) {
   const [assignments, discoveries, entitlements] = await Promise.all([
     readTable(client, 'elysium_reward_assignments', roomId),

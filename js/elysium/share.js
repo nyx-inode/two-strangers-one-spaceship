@@ -1,7 +1,7 @@
 // SD-14 13.3 step 3: sharing and saving a reward card. This module imports nothing about rooms, the API or redemption: sharing or
 // saving can never change an entitlement. Nothing is posted automatically; the player chooses Share, Save PNG or Copy Message.
 import { exportVoucherBlob } from '../vouchers/voucher_export.js';
-import { buildVoucherData, displayNamesFor } from '../vouchers/preview_data.js';
+import { buildVoucherData } from '../vouchers/preview_data.js';
 import { FORMATS } from '../vouchers/voucher_layout.js';
 
 export const SHARE_FORMATS = Object.freeze([
@@ -20,15 +20,9 @@ export function suggestedMessage({ artifactName, rewardId, rewardDescription }) 
 }
 export const exportFileName = (artifactId, format) => `elysium-${String(artifactId).replace(/[^a-z0-9_-]/gi, '')}-${FORMATS[format] ? format : 'original'}.png`;
 
-/**
- * Voucher data for an export. Personalisation is OFF unless asked for; then it reads only the two ROLE labels (the game stores no
- * names), with the correct owner. Room ids, codes, emails and answers never enter this object.
- */
-export function exportData({ artifactId, rewardId, status, discoveredAt, now, personalise = false, ownerRole = 'captain', names = {} }) {
-  return buildVoucherData({
-    artifactId, rewardId, status, discoveredAt, now,
-    displayNames: personalise ? displayNamesFor({ ownerRole, captainName: names.captain ?? 'Captain', copilotName: names.copilot ?? 'Co-Pilot' }) : null,
-  });
+/** Voucher data for an individual export. Room ids, codes, emails and answers never enter this object. */
+export function exportData({ artifactId, rewardId, status, discoveredAt, now }) {
+  return buildVoucherData({ artifactId, rewardId, status, discoveredAt, now });
 }
 /** PNG blob of the real voucher. Throws (never returns a blank file) when fonts, art or the canvas fail. */
 export async function makePng(data, { format = 'original', doc = globalThis.document, exporter = exportVoucherBlob } = {}) {
@@ -49,10 +43,10 @@ export function saveBlob(blob, name, { doc = globalThis.document, urlApi = globa
  * point to Save PNG. AbortError means the player closed the share sheet: 'cancelled', nothing shown, nothing changed.
  */
 export async function shareBlob(blob, { name, title, text, nav = globalThis.navigator, FileCtor = globalThis.File }) {
-  if (!nav || typeof nav.share !== 'function' || typeof nav.canShare !== 'function') return { status: 'unsupported' };
+  if (!nav || typeof nav.share !== 'function' || typeof nav.canShare !== 'function' || typeof FileCtor !== 'function') return { status: 'unsupported' };
   const file = new FileCtor([blob], name, { type: 'image/png' });
-  if (!nav.canShare({ files: [file] })) return { status: 'unsupported' };
   try {
+    if (!nav.canShare({ files: [file] })) return { status: 'unsupported' };
     await nav.share({ files: [file], title, text });
     return { status: 'shared' };
   } catch (error) {

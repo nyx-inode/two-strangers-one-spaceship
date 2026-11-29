@@ -4,6 +4,7 @@
 // Sharing and saving use share.js only and can never reach the redemption functions (they are not even in its scope).
 import { chestCards, detailModel, filterCards, filterCounts, incomingRequests, progress, FILTER_IDS } from './chest_view.js';
 import { exportData, exportFileName, makePng, saveBlob as defaultSave, shareBlob as defaultShare, copyText as defaultCopy, suggestedMessage } from './share.js';
+import { buildBulkVoucherData, bulkZipName, voucherPngName, zipBlob } from '../vouchers/bulk_export.js';
 
 const FALLBACK_ERROR = 'The ship could not complete that. Please try again in a moment.';
 
@@ -13,7 +14,9 @@ const FALLBACK_ERROR = 'The ship could not complete that. Please try again in a 
  * share: optional overrides { makePng, saveBlob, shareBlob, copyText } for tests.
  */
 export function createCollection({ source, api, roomId, getRole, now = () => Date.now(), onChange = () => {}, share = {}, doc = globalThis.document }) {
-  const s = { filter: 'all', selectedId: null, confirming: false, busy: false, error: null, notice: null, sharing: { open: false, format: 'story', personalise: false, busy: false, message: null } };
+  const s = { filter: 'all', selectedId: null, confirming: false, busy: false, error: null, notice: null,
+    sharing: { open: false, format: 'story', busy: false, message: null },
+    bulk: { open: false, mode: 'zip', format: 'original', busy: false, message: null } };
   const png = share.makePng ?? makePng;
   const save = share.saveBlob ?? defaultSave;
   const shareFn = share.shareBlob ?? defaultShare;
@@ -45,7 +48,7 @@ export function createCollection({ source, api, roomId, getRole, now = () => Dat
   }
 
   const api2 = {
-    snapshot: () => ({ ...s, sharing: { ...s.sharing } }),
+    snapshot: () => ({ ...s, sharing: { ...s.sharing }, bulk: { ...s.bulk } }),
     view() {
       const all = states();
       const role = getRole();
@@ -53,7 +56,7 @@ export function createCollection({ source, api, roomId, getRole, now = () => Dat
       const detail = s.selectedId ? detailModel(stateFor(s.selectedId), { myRole: role, now: now() }) : null;
       return Object.freeze({
         role, progress: progress(all), cards, visible: filterCards(cards, s.filter), counts: filterCounts(cards), filter: s.filter,
-        detail, incoming: incomingRequests(all, role), state: { ...s, sharing: { ...s.sharing } },
+        detail, incoming: incomingRequests(all, role), state: { ...s, sharing: { ...s.sharing }, bulk: { ...s.bulk } },
       });
     },
     setFilter(id) { if (FILTER_IDS.includes(id) && id !== s.filter) { s.filter = id; changed(); } },
@@ -99,33 +102,79 @@ export function createCollection({ source, api, roomId, getRole, now = () => Dat
       return run(d.mine.id, () => api.fulfil(roomId, d.mine.id), 'Marked as fulfilled. Stamped.');
     },
 
-    // ---- sharing (never calls the api above) ----
+    // ---- bulk export (read-only; never calls the redemption API) ----
+    openBulk(mode = 'png') {
+      if (!['png', 'zip'].includes(mode) || !states().some((state) => state.discovered)) return;
+      s.bulk = { ...s.bulk, open: true, mode, message: null };
+      changed();
+    },
+    closeBulk() {
+      if (s.bulk.open) { s.bulk = { ...s.bulk, open: false, busy: false, message: null }; changed(); }
+    },
+    setBulkFormat(format) {
+      if (['original', 'story', 'feed'].includes(format)) { s.bulk = { ...s.bulk, format, message: null }; changed(); }
+    },
+    async exportBulk() {
+      if (s.bulk.busy) return { status: 'busy' };
+      const items = buildBulkVoucherData(states(), { now: nowIso() });
+      if (!items.length) {
+        s.bulk = { ...s.bulk, message: 'There are no discovered vouchers to export.' };
+        changed();
+        return { status: 'empty' };
+      }
+      s.bulk = { ...s.bulk, busy: true, message: null }; changed();
+      try {
+        const rendered = [];
+        for (const item of items) {
+          const blob = await png(item.data, { format: s.bulk.format, doc });
+          if (!blob || blob.size === 0) throw new Error('The reward card came out empty.');
+          rendered.push({ item, blob });
+        }
+        if (s.bulk.mode === 'zip') {
+          const files = [];
+          for (const { item, blob } of rendered) files.push({ name: voucherPngName(item.artifactId, s.bulk.format), data: new Uint8Array(await blob.arrayBuffer()) });
+          const result = save(zipBlob(files), bulkZipName(s.bulk.format), { doc });
+          s.bulk = { ...s.bulk, busy: false, message: result.status === 'saved' ? `Saved ${files.length} vouchers as a ZIP.` : 'The ZIP could not be saved.' };
+          changed();
+          return { ...result, count: files.length };
+        }
+        for (const { item, blob } of rendered) save(blob, voucherPngName(item.artifactId, s.bulk.format), { doc });
+        s.bulk = { ...s.bulk, busy: false, message: `Saved ${rendered.length} PNGs.` };
+        changed();
+        return { status: 'saved', count: rendered.length };
+      } catch (error) {
+        s.bulk = { ...s.bulk, busy: false, message: 'The vouchers could not be created, so nothing was saved. Please try again.' };
+        changed();
+        return { status: 'error', error };
+      }
+    },
+
+    // ---- individual voucher sharing (read-only; never calls the redemption API) ----
     openShare() { if (s.selectedId) { s.sharing = { ...s.sharing, open: true, message: null }; changed(); } },
     closeShare() { if (s.sharing.open) { s.sharing = { ...s.sharing, open: false, message: null }; changed(); } },
     setShareFormat(format) { if (['original', 'story', 'feed'].includes(format)) { s.sharing = { ...s.sharing, format, message: null }; changed(); } },
-    setPersonalise(on) { s.sharing = { ...s.sharing, personalise: Boolean(on), message: null }; changed(); },
     /** Voucher data for the selected treasure (what the detail view and the export both draw). */
-    voucherData({ personalise = false } = {}) {
+    voucherData() {
       const d = api2.view().detail;
       if (!d) return null;
-      return exportData({ artifactId: d.id, rewardId: d.rewardId, status: d.mine?.status ?? 'available', discoveredAt: d.discoveredAt, now: nowIso(), personalise, ownerRole: getRole() });
+      return exportData({ artifactId: d.id, rewardId: d.rewardId, status: d.mine?.status ?? 'available', discoveredAt: d.discoveredAt, now: nowIso() });
     },
     message() {
       const d = api2.view().detail;
       return d ? suggestedMessage({ artifactName: d.name, rewardId: d.rewardId, rewardDescription: d.description }) : '';
     },
-    async exportPng({ format = 'original', personalise = false } = {}) {
-      const data = api2.voucherData({ personalise });
+    async exportPng({ format = 'original' } = {}) {
+      const data = api2.voucherData();
       const d = api2.view().detail;
       if (!data || !d) return null;
       return { blob: await png(data, { format, doc }), name: exportFileName(d.id, format), data };
     },
-    async savePng({ format = 'original', personalise = false } = {}) {
+    async savePng({ format = 'original' } = {}) {
       if (s.sharing.busy) return { status: 'busy' };
       s.sharing = { ...s.sharing, busy: true, message: null }; changed();
       let result;
       try {
-        const out = await api2.exportPng({ format, personalise });
+        const out = await api2.exportPng({ format });
         result = out ? save(out.blob, out.name, { doc }) : { status: 'error' };
         s.sharing = { ...s.sharing, busy: false, message: result.status === 'saved' ? 'Saved to your device.' : 'The image could not be created.' };
       } catch {
@@ -140,7 +189,7 @@ export function createCollection({ source, api, roomId, getRole, now = () => Dat
       s.sharing = { ...s.sharing, busy: true, message: null }; changed();
       let result;
       try {
-        const out = await api2.exportPng({ format: s.sharing.format, personalise: s.sharing.personalise });
+        const out = await api2.exportPng({ format: s.sharing.format });
         const d = api2.view().detail;
         result = out ? await shareFn(out.blob, { name: out.name, title: `${d.name} from Elysium`, text: api2.message() }) : { status: 'error' };
       } catch { result = { status: 'error', message: 'The image could not be created, so nothing was shared.' }; }
@@ -156,7 +205,11 @@ export function createCollection({ source, api, roomId, getRole, now = () => Dat
       changed();
       return result;
     },
-    reset() { s.filter = 'all'; s.selectedId = null; s.confirming = false; s.error = null; s.notice = null; s.sharing = { open: false, format: 'story', personalise: false, busy: false, message: null }; },
+    reset() {
+      s.filter = 'all'; s.selectedId = null; s.confirming = false; s.error = null; s.notice = null;
+      s.sharing = { open: false, format: 'story', busy: false, message: null };
+      s.bulk = { open: false, mode: 'zip', format: 'original', busy: false, message: null };
+    },
   };
   return api2;
 }

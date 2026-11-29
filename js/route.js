@@ -31,11 +31,16 @@ export function parseRoute(hash) {
         if (treasureId) return roomRoute('treasure', roomId, { treasureId });
       }
     }
+    if (parts[0] === 'gallery' && parts.length === 2 && parts[1]) return { name: 'gallery', param: decode(parts[1]) };
     if (parts[0] === 'join' && parts.length === 2 && parts[1]) return { name: 'join', param: decode(parts[1]) };
   } catch {
     return { name: 'notfound' };
   }
   return { name: 'notfound' };
+}
+
+export function isGalleryRoute(hash) {
+  return parseRoute(hash).name === 'gallery';
 }
 
 /** The cockpit route. Other room-scoped screens must use their own guard. */

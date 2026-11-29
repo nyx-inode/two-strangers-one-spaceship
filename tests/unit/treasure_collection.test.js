@@ -15,7 +15,7 @@ const { buildCollection, buildIncomingBanner } = await import('../../js/elysium/
 const { assignRewards } = await import('../../js/content/reward_assignment.js');
 const { SORTED_TREASURE_IDS } = await import('../../js/content/treasures.js');
 const { computeEnding } = await import('../../js/content/endings.js');
-const { parseRoute, isRoomRoute, isRevisitRoute, isTreasureRoute, isChestRoute } = await import('../../js/route.js');
+const { parseRoute, isRoomRoute, isRevisitRoute, isTreasureRoute, isChestRoute, isGalleryRoute } = await import('../../js/route.js');
 // **Validates: SD-14 13.3 step 3 (chest, redemption workflow, sharing, cockpit collectible removal, ending preservation)**
 const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 const text = (root) => allNodes(root).map((n) => n.textContent ?? '').join(' | ');
@@ -315,7 +315,7 @@ test('sharing, saving and copying never call a redemption function or change any
   cap.collection.select('babel_pearl');
   const snapshot = JSON.stringify(server.rows);
   const callsBefore = server.calls.length;
-  cap.collection.openShare(); cap.collection.setShareFormat('feed'); cap.collection.setPersonalise(true);
+  cap.collection.openShare(); cap.collection.setShareFormat('feed');
   await cap.collection.shareCard();
   assert.equal(cap.collection.snapshot().sharing.message, null, 'a cancelled share sheet shows nothing');
   await cap.collection.savePng({ format: 'story' }); await cap.collection.copyMessage();
@@ -335,20 +335,15 @@ test('a failed render shows an error and never saves a blank file', async () => 
   assert.match(cap.collection.snapshot().sharing.message, /nothing was saved/);
   await assert.rejects(S.makePng({}, { exporter: async () => new Blob([]) }), /empty/);
 });
-test('personalisation is off by default; names are the two role labels in the right order; no ids or codes ever enter the data', async () => {
+test('individual voucher exports never add role labels or room data', async () => {
   const server = fakeServer();
   const cap = await ready(server, CAP, 'captain');
   cap.collection.select('babel_pearl');
   assert.equal(cap.collection.voucherData().displayNames, null);
-  assert.equal(cap.collection.snapshot().sharing.personalise, false);
-  const on = cap.collection.voucherData({ personalise: true });
-  assert.deepEqual(on.displayNames, { to: 'Captain', from: 'Co-Pilot' });
-  const cop = await ready(server, COP, 'copilot');
-  cop.collection.select('babel_pearl');
-  assert.deepEqual(cop.collection.voucherData({ personalise: true }).displayNames, { to: 'Co-Pilot', from: 'Captain' });
-  const blob = JSON.stringify(on);
+  assert.equal(cap.collection.snapshot().sharing.personalise, undefined);
+  const blob = JSON.stringify(cap.collection.voucherData());
   for (const secret of [ROOM, CAP, COP, 'invite', '@']) assert.ok(!blob.includes(secret), secret);
-  assert.equal(S.exportData({ artifactId: 'babel_pearl', rewardId: '03', names: { captain: 'A\u202eB\u0000C' }, personalise: true }).displayNames.to, 'A B C');
+  assert.equal(S.exportData({ artifactId: 'babel_pearl', rewardId: '03' }).displayNames, null);
 });
 test('story, feed and original formats export at the required sizes', async () => {
   const { formatDims } = await import('../../js/vouchers/voucher_layout.js');
@@ -371,7 +366,8 @@ test('collection UI: title, progress, concealed slots, filters, text only, 44 px
   cap.collection.select('babel_pearl');
   const detail = buildCollection(doc, cap.collection.view(), new Proxy({}, { get: () => () => {} }), {});
   for (const id of ['redeem-favour', 'share-open', 'save-png', 'treasure-return', 'treasure-voucher']) assert.ok(byId(detail, id), id);
-  assert.match(text(detail), /Your favour: .*READY TO REDEEM/);
+  assert.equal(byId(detail, 'share-personalise'), undefined);
+  assert.doesNotMatch(text(detail), /role labels|Copy Caption|Share My Collection/);
   assert.match(text(detail), /copilot's favour/);
   cap.collection.askRedeem();
   const confirm = buildCollection(doc, cap.collection.view(), new Proxy({}, { get: () => () => {} }), {});
@@ -463,6 +459,8 @@ test('routes preserve the room guard while exposing stable chest and detail mark
   assert.equal(isRevisitRoute('#/room/abc/elysium'), true);
   assert.equal(isChestRoute('#/room/abc/treasure'), true);
   assert.equal(isTreasureRoute('#/room/abc/treasure/babel_pearl'), true);
+  assert.deepEqual(parseRoute('#/gallery/0123456789abcdef0123456789abcdef'), { name: 'gallery', param: '0123456789abcdef0123456789abcdef' });
+  assert.equal(isGalleryRoute('#/gallery/0123456789abcdef0123456789abcdef'), true);
   const main = read('js/main.js');
   assert.match(main, /function mountTreasure\(state, sync, route\)/);
   assert.match(main, /id: 'treasure-route-screen'/);

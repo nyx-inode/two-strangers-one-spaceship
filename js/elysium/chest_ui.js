@@ -16,6 +16,44 @@ export function buildChestEntry(onOpen, label = 'Open your Elysium Treasures') {
   return button;
 }
 
+function bulkExportActions(view, h) {
+  const count = view.progress.count;
+  const row = el('div', undefined, { class: 'treasure-bulk-actions', role: 'group', 'aria-label': 'Download individual treasure vouchers' });
+  const download = el('button', 'Download All Treasures', { type: 'button', id: 'download-all-treasures', class: 'treasure-button' });
+  download.disabled = count === 0 || view.state.bulk?.busy;
+  on(download, 'click', () => h.onOpenBulk('zip'));
+  row.append(download);
+  return row;
+}
+
+function bulkExportDialog(view, h) {
+  const b = view.state.bulk;
+  const dialog = el('section', undefined, { id: 'bulk-export-dialog', class: 'treasure-bulk-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'bulk-export-title', tabindex: '-1' });
+  const format = el('select', undefined, { id: 'bulk-export-format', class: 'treasure-input', 'aria-label': 'Voucher image format' });
+  for (const f of SHARE_FORMATS) format.append(el('option', f.label, { value: f.id, ...(f.id === b.format ? { selected: 'selected' } : {}) }));
+  format.disabled = b.busy;
+  on(format, 'change', (event) => h.onBulkFormat(event.currentTarget.value));
+  const formatLabel = el('label', undefined, { class: 'treasure-field' });
+  formatLabel.append(el('span', 'Image format'), format);
+  const confirm = el('button', 'Download ZIP', { type: 'button', id: 'bulk-export-confirm', class: 'treasure-button is-primary' });
+  confirm.disabled = b.busy;
+  on(confirm, 'click', () => h.onBulkExport());
+  const cancel = el('button', 'Cancel', { type: 'button', id: 'bulk-export-cancel', class: 'treasure-button' });
+  cancel.disabled = b.busy;
+  on(cancel, 'click', () => h.onCloseBulk());
+  on(dialog, 'keydown', (event) => { if (event.key === 'Escape' && !b.busy) { event.preventDefault(); h.onCloseBulk(); } });
+  dialog.append(
+    el('h4', b.mode === 'zip' ? 'Download individual vouchers' : 'Save individual vouchers', { id: 'bulk-export-title' }),
+    el('p', `This exports ${view.progress.count} individual voucher${view.progress.count === 1 ? '' : 's'} using the existing reward-card renderer. Redemption status is unchanged.`, { class: 'treasure-small' }),
+    formatLabel,
+  );
+  const actions = el('div', undefined, { class: 'treasure-actions' });
+  actions.append(confirm, cancel);
+  dialog.append(actions);
+  if (b.message) dialog.append(el('p', b.message, { id: 'bulk-export-message', class: 'treasure-note', role: 'status' }));
+  return dialog;
+}
+
 function responseButtons(h, treasureId, busy, idPrefix) {
   const row = el('div', undefined, { class: 'treasure-actions', role: 'group', 'aria-label': 'Respond to the request' });
   for (const r of RESPONSES) {
@@ -96,12 +134,6 @@ function sharePanel(d, view, h) {
   on(fmt, 'change', (e) => h.onFormat(e.currentTarget.value));
   const label = el('label', undefined, { class: 'treasure-field' });
   label.append(el('span', 'Format'), fmt);
-  const pers = el('input', undefined, { id: 'share-personalise', type: 'checkbox', ...(sh.personalise ? { checked: 'checked' } : {}) });
-  on(pers, 'change', (e) => h.onPersonalise(e.currentTarget.checked));
-  const plabel = el('label', undefined, { class: 'treasure-check' });
-  const forName = view.role === 'captain' ? 'Captain' : 'Co-Pilot';
-  const fromName = view.role === 'captain' ? 'Co-Pilot' : 'Captain';
-  plabel.append(pers, el('span', `Add "For ${forName} · from ${fromName}"`));
   const stage = el('div', undefined, { class: 'treasure-share-stage' });
   stage.append(el('canvas', undefined, { id: 'share-canvas', class: `treasure-canvas format-${sh.format}`, role: 'img', 'aria-label': `Preview of the reward card, ${sh.format} format` }));
   const row = el('div', undefined, { class: 'treasure-actions' });
@@ -112,7 +144,7 @@ function sharePanel(d, view, h) {
     return b;
   };
   row.append(mk('share-send', 'Share', () => h.onShare(), true), mk('share-save', 'Save PNG', () => h.onSave(true)), mk('share-copy', 'Copy Message', () => h.onCopy()), mk('share-close', 'Close', () => h.onCloseShare()));
-  box.append(label, plabel, stage, row);
+  box.append(label, stage, row);
   if (sh.message) box.append(el('p', sh.message, { id: 'share-message', class: 'treasure-note', role: 'status' }));
   return box;
 }
@@ -172,7 +204,8 @@ export function buildCollection(doc, view, h, { unavailable = false } = {}) {
     el('p', view.progress.label, { id: 'treasures-progress', class: 'treasure-progress', 'aria-label': `${view.progress.count} of ${view.progress.total} treasures discovered` }),
   );
   head.append(emblem, text);
-  box.append(head);
+  box.append(head, bulkExportActions(view, h));
+  if (view.state.bulk?.open) box.append(bulkExportDialog(view, h));
   if (unavailable) box.append(el('p', 'The treasure vault is not connected to this ship yet. Finds are kept on this page until it answers.', { id: 'treasures-unavailable', class: 'treasure-note', role: 'status' }));
   if (view.detail) {
     box.append(detailView(view, h, doc));
@@ -219,17 +252,17 @@ async function paintCanvas(canvas, data, format, key) {
   } catch { entry.state = 'error'; }
   canvas.setAttribute('data-state', entry.state);
 }
-/** Draws the detail voucher (and the share preview) after a mount. Skipped when nothing about the card changed. */
+/** Draws the detail voucher and its optional share preview after a mount. Skipped when nothing about the card changed. */
 export function paintVouchers(doc, collection) {
   const view = collection.view();
   if (!view.detail) return Promise.resolve();
   const jobs = [];
-  const base = collection.voucherData({ personalise: false });
+  const base = collection.voucherData();
   jobs.push(paintCanvas(doc.getElementById('treasure-voucher'), base, 'original', keyOf({ a: view.detail.id, s: view.detail.mine?.status, v: view.detail.validity, f: 'original' })));
   if (view.state.sharing.open) {
     const sh = view.state.sharing;
-    const data = collection.voucherData({ personalise: sh.personalise });
-    jobs.push(paintCanvas(doc.getElementById('share-canvas'), data, sh.format, keyOf({ a: view.detail.id, s: view.detail.mine?.status, v: view.detail.validity, f: sh.format, p: sh.personalise, r: view.role })));
+    const data = collection.voucherData();
+    jobs.push(paintCanvas(doc.getElementById('share-canvas'), data, sh.format, keyOf({ a: view.detail.id, s: view.detail.mine?.status, v: view.detail.validity, f: sh.format })));
   }
   return Promise.all(jobs);
 }

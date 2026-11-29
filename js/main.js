@@ -25,6 +25,7 @@ import {
   respondToRedemption,
   cancelRedemption,
   fulfilRedemption,
+  readPublicSnapshot,
 } from './api.js';
 import { createAirlockController } from './after_hours/airlock_controller.js';
 import { buildAirlockScreen, focusStageHeading } from './after_hours/airlock_ui.js';
@@ -74,6 +75,7 @@ import { revisitAvailable, revisitRows, countLabel, TOTAL_TREASURES } from './el
 import { buildRevisitEntry, buildRevisitScreen } from './elysium/revisit_ui.js';
 import { createCollection } from './elysium/collection.js';
 import { buildCollection, buildChestEntry, buildIncomingBanner, paintCardArt, paintVouchers } from './elysium/chest_ui.js';
+import { buildPublicGallery, paintPublicGallery, SNAPSHOT_TOKEN } from './elysium/public_gallery.js';
 import { buildSceneBackdrop } from './art/scene_backdrop.js';
 import { fillDemo, markFound, demoFound, enterDemoRoom } from './treasure_demo.js';
 import { buildJournal, journalAvailable } from './journal.js';
@@ -412,10 +414,13 @@ function collectionHandlers() {
     onOpenShare: () => { c.openShare(); focusSoon('share-title'); },
     onCloseShare: () => { c.closeShare(); focusSoon('share-open'); },
     onFormat: (f) => c.setShareFormat(f),
-    onPersonalise: (on2) => c.setPersonalise(on2),
     onShare: () => c.shareCard(),
-    onSave: (fromShare) => c.savePng(fromShare ? { format: c.snapshot().sharing.format, personalise: c.snapshot().sharing.personalise } : {}),
+    onSave: (fromShare) => c.savePng(fromShare ? { format: c.snapshot().sharing.format } : {}),
     onCopy: () => c.copyMessage(),
+    onOpenBulk: (mode) => { c.openBulk(mode); focusSoon('bulk-export-title'); },
+    onCloseBulk: () => { c.closeBulk(); focusSoon('download-all-treasures'); },
+    onBulkFormat: (format) => c.setBulkFormat(format),
+    onBulkExport: () => c.exportBulk(),
   };
 }
 const focusSoon = (id) => window.requestAnimationFrame?.(() => document.getElementById(id)?.focus?.());
@@ -1067,6 +1072,23 @@ async function playAirlock(route, generation) {
   }
 }
 
+async function loadPublicGallery(route, generation) {
+  mount(app, loadingScreen('Opening the read-only treasure gallery…'));
+  if (!SNAPSHOT_TOKEN.test(route.param)) {
+    mount(app, errorScreen('Gallery unavailable', ERROR_MESSAGES.invalid_snapshot));
+    return;
+  }
+  try {
+    const snapshot = await readPublicSnapshot(route.param);
+    if (generation !== routeGeneration) return;
+    mount(app, buildPublicGallery(snapshot));
+    await paintPublicGallery(document, snapshot);
+  } catch (error) {
+    if (generation !== routeGeneration) return;
+    mount(app, errorScreen('Gallery unavailable', error.message || ERROR_MESSAGES.invalid_snapshot));
+  }
+}
+
 async function loadJoin(token, generation) {
   mount(app, loadingScreen('Checking the invitation without peeking at the room…'));
   try {
@@ -1141,6 +1163,8 @@ function render() {
   if (route.name === 'home') {
     forgetInvite();
     mount(app, homeScreen());
+  } else if (route.name === 'gallery') {
+    loadPublicGallery(route, routeGeneration);
   } else if (route.name === 'join') {
     // The invite token remains only in the current URL while the join RPC runs.
     loadJoin(route.param, routeGeneration);

@@ -455,9 +455,9 @@ Rules:
     - Live two-session run on the approved throwaway project after the user applies the SQL; direct-query privacy checks; security grep from development-workflow.md
     - Acceptance: both clients see identical prompts; partner answer unreadable before reveal; answers deleted at session end; only fingerprints persist; no regression to existing tests (`node --test` green); anything not run is labelled Not Tested
 
-- [ ] 13. Elysium treasure overhaul (SD-14; user-approved, phased)
+- [x] 13. Elysium treasure overhaul (SD-14; user-approved, phased)
 
-  - Scope recorded in docs/PROJECT_RECORD.md as SD-14. Only 13.1 and 13.2 are authorised now. No SQL migrations applied in those phases; no new artwork, AI services, dependencies, production deploy or AIRLOCK changes. Credits follow SD-08. `assets/Artwork relics/ElysiumTicket.png` is preserved byte-for-byte
+  - Scope recorded in docs/PROJECT_RECORD.md as SD-14. Phases 13.1–13.4 are complete. SQL/07 is applied and verified on the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production remains pending. No new artwork, AI services, dependencies, production deploy or AIRLOCK changes were included. Credits follow SD-08. `assets/Artwork relics/ElysiumTicket.png` is preserved byte-for-byte
   - [x] 13.1 Phase 1: audit and reward foundation
     - Catalogue audit with the real artifact count and discovery-path coverage (every treasure obtainable); artwork hash baseline (ElysiumTicket.png sha256 recorded); bank of exactly 50 favours with stable ids; deterministic, adventure-stable, discovery-order-independent, versioned assignment with the five fixed mappings (name discrepancies reported); persistence and SQL needs identified, not applied
     - Acceptance: focused tests green (`node --test`); docs/ELYSIUM_TREASURE_REWARDS.md started; anything not run in a browser labelled Not Tested
@@ -468,10 +468,15 @@ Rules:
   - [x] 13.3 Phase 3: treasure hunt and Elysium integration (requires approval after 13.2)
     - Auto-deposit into the Treasure Chest, redemption lifecycle (Available, Requested, Accepted/Awaiting fulfilment, Redeemed, Expired) with redemption and fulfilment deadlines, souvenirs kept, Web Share with save/copy fallbacks, cockpit Collectible section removed, post-adventure Elysium revisit and missed-treasure hunting, existing-save compatibility; SQL only as the user applies it
     - Acceptance: security and privacy rules preserved; no replay of missions or cinematics needed; tests green
+    - Follow-up correction: combined poster/collection image, collection caption and role-label controls were removed. Individual voucher sharing and ZIP export of individual vouchers remain. `sql/07_elysium_public_snapshots.sql` is applied and verified on the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production application remains pending. `#/gallery/<token>` is read-only and has no room or redemption access.
     - Live verification (step 2): real application in two Chrome profiles against the approved throwaway project; checks A-J recorded in docs/ELYSIUM_TREASURE_REWARDS.md. The prior fresh 900-second expiry fixture remains the evidence for both expiry cases and was not rerun because no relevant live or SQL code changed. The user-performed Firefox Treasure Chest acceptance is recorded as user evidence, not automation. SD-14 final cleanup removed only the visible legacy Keepsakes mount; internal mission collectibles/endings remain. Final regression replaced the stale AIRLOCK source assertion with behavioral route protection; AIRLOCK gameplay was not changed.
-  - [ ] 13.4 Phase 4: final verification
+  - [x] 13.4 Phase 4: final verification
     - Full `node --test`, security grep from development-workflow.md, browser checks actually performed and recorded
     - Acceptance: results recorded in docs/PROJECT_RECORD.md; anything not run labelled Not Tested
+    - Verification recorded for this pass: accepted d014fb8 baseline reused (533 unit tests passed, full suite not rerun); current focused SD-14 boundary suites passed 194/194; four live Elysium SQL expiry tests passed and were not rerun; SQL/07 was applied and verified on `dqzzmdwimuwdtpfpwhcp.supabase.co`; artwork baseline, JavaScript syntax, `git diff --check`, route/timing/privacy checks and protected-file comparisons passed.
+    - User-performed final Treasure Chest and collection-sharing browser verification is accepted as user evidence, not automation. The previously recorded real Chrome two-profile application run and its A–J checks are also accepted prior evidence.
+    - Ending gameplay balance verification is deferred. Production SQL/application checks, other browsers and devices, and any unperformed checks remain Not Tested or pending as recorded in `docs/PROJECT_RECORD.md`.
+    - Status: complete; SD-14 is closed with production application pending and gameplay balance verification deferred.
 
 ## Notes
 

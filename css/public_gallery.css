@@ -1,0 +1,10 @@
+/* Read-only public voucher gallery. Individual vouchers only; no combined poster surface. */
+.public-gallery { max-width: 78rem; margin: 0 auto; }
+.public-gallery > p { max-width: 48rem; }
+.public-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; align-items: start; }
+.public-voucher { min-width: 0; padding: 0.8rem; border: 1px solid rgba(255, 226, 150, 0.45); border-radius: 0.9rem; background: rgba(14, 12, 42, 0.84); }
+.public-voucher-title { margin: 0 0 0.6rem; font-size: 1rem; color: #ffe9a8; overflow-wrap: anywhere; }
+.public-voucher .treasure-canvas { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+@media (max-width: 520px) {
+  .public-gallery-grid { grid-template-columns: 1fr; }
+}
