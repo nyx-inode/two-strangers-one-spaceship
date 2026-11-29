@@ -37,7 +37,7 @@ export function buildIncoming(item, h, { busy = false, idPrefix = 'incoming' } =
 /** Banner for the cockpit and revisit screens: one line and a way into the chest. */
 export function buildIncomingBanner(items, onOpen) {
   const first = items[0];
-  const box = el('section', undefined, { id: 'treasure-incoming-banner', class: 'treasure-banner', role: 'status' });
+  const box = el('section', undefined, { id: 'treasure-incoming-banner', class: 'treasure-banner', role: 'status', 'aria-live': 'polite', 'data-request-id': first.entitlementId ?? first.treasureId });
   box.append(el('p', items.length > 1 ? `${first.text}, and ${items.length - 1} more.` : `${first.text}.`));
   const open = el('button', 'Open Treasure Chest', { type: 'button', id: 'treasure-banner-open', class: 'treasure-button is-primary' });
   on(open, 'click', () => onOpen(first.treasureId));
@@ -159,10 +159,9 @@ function detailView(view, h, doc) {
 }
 
 /**
- * view: collection.view(); h: handlers; options.after: a node (the keepsakes) appended below the collection.
- * `unavailable` shows the quiet "vault not connected" line when the SQL is missing.
+ * view: collection.view(); h: handlers.
  */
-export function buildCollection(doc, view, h, { unavailable = false, after = null } = {}) {
+export function buildCollection(doc, view, h, { unavailable = false } = {}) {
   const box = el('section', undefined, { id: 'elysium-treasures', class: 'treasure-collection', 'aria-labelledby': 'treasures-title' });
   const head = el('div', undefined, { class: 'treasure-head' });
   const emblem = el('div', undefined, { class: 'treasure-emblem', 'aria-hidden': 'true' });
@@ -192,7 +191,6 @@ export function buildCollection(doc, view, h, { unavailable = false, after = nul
     if (!view.visible.length) list.append(el('li', 'Nothing here yet.', { class: 'treasure-empty' }));
     box.append(list);
   }
-  if (after) box.append(after);
   return box;
 }
 

@@ -13,11 +13,12 @@ const { createDiscovery, GOLDEN_REWARD_ID } = await import('../../js/elysium/dis
 const { buildDiscoveryNotice, buildGoldenTicket, SAFELY_STORED, UNSAVED_TITLE } = await import('../../js/elysium/discovery_ui.js');
 const { revisitRows, revisitAvailable, countLabel } = await import('../../js/elysium/revisit_view.js');
 const { buildRevisitScreen } = await import('../../js/elysium/revisit_ui.js');
-const { parseRoute, isRoomRoute, isRevisitRoute } = await import('../../js/route.js');
+const { parseRoute, isRoomRoute, isRevisitRoute, isExploreRoute, isTreasureRoute, isChestRoute, isJournalRoute } = await import('../../js/route.js');
 const { GOLDEN_TICKET_ART, rewardById } = await import('../../js/content/rewards.js');
 const { environmentFor, safeAssetUrl } = await import('../../js/cinematic/manifest.js');
 const { buildExplore } = await import('../../js/explore_ui.js');
 const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
+const byId = (root, id) => allNodes(root).find((n) => n.getAttribute?.('id') === id);
 const MISSIONS = [1, 2, 3, 4, 5];
 const all = MISSIONS.flatMap((m) => T.spotsFor(m));
 
@@ -403,20 +404,37 @@ test('revisit screen renders for each ending code and never depends on it; openi
   }
 });
 
-test('routes: revisit has its own route; the room guard rejects it and the revisit guard rejects the room', () => {
+test('routes: room screens have explicit guards and restore the selected Elysium view', () => {
+  assert.deepEqual(parseRoute('#/room/abc/elysium'), { name: 'revisit', param: 'abc' });
   assert.deepEqual(parseRoute('#/room/abc/explore'), { name: 'revisit', param: 'abc' });
+  assert.deepEqual(parseRoute('#/room/abc/explore/4'), { name: 'explore', param: 'abc', mission: 4 });
+  assert.deepEqual(parseRoute('#/room/abc/treasure'), { name: 'chest', param: 'abc' });
+  assert.deepEqual(parseRoute('#/room/abc/treasure/babel_pearl'), { name: 'treasure', param: 'abc', treasureId: 'babel_pearl' });
+  assert.deepEqual(parseRoute('#/room/abc/journal'), { name: 'journal', param: 'abc' });
   assert.deepEqual(parseRoute('#/room/abc/after-hours'), { name: 'after_hours', param: 'abc' });
-  assert.deepEqual(parseRoute('#/room/abc'), { name: 'room', param: 'abc' });
-  assert.equal(isRoomRoute('#/room/abc/explore'), false, 'a stale room callback cannot overwrite the revisit screen');
-  assert.equal(isRevisitRoute('#/room/abc/explore'), true);
-  assert.equal(isRevisitRoute('#/room/abc'), false, 'a stale revisit callback cannot overwrite the room');
+  assert.equal(isRoomRoute('#/room/abc/elysium'), false, 'cockpit callbacks cannot overwrite Elysium');
+  assert.equal(isRevisitRoute('#/room/abc/elysium'), true);
+  assert.equal(isExploreRoute('#/room/abc/explore/4'), true);
+  assert.equal(isTreasureRoute('#/room/abc/treasure/babel_pearl'), true);
+  assert.equal(isChestRoute('#/room/abc/treasure'), true);
+  assert.equal(isJournalRoute('#/room/abc/journal'), true);
   assert.equal(isRevisitRoute('#/room/abc/after-hours'), false);
+  const revisit = buildRevisitScreen(revisitRows({ status: 'completed', current_mission: 5 }, () => ({ found: 0, total: 2 })), { onOpen() {}, onBack() {} });
+  assert.equal(revisit.getAttribute('id'), 'revisit-screen');
+  assert.ok(byId(revisit, 'revisit-open-1'));
+  const [world] = buildExplore(doc, {
+    mission: 1, open: true, seen: [], found: [], line: null, nudge: false, views: T.viewpointsFor(1), viewIndex: 0,
+    cameraTarget: () => ({ p: 0.5, z: 1 }), onOpen() {}, onClose() {}, onPick() {}, onLook() {}, onView() {}, onFocusSpot() {}, onDrag() {}, onDragEnd() {},
+  });
+  assert.equal(world.getAttribute('id'), 'explore');
+  assert.ok(byId(world, 'explore-return'));
   const src = read('js/main.js');
-  assert.match(src, /function mountRoom\(state, sync\) \{[\s\S]{0,400}if \(!isRoomRoute\(window\.location\.hash\)\) return;/);
-  assert.match(src, /function mountRevisit\(state\) \{[\s\S]{0,300}if \(!isRevisitRoute\(window\.location\.hash\)\) return;/);
-  assert.match(src, /if \(generation !== routeGeneration\) return;\s*latestRoom = state\.room \?\? latestRoom;\s*mountRevisit\(state\);/);
-  assert.match(src, /route\.name === 'after_hours'\) \{\s*loadAfterHours/);
-  assert.match(src, /buildQuartersEntry\(state/);
+  assert.match(src, /function mountRoom\(state, sync\) \{[\s\S]{0,500}route\.name/);
+  assert.match(src, /function mountRevisit\(state, route/);
+  assert.match(src, /function mountTreasure\(state, sync, route/);
+  assert.match(src, /route\.name === 'treasure'\) mountTreasure/);
+  assert.match(src, /route\.name === 'explore'\) \{/);
+  assert.match(src, /routeGeneration/);
 });
 
 test('cockpit stays canonical: Explore and Revisit never touch the scene shell, mission state or cinematics', () => {

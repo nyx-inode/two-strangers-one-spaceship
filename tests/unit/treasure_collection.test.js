@@ -15,7 +15,7 @@ const { buildCollection, buildIncomingBanner } = await import('../../js/elysium/
 const { assignRewards } = await import('../../js/content/reward_assignment.js');
 const { SORTED_TREASURE_IDS } = await import('../../js/content/treasures.js');
 const { computeEnding } = await import('../../js/content/endings.js');
-const { parseRoute, isRoomRoute, isRevisitRoute } = await import('../../js/route.js');
+const { parseRoute, isRoomRoute, isRevisitRoute, isTreasureRoute, isChestRoute } = await import('../../js/route.js');
 // **Validates: SD-14 13.3 step 3 (chest, redemption workflow, sharing, cockpit collectible removal, ending preservation)**
 const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 const text = (root) => allNodes(root).map((n) => n.textContent ?? '').join(' | ');
@@ -160,6 +160,7 @@ test('request -> copilot accepts -> owner marks fulfilled; each player\'s entitl
   cap.collection.askRedeem();
   assert.equal(cap.collection.view().state.confirming, true);
   await cap.collection.confirmRedeem();
+  assert.equal(cap.collection.view().state.notice, null, 'request acknowledgement clears after the authoritative poll');
   assert.equal(cap.collection.view().detail.mine.label, 'REDEMPTION REQUESTED');
   assert.equal(cap.collection.view().detail.partner.label, 'READY TO REDEEM', 'the partner\'s own favour is untouched');
   await cop.discovery.reload();
@@ -362,6 +363,7 @@ test('collection UI: title, progress, concealed slots, filters, text only, 44 px
   const server = fakeServer({ found: ['babel_pearl'] });
   const cap = await ready(server, CAP, 'captain');
   const root = buildCollection(doc, cap.collection.view(), new Proxy({}, { get: () => () => {} }), {});
+  assert.equal(root.getAttribute('id'), 'elysium-treasures');
   const t = text(root);
   assert.match(t, /Your Elysium Treasures/); assert.match(t, /1 \/ 9/); assert.match(t, /READY TO REDEEM/);
   assert.equal(allNodes(root).filter((n) => /treasure-card is-empty/.test(n.getAttribute?.('class') ?? '')).length, 8);
@@ -376,7 +378,11 @@ test('collection UI: title, progress, concealed slots, filters, text only, 44 px
   assert.match(text(byId(confirm, 'redeem-confirm')), /playful invitations/);
   const css = read('css/treasure_collection.css');
   assert.match(css, /min-height: 44px/);
+  assert.match(css, /overflow-wrap: anywhere/);
   assert.doesNotMatch(css, /transition:.*(width|height|top|left)/);
+  const discoveryCss = read('css/discovery.css');
+  assert.match(discoveryCss, /max-width: calc\(100vw - 1rem\)/);
+  assert.match(discoveryCss, /@media \(max-width: 420px\)/);
   const banner = buildIncomingBanner([{ treasureId: 'babel_pearl', text: 'Your copilot has summoned X' }], () => {});
   assert.match(text(banner), /Open Treasure Chest/);
 });
@@ -448,13 +454,20 @@ test('every redemption flow touches only the elysium RPC surface (API spy)', asy
 });
 
 // ---- route stability ----
-test('routes are unchanged and the chest uses the room route guard', () => {
+test('routes preserve the room guard while exposing stable chest and detail markers', () => {
   assert.deepEqual(parseRoute('#/room/abc'), { name: 'room', param: 'abc' });
-  assert.deepEqual(parseRoute('#/room/abc/explore'), { name: 'revisit', param: 'abc' });
-  assert.equal(isRoomRoute('#/room/abc'), true);
-  assert.equal(isRoomRoute('#/room/abc/explore'), false);
-  assert.equal(isRevisitRoute('#/room/abc/explore'), true);
+  assert.deepEqual(parseRoute('#/room/abc/elysium'), { name: 'revisit', param: 'abc' });
+  assert.deepEqual(parseRoute('#/room/abc/treasure'), { name: 'chest', param: 'abc' });
+  assert.deepEqual(parseRoute('#/room/abc/treasure/babel_pearl'), { name: 'treasure', param: 'abc', treasureId: 'babel_pearl' });
+  assert.equal(isRoomRoute('#/room/abc/elysium'), false);
+  assert.equal(isRevisitRoute('#/room/abc/elysium'), true);
+  assert.equal(isChestRoute('#/room/abc/treasure'), true);
+  assert.equal(isTreasureRoute('#/room/abc/treasure/babel_pearl'), true);
   const main = read('js/main.js');
-  assert.match(main, /function mountRoom\(state, sync\) \{[^]*?if \(!isRoomRoute\(window\.location\.hash\)\) return;/);
+  assert.match(main, /function mountTreasure\(state, sync, route\)/);
+  assert.match(main, /id: 'treasure-route-screen'/);
+  assert.match(main, /activeRoomHash\(discoveryRoomId, 'treasure', id\)/);
+  assert.match(main, /if \(route\.name === 'treasure'\) mountTreasure\(state, sync, route\);\s*else mountRoom\(state, sync\);/, 'a fresh treasure route restores its own screen after the room snapshot');
+  assert.match(main, /\['room', 'journal', 'chest', 'treasure'\]\.includes\(route\.name\)/, 'the treasure route is accepted by the room loader');
   assert.ok(!/innerHTML|insertAdjacentHTML|\.style\./.test(read('js/elysium/chest_ui.js') + read('js/elysium/collection.js') + read('js/elysium/share.js')));
 });

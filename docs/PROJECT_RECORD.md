@@ -33,7 +33,7 @@ Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass
 | Gameplay UX polish (section 10, SD-10) | Approved; 10.1 and 10.2 implemented on automated checks; 10.3 documentation done | Planned / Not Implemented. Browser and audio checks Not Tested |
 | Immersive cinematic environment (section 11, SD-11) | Approved; 11.1 done (assets and manifest only); 11.2 implemented on automated checks and offline headless Chrome, visual result partial (see entry); 11.3 implemented and browser-verified (see entry); 11.4 implemented, alignment verified in headless Chrome (see entry); 11.5-11.6 not started | Planned / Not Implemented. Real-GPU, Safari/Firefox, mobile-device and GitHub Pages checks Not Tested |
 | After Hours: AIRLOCK (section 12, SD-12) | Approved; 12.1-12.4 implemented, and the live guarded portion of 12.5 passed | Browser route acceptance is Not Tested; task 12.5 remains open |
-| Elysium treasure overhaul (section 13, SD-14) | Approved; phases 1-2 (13.1, 13.2) authorised, 13.3 needs approval after the 13.2 visual review, 13.4 not started | Planned / Not Implemented. No SQL applied. Browser checks Not Tested |
+| Elysium treasure overhaul (section 13, SD-14) | Approved; 13.1-13.3 complete; 13.4 not started | Fresh live expiry evidence preserved: 4 passed, 0 failed, 0 skipped; route and primary unit regressions pass; browser/device checks not rerun or newly claimed |
 
 ### Decision index
 | ID | One line | Location |
@@ -2262,3 +2262,54 @@ Documentation record only. Implementation is phased; only phases 1-2 are authori
 - **Result.** A-D, F-H passed; E and I passed except the expired-request cases, which stay pending the user's SQL fixture; J passed in headless Chrome only. Full table, method and observations: `docs/ELYSIUM_TREASURE_REWARDS.md` ("Phase 3 live verification: application"). Screenshots: `docs/screenshots/elysium_live/` (13 small JPEGs).
 - **Defects fixed.** (1) Incoming-favour banner covered the "Look around" button. (2) Local finds and Explore state leaked into a second room opened without a reload. Regression tests added; `node --test`: 542 tests, 539 pass, 0 fail, 3 skipped. `node scripts/artwork_baseline.mjs --verify` passed (44 files, 17 svg builders).
 - **Not Tested.** Expiry live cases, Firefox (screenshot blank), Safari, real devices, native share sheets, audible audio. The throwaway project only; production untouched. No rate limit hit (2 anonymous sign-ins).
+
+
+## SD-14 Task 13.3 corrective pass: route restoration and multiplayer UI defects
+
+**Status at the time of this corrective pass:** code checks passed while the two expiry fixture cases were still pending. The fixture evidence was completed afterward and is preserved in the final checkpoint below. Task 13.4 was not started.
+
+### Root causes and corrections
+
+- The room hash was previously a single cockpit/revisit distinction. Explore mission selection, chest/detail selection and journal visibility were transient, so refresh and browser history could lose the active screen. Added guarded room routes for Elysium list, mission Explore, chest list, treasure detail, journal and cockpit compatibility. Late state callbacks now render only the current room-scoped route.
+- Favour notices were not present in the standalone Explore pane, and the temporary request acknowledgement remained after a fresh entitlement read. The existing polling/discovery read now supplies stable request-id notices on cockpit/reveal, Explore, revisit, chest and detail screens; request acknowledgement clears after authoritative reload.
+- Long discovery and favour text lacked enough width constraints at narrow viewports. Added wrapping/max-width/header-clearance CSS and focused assertions.
+
+### Verification record
+
+- Focused route/Explore/discovery/chest/treasure-state/reward/voucher/parity/catalogue tests: **127 passed, 0 failed**.
+- Changed JavaScript syntax checks: **passed**.
+- `git diff --check`: **passed**.
+- `node scripts/artwork_baseline.mjs --verify`: **passed**; protected artwork and SVG builder baseline unchanged.
+- Security scan found no new `service_role`, unsafe HTML or inline style changes. Existing CSSOM camera writes in `js/explore_ui.js` remain the approved camera mechanism.
+
+### Required live expiry run
+
+Command:
+
+```sh
+ELYSIUM_EXPIRY_FIXTURE=1 ELYSIUM_EXPIRY_WAIT_SECONDS=300 node --test tests/sql/elysium_treasures.test.js
+```
+
+The first three tests passed. The process reached the manual fixture wait and printed disposable ids `66a26661-ebf2-4ac5-8dc3-494eb4cfc538` (available) and `befe63a9-fc2d-4dbb-9ea6-7de12b612dbf` (accepted). It was stopped before the fixture was applied. The populated SQL is recorded in [docs/ELYSIUM_TREASURE_REWARDS.md](ELYSIUM_TREASURE_REWARDS.md); both expiry cases remain **Not Tested**.
+
+### Browser verification
+
+Firefox, Firefox ESR, Chrome and Chromium binaries were unavailable. Real Firefox console/import/mount/network evidence, browser route restoration, element hit testing, Safari and real-device checks are **Not Tested**. Manual Firefox checklist and exact routes are recorded in [docs/ELYSIUM_TREASURE_REWARDS.md](ELYSIUM_TREASURE_REWARDS.md).
+
+## SD-14 final cleanup: legacy Keepsakes and route restoration
+
+**Scope:** final cleanup only. The visible legacy Keepsakes section was removed from the live server-backed Treasure Chest. Internal mission collectibles and endings were not removed or changed: collectible rows, outcome acquisition, `collectibleCode` fields, Mission Log `found:` text, journal Collectibles and `computeEnding` remain in place. AIRLOCK, artwork, rewards, missions, endings and task 13.4 were not touched by this cleanup.
+
+**Route result:** route restoration is fixed in the current implementation. Fresh room loads for `/elysium`, `/treasure`, `/treasure/<discovered-id>` and `/journal` are dispatched through the room loader and mount their route-specific screens after the authoritative snapshot. Unknown or undiscovered treasure ids fall back to Elysium without rendering reward data. The previous live record saying that refresh returned to the cockpit is stale and superseded. The new route assertions are automated source/unit checks only; a fresh full browser route run remains separate.
+
+**Firefox evidence:** the user performed the manual Firefox Treasure Chest acceptance. This is recorded as **User-performed**, not automated. Other Firefox route/browser checks remain **Not Tested** unless separately recorded.
+
+**Expiry status:** the fresh 900-second expiry-fixture run passed both expiry cases after the user applied the two-row backdating fixture in the approved throwaway project's SQL Editor. The user-performed Firefox Treasure Chest acceptance is recorded separately as manual evidence. The live expiry evidence is preserved and was not rerun because no relevant SQL or expiry code changed.
+
+## SD-14 final cleanup verification result
+
+**Expiry fixture:** Passed on a fresh 900-second run against the approved throwaway project. The user applied the generated two-row fixture and confirmed exactly two rows returned. The live test completed **4 passed, 0 failed, 0 skipped**. It verified both required cases: an available entitlement past its deadline is refused with `expired` and remains available; an already accepted entitlement past its deadline remains fulfillable and becomes redeemed.
+
+**Cleanup checks:** Focused SD-14 checks passed **74/74**. JavaScript syntax, `git diff --check`, the required security grep and `node scripts/artwork_baseline.mjs --verify` passed. The visible legacy Keepsakes section is no longer mounted; mission collectible data and ending logic remain intact. The user-performed Firefox Treasure Chest acceptance remains recorded as user evidence, not automation.
+
+**Final regression checkpoint:** The stale implementation-specific source assertion in `tests/unit/after_hours_route.test.js` was replaced with behavioral route protection. The focused AIRLOCK route suite completed **5 passed, 0 failed**. The AIRLOCK controller, SQL, question bank and gameplay were not changed. The primary `node --test tests/unit/*.test.js` run completed under a five-minute bound with **533 passed, 0 failed, 0 skipped** after per-file isolation; the earlier 120-second attempt is recorded as a timeout diagnosis, not a test failure. Task 13.3 is complete. Task 13.4 was not started, so no final-release claim is made.

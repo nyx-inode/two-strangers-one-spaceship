@@ -35,6 +35,9 @@ export function createCollection({ source, api, roomId, getRole, now = () => Dat
       result = { status: 'error', error };
     }
     try { await source.reload(); } catch { /* the next poll reads again */ }
+    // A request acknowledgement is transient. Once the authoritative poll has
+    // returned, the detail status is the only feedback that remains.
+    if (doneNotice === 'Request sent. Your copilot will see it on their next visit.') s.notice = null;
     s.confirming = false;
     s.busy = false;
     changed();
@@ -58,6 +61,13 @@ export function createCollection({ source, api, roomId, getRole, now = () => Dat
       if (!stateFor(id)) return;
       s.selectedId = id; s.confirming = false; s.error = null; s.notice = null; s.sharing = { ...s.sharing, open: false, message: null };
       changed();
+    },
+    /** Route restoration selects a server-discovered treasure without emitting from inside a mount. */
+    ensureSelected(id) {
+      if (!id || !stateFor(id)) return false;
+      if (s.selectedId === id) return true;
+      s.selectedId = id; s.confirming = false; s.error = null; s.notice = null; s.sharing = { ...s.sharing, open: false, message: null };
+      return true;
     },
     back() { if (s.selectedId) { s.selectedId = null; s.confirming = false; s.error = null; s.notice = null; s.sharing = { ...s.sharing, open: false, message: null }; changed(); } },
     /** The confirm step shows the full reward before anything is sent. */

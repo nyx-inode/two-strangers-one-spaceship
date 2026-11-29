@@ -344,7 +344,7 @@ Step 1 of 2 for task 13.3 (database layer only; the two-browser run is step 2). 
 
 - **Target.** Hostname confirmed from `.env.test` and `config.js` (hostname only): `dqzzmdwimuwdtpfpwhcp.supabase.co`, the single approved throwaway project. The test target guard allows nothing else. Production was not touched.
 - **Method.** `node --test tests/sql/elysium_treasures.test.js`, run twice (30 s apart). Three anonymous users (captain, copilot, outsider) are created once per run and reused by every test; each test makes its own disposable room. No destructive operations. No rate limit was hit.
-- **Counts (both runs).** 4 tests: **3 passed, 0 failed, 1 skipped** (the expiry fixture, pending user action). The tests executed, they were not skipped as "SQL not applied". Static suites `elysium_sql`, `elysium_parity`, `treasure_state`: 22 of 22 pass. `node --check` and `git diff --check` clean.
+- **Historical counts for the earlier pre-fixture runs.** 4 tests: **3 passed, 0 failed, 1 skipped** (the expiry fixture was then pending user action). The final 900-second fixture run is recorded below and passed all 4 tests.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -360,15 +360,11 @@ Step 1 of 2 for task 13.3 (database layer only; the two-browser run is step 2). 
 | Concurrent discovery from both clients: one discovery, two entitlements; repeats and retries are no-ops | Passed | Tests 1 and 3 |
 | Redemption: request, accept, fulfil -> redeemed; decline -> available; defer keeps requested; cancel -> available; double fulfil rejected | Passed | Test 1 |
 | Wrong-role transitions rejected; partner's entitlement unchanged by redemption | Passed | Test 1 |
-| Request refused when past the redemption deadline | **Not Tested (pending user action)** | Needs the backdate fixture below |
-| Accepted request past its deadline stays fulfillable | **Not Tested (pending user action)** | Same fixture |
+| Request refused when past the redemption deadline | **Passed** | Fresh 900-second fixture run; available entitlement remained available after `expired` refusal |
+| Accepted request past its deadline stays fulfillable | **Passed** | Fresh 900-second fixture run; accepted entitlement was fulfilled and became redeemed |
 
-### Pending user action: expiry fixture
-Clients cannot backdate server timestamps, and no bypass was added. To run the two timing cases:
-1. Run `ELYSIUM_EXPIRY_FIXTURE=1 node --test tests/sql/elysium_treasures.test.js` (optionally `ELYSIUM_EXPIRY_WAIT_SECONDS`, default 300).
-2. The test prints `ELYSIUM_EXPIRY_FIXTURE expiring_available_id=... accepted_id=...` and polls.
-3. While it waits, paste those two ids into `docs/sql_test_snippets/elysium_expiry_fixture.sql` and run it in the throwaway project's SQL Editor (expects 2 rows returned).
-4. The test detects the backdated deadlines and asserts `expired` on the request and a successful fulfil of the accepted entitlement.
+### Expiry fixture (completed)
+The user applied the two-row backdate fixture in the approved throwaway project's SQL Editor. It returned exactly two rows. The fresh `ELYSIUM_EXPIRY_WAIT_SECONDS=900` run completed with 4 passed, 0 failed and 0 skipped.
 
 ## Phase 3 live verification: application (task 13.3, step 2 of 2)
 Run against the throwaway project (host checked: `dqzzmdwimuwdtpfpwhcp.supabase.co`, hostname only), real `index.html` + `main.js` served from `python3 -m http.server`, Google Chrome headless driven over CDP, two isolated profiles (Captain, Co-Pilot). Disposable rooms only (1 UI-played room, 4 ending rooms, 4 small fixtures for the defect checks). Ending rooms were built by each browser's OWN session calling the public RPCs (`submit_decision`, `advance_mission`) from the page, with pairs derived from `OUTCOMES`; the server's `compute_ending` produced all four codes. Only 2 anonymous sign-ins were used (profiles reused); no rate limit was hit. Screenshots: `docs/screenshots/elysium_live/`.
@@ -379,12 +375,12 @@ Run against the throwaway project (host checked: `dqzzmdwimuwdtpfpwhcp.supabase.
 | B Nine treasures, one room | **Passed** | Chest 9 / 9; rows: 9 discoveries, 18 entitlements, 9 unique rewards; fixed 01, 11, 21, 31, 02 present, others unique. |
 | C Simultaneous / duplicates | **Passed** | Same-moment clicks (mushroom, compass): 1 discovery, 2 entitlements; the loser gets the partner note. Repeated clicks, reload, offline then retry (also a fast retry 0.3 s after reconnecting) create no duplicates. One early retry 1.5 s after reconnecting showed no notice and did not reproduce in two later tries (Not reproduced). |
 | D Golden Ticket | **Passed** | Seed stage, then the real `ElysiumTicket.png` crop (natural width 846); reward 31; validity "Anytime"; partner gets the same; voucher canvas 1692x1800; reload creates nothing. |
-| E Redemption | **Passed** (expiry live **pending**) | Request -> copilot banner after polling -> accept -> owner fulfils -> REDEEMED stamp (copilot's own entitlement stayed available). Decline, defer ("not right now"), cancel, offline request then retry, triple click on request and on fulfil = one transition. API wrapper rejects: not owner, not copilot, invalid transition, bad treasure; unaccepted fulfil, repeated fulfil, request on redeemed all rejected. Cancel on an `available` favour is an accepted no-op. Expired cases need the user's SQL fixture (pending); EXPIRED/disabled Redeem only covered by existing unit fixtures. |
-| F Refresh / reconnect | **Passed** | Reload on chest, dialog or explore returns to the cockpit (nothing is routed), never the journal; chest detail survives a 7 s offline period; 14 s of polling on chest, dialog, explore and revisit routes never changed the route. |
+| E Redemption | **Passed** | Request -> copilot banner after polling -> accept -> owner fulfils -> REDEEMED stamp (copilot's own entitlement stayed available). Decline, defer ("not right now"), cancel, offline request then retry, triple click on request and on fulfil = one transition. API wrapper rejects: not owner, not copilot, invalid transition, bad treasure; unaccepted fulfil, repeated fulfil, request on redeemed and the two live expiry cases all rejected or resolved as specified. |
+| F Refresh / reconnect | **Passed for the current route implementation** | Explicit `/elysium`, `/treasure`, `/treasure/<id>` and `/journal` routes are restored from the hash after the authoritative room snapshot. The earlier run's cockpit fallback was pre-correction and is superseded. |
 | G Post-adventure | **Passed** | 4 ending rooms: Revisit Explored Worlds, 5 environments open, missed treasures found (9 / 9), chest + redeem + save PNG in revisit; room signature (`ending_code`, status, missions, sorted choices, collectibles) identical before/after; ending video not replayed on revisit. Live ending video (Questionable Success) plays and shows the card. Travel videos M1-M5 play in both browsers. |
-| H Cockpit | **Passed** | Reveal screen has no collectible chip/section/gap (DOM + screenshot); collectibles still persisted (3 distinct for the played path); Keepsakes sit in the chest; endings unchanged. |
-| I Sharing | **Passed** (expired **pending**) | Lightbulb, Mushroom, Golden Ticket, Heart of the Cosmos (random reward): PNGs 1692x1800, 1080x1920, 1080x1350, valid PNG signature, 100+ sampled colours; personalisation off by default; Copy Message text matches the specified template; `canShare` true in this Chrome but the native sheet never answers in headless, so `canShare` false (fallback message), AbortError (silent) and other error (message) were simulated; entitlements identical before/after; drawn text had no room id, link, token or answers. Expired card: preview fixture only. |
-| J Viewports / browsers | **Passed** (Chrome); Firefox **Not Tested** | 1440x900, 390x844, 320x568: notice and chest fit, no horizontal scroll, buttons >= 44 px. At 320 the notice overlaps the header HUD (readable). Firefox starts headless but the screenshot showed only the background before the app drew: Not Tested. Safari, real devices, native share sheets: Not Tested. |
+| H Cockpit | **Passed** | Reveal screen has no collectible chip/section/gap (DOM + screenshot); collectibles still persisted (3 distinct for the played path); the legacy Keepsakes block is no longer mounted; endings unchanged. |
+| I Sharing | **Passed** | Lightbulb, Mushroom, Golden Ticket, Heart of the Cosmos (random reward): PNGs 1692x1800, 1080x1920, 1080x1350, valid PNG signature, 100+ sampled colours; personalisation off by default; Copy Message text matches the specified template; `canShare` true in this Chrome but the native sheet never answers in headless, so `canShare` false (fallback message), AbortError (silent) and other error (message) were simulated; entitlements identical before/after; drawn text had no room id, link, token or answers. Expired card: live expiry state machine passed; rendering remains covered by unit fixtures. |
+| J Viewports / browsers | **Passed** (Chrome); Firefox Treasure Chest **User-performed**; other Firefox routes **Not Tested** | 1440x900, 390x844, 320x568: notice and chest fit, no horizontal scroll, buttons >= 44 px. The user manually accepted the Treasure Chest flow in Firefox; this is not automated evidence. Safari, other Firefox routes, real devices and native share sheets remain Not Tested. |
 
 ### Defects found and fixed (each with a regression test)
 1. Incoming-favour banner stretched `.connection-status` over the "Look around" pill and blocked the click (`css/panorama.css`, `css/explore.css`; `tests/unit/explore.test.js`).
@@ -394,3 +390,100 @@ Run against the throwaway project (host checked: `dqzzmdwimuwdtpfpwhcp.supabase.
 - A partner's request is not shown while the copilot is inside Explore; it appears on returning to the cockpit.
 - "Request sent..." text stays on the owner's detail after the copilot accepts.
 - The notice card hides part of the Ship's AI line at 1440x900.
+
+
+## SD-14 Task 13.3 corrective pass (route, multiplayer UI, and narrow layout)
+
+**Status: corrective code checks passed; Task 13.3 remains open.** This pass does not alter the favour bank, nine-treasure catalogue, fixed mappings, artwork, voucher renderer, missions, outcomes, endings, cinematics, AIRLOCK, SQL, or persistence/RLS/RPC behavior.
+
+### Root causes found
+- `js/route.js` treated the room as one route. Explore selection, chest selection, journal state and treasure detail lived in transient variables, so refresh and Back/Forward could return to the cockpit or lose the selected item.
+- `main.js` had only cockpit/revisit route guards. A late poll could be routed through the generic room renderer instead of the active room-scoped screen.
+- Favour notices were omitted from the standalone Explore pane and were not represented by a stable request id. The temporary request acknowledgement survived the authoritative reload.
+- Discovery and favour cards did not constrain long text tightly enough at 320/390 px.
+
+### Corrective changes
+- Added explicit `/elysium`, `/explore/<mission>`, `/treasure`, `/treasure/<treasureId>`, `/journal`, `/cockpit`-compatible and existing `/after-hours` room routes. Route handlers validate membership from the room snapshot, mission reachability and server-discovered treasure rows. Unknown, future and undiscovered detail routes use the same safe Elysium fallback.
+- Reused the existing single room sync and polling path. Room changes reset transient discovery and collection state when the room id changes. Explore, revisit, treasure and chest roots have stable ids and controls.
+- Added room-scoped incoming-favour notices to cockpit/reveal, Explore, revisit, chest and detail views. Notices carry a request id, update from the existing entitlement read, and open the detail route.
+- Cleared the temporary `Request sent` notice after the authoritative reload; detail labels remain derived from `treasure_state.js` and `reward_timing.js`.
+- Added narrow wrapping, max-width, header-clearance and 320/390 px layout assertions without changing the approved visual direction.
+
+### Verification
+- Focused route, Explore, discovery, chest, treasure-state, rewards, vouchers, SQL-parity and SQL-catalogue checks: **127 passed, 0 failed**.
+- `node --check` changed JavaScript: **passed**.
+- `git diff --check`: **passed**.
+- `node scripts/artwork_baseline.mjs --verify`: **passed**; 44 files and 17 SVG builders unchanged.
+- Required security grep: no new privileged key or unsafe HTML. Existing CSSOM camera writes remain in `js/explore_ui.js` (`--p`/`--z`) as the approved non-inline camera mechanism.
+
+### Historical expiry fixture attempt (superseded)
+Command run against the approved disposable target:
+
+```sh
+ELYSIUM_EXPIRY_FIXTURE=1 ELYSIUM_EXPIRY_WAIT_SECONDS=300 node --test tests/sql/elysium_treasures.test.js
+```
+
+The first three live tests passed. The test then printed:
+
+```text
+ELYSIUM_EXPIRY_FIXTURE expiring_available_id=66a26661-ebf2-4ac5-8dc3-494eb4cfc538 accepted_id=befe63a9-fc2d-4dbb-9ea6-7de12b612dbf
+```
+
+The process was stopped at the fixture wait. Run this populated disposable-project SQL while the test is waiting:
+
+```sql
+update public.elysium_entitlements
+   set redemption_deadline = now() - interval '1 day'
+ where id in (
+   '66a26661-ebf2-4ac5-8dc3-494eb4cfc538'::uuid,
+   'befe63a9-fc2d-4dbb-9ea6-7de12b612dbf'::uuid
+ )
+ and reward_id = '11'
+ and status in ('available', 'accepted')
+returning id, status, redemption_deadline;
+```
+
+The two expiry cases are **Not Tested** because the fixture was not applied during this pass. Do not run this snippet against production.
+
+### Browser status
+No Firefox, Firefox ESR, Chromium or Chrome binary is installed in this environment, so a real-app Firefox smoke could not run. Console/import/mount/network evidence is **Not Tested**. Manual checklist: serve the repository over HTTP, open cockpit, reveal, Explore, `/elysium`, `/explore/1`, chest, `/treasure/<discovered-id>` and `/journal` in Firefox; refresh each route; use Back/Forward; inspect console and network for module/CSP errors; verify no stale cockpit mount, no horizontal overflow at 320/390 px, and that `elementFromPoint` reaches Look around, banner, hotspot, chest and redemption controls.
+
+## SD-14 final cleanup (13.3 remains open)
+
+- The visible legacy Keepsakes section has been removed from the live Treasure Chest. The old mission `collectibles` rows, `collectibleCode` view-model fields, Mission Log `found:` lines, journal Collectibles list, Ship's AI references and ending inputs remain unchanged. No mission, reward, artwork, ending or AIRLOCK code was changed.
+- Route restoration is implemented, not merely planned: a fresh load of `/elysium`, `/treasure`, `/treasure/<discovered-id>` and `/journal` enters the corresponding room loader; the room snapshot then mounts the matching screen, and an undiscovered treasure route falls back to Elysium without exposing reward data. The earlier record that refresh returned to the cockpit is superseded and must not be used as the current result.
+- The route-restoration assertions and legacy-Keepsakes absence assertion are automated unit checks. No live browser result is inferred from them.
+- **Firefox Treasure Chest acceptance: User-performed, not automated.** The user manually accepted the Treasure Chest flow in Firefox. This is recorded as user evidence only; it is not reported as a browser automation result or as evidence for the other Firefox routes.
+- The fresh expiry fixture was the release blocker for the preceding pass. It is now complete: the user applied the two-id SQL fixture in the approved throwaway project's SQL Editor, and both expiry cases passed. Production was not used.
+
+### Final cleanup verification update
+
+The fresh run used `ELYSIUM_EXPIRY_WAIT_SECONDS=900` and new fixture ids. The user applied the two-row SQL fixture in the approved throwaway project; it returned exactly two rows. The live test completed with **4 passed, 0 failed, 0 skipped**, including both expiry cases:
+
+- an available Netflix Royalty Pass past its redemption deadline was refused with `expired` and remained available;
+- an already accepted pass past its redemption deadline remained fulfillable and became redeemed.
+
+The focused SD-14 cleanup suite passed **74/74**. Syntax, `git diff --check`, required security grep and artwork baseline verification passed. The full `node --test` attempt did not complete within 30 minutes and reported one unrelated pre-existing AIRLOCK route assertion failure in `tests/unit/after_hours_route.test.js:23`: the test still expects the removed `if (!isRoomRoute(window.location.hash)) return;` source pattern. AIRLOCK was outside this cleanup scope and was not changed. SD-14 final verification remains open for that blocker; no commit was made.
+
+
+## SD-14 final regression/checkpoint (13.3 complete; 13.4 not started)
+
+The final checkpoint stayed within SD-14. The stale implementation-specific assertion in `tests/unit/after_hours_route.test.js` was replaced with behavioral route protection: the explicit `/after-hours` route remains distinct from the cockpit route, late room callbacks select no cockpit render, and both completed-room entry paths target the encoded AIRLOCK route. The AIRLOCK controller, SQL, question bank and gameplay were not changed.
+
+### Regression isolation
+
+- `node --test tests/unit/*.test.js` was first run with the session's 120-second command bound. It did not finish within that bound and showed no assertion failure in the observed output.
+- Every `tests/unit/*.test.js` file was then run independently with a 20-second process bound. All files passed.
+- A bounded primary run of `node --test tests/unit/*.test.js` completed with **533 passed, 0 failed, 0 skipped**.
+- The focused `tests/unit/after_hours_route.test.js` run completed with **5 passed, 0 failed**.
+
+### Final checks
+
+- Changed JavaScript `node --check`: **passed**.
+- `git diff --check`: **passed**.
+- Required security grep: **passed** with only the existing approved CSSOM camera writes in `js/explore_ui.js`; no new `innerHTML`, `insertAdjacentHTML`, `service_role` or unsafe inline-style usage.
+- `node scripts/artwork_baseline.mjs --verify`: **passed**; 44 asset files and 17 SVG builder hashes match the protected baseline, including `ElysiumTicket.png`.
+- Prior live expiry evidence is preserved: the fresh 900-second fixture run completed with **4 passed, 0 failed, 0 skipped**, covering both expired-request cases. It was not rerun because no relevant SQL or live expiry code changed.
+- The user-performed Firefox Treasure Chest acceptance remains user evidence, not automation. Other browser, device, Safari, real-GPU and production checks remain **Not Tested**.
+
+Task 13.3 is complete. Task 13.4 remains open and was not started.

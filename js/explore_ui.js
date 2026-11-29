@@ -83,6 +83,7 @@ export function buildExplore(doc, ctx) {
   on(scroll, 'pointercancel', endDrag);
 
   const bar = el('div', undefined, { class: 'explore-bar' });
+  if (ctx.favorNotice) bar.append(ctx.favorNotice);
   if (ctx.partnerNoticeText) bar.append(el('p', ctx.partnerNoticeText, { id: 'elysium-partner-notice', class: 'elysium-partner-notice', role: 'status' }));
   bar.append(el('p', ctx.line ? `Ship's AI: ${ctx.line.text}` : '', { id: 'explore-ai', class: 'explore-ai', role: 'status', 'aria-live': 'polite' }));
   if (ctx.nudge) bar.append(el('p', 'The ship has news. Return to the cockpit when you are ready.', { class: 'explore-nudge', role: 'status' }));
@@ -186,6 +187,13 @@ export function createExplore({ onChange, doc = globalThis.document, win = globa
       set(openExplore(state, phase));
       if (win?.requestAnimationFrame) win.requestAnimationFrame(() => doc.getElementById('explore-scroll')?.focus?.());
     },
+    /** Opens a route-owned pane without emitting while a screen is being mounted. */
+    openQuiet(phase, mission = 1) {
+      stopTimer(); stopLoop();
+      activeMission = mission;
+      cam = initialCamera(); target = initialCamera(); viewIndex = 0;
+      state = { ...state, open: true, openPhase: phase ?? null, line: null, centred: false };
+    },
     close() {
       stopTimer(); stopLoop();
       const was = state.open;
@@ -260,7 +268,7 @@ export function createExplore({ onChange, doc = globalThis.document, win = globa
         mission, open: state.open, seen: state.seen, found: state.found, line: state.line, nudge: needsNudge(state, phase), ...extra,
         views, viewIndex: Math.min(viewIndex, Math.max(0, views.length - 1)),
         cameraTarget: () => ({ ...target }),
-        onOpen: () => api.open(phase, mission), onClose: () => api.close(), onPick: (id) => api.pick(mission, id),
+        onOpen: extra.onOpen ?? (() => api.open(phase, mission)), onClose: extra.onClose ?? (() => api.close()), onPick: (id) => api.pick(mission, id),
         onLook: (dir) => api.look(dir), onView: (dir) => api.view(dir), onFocusSpot: (id) => api.focusSpot(mission, id),
         onDrag: (startP, dx, w, h) => api.drag(startP, dx, w, h), onDragEnd: () => api.dragEnd(),
       };

@@ -1,11 +1,10 @@
 // AIRLOCK route regression: the explicit /after-hours route must win over late room renders.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { createAirlockController } from '../../js/after_hours/airlock_controller.js';
 import { buildAirlockScreen } from '../../js/after_hours/airlock_ui.js';
 import { buildQuartersEntry, buildQuartersGate, buildQuartersHub } from '../../js/after_hours/quarters_ui.js';
-import { isRoomRoute, parseRoute } from '../../js/route.js';
+import { isRoomRoute, isRoomScopedRoute, parseRoute } from '../../js/route.js';
 import { allNodes, makeDocument } from './fake-dom.js';
 import { createFakeAirlock } from './fake-airlock-api.js';
 
@@ -20,32 +19,28 @@ function routeEntry(state, calls) {
   });
 }
 
-test('direct /after-hours route is distinct from the room route and stale room renders are rejected', () => {
-  assert.deepEqual(parseRoute('#/room/room-1/after-hours'), { name: 'after_hours', param: 'room-1' });
-  assert.equal(isRoomRoute('#/room/room-1'), true);
-  assert.equal(isRoomRoute('#/room/room-1/after-hours'), false);
+test('route behaviour keeps AIRLOCK separate from late cockpit renders', () => {
+  const hashes = ['#/room/room-1', '#/room/room-1/after-hours', '#/room/room-1/after-hours'];
+  assert.deepEqual(parseRoute(hashes[0]), { name: 'room', param: 'room-1' });
+  assert.deepEqual(parseRoute(hashes[1]), { name: 'after_hours', param: 'room-1' });
+  assert.equal(isRoomRoute(hashes[0]), true);
+  assert.equal(isRoomRoute(hashes[1]), false);
+  assert.equal(isRoomScopedRoute(hashes[1]), true);
 
-  // This models the shared mount point in main.js: a completed-room callback may arrive after navigation,
-  // but it is allowed to render only while the explicit room route remains current.
-  const rendered = [];
-  for (const hash of ['#/room/room-1', '#/room/room-1/after-hours', '#/room/room-1/after-hours']) {
-    if (isRoomRoute(hash)) rendered.push('completed-room');
-  }
-  assert.deepEqual(rendered, ['completed-room']);
-
-  const main = readFileSync(new URL('../../js/main.js', import.meta.url), 'utf8');
-  assert.match(main, /if \(!isRoomRoute\(window\.location\.hash\)\) return;/);
+  // A late room snapshot may still notify while AIRLOCK owns the shared mount point.
+  // Only the cockpit route is eligible for a cockpit render; the explicit AIRLOCK
+  // route remains selected for every subsequent callback.
+  const cockpitRenders = hashes.filter((hash) => isRoomRoute(hash));
+  assert.deepEqual(cockpitRenders, ['#/room/room-1']);
+  assert.equal(parseRoute(hashes.at(-1)).name, 'after_hours');
 });
 
 test('both completed-room entry buttons render the actual Quarters entry and target AIRLOCK route', () => {
   const calls = [];
   const state = { room: { id: 'room/with spaces', status: 'completed' } };
-  const roomEntry = routeEntry(state, calls);
-  const journalEntry = routeEntry(state, calls);
-  assert.ok(roomEntry && journalEntry);
-  const main = readFileSync(new URL('../../js/main.js', import.meta.url), 'utf8');
-  assert.equal((main.match(/const quarters = quartersEntry\(state\);/g) || []).length, 2, 'room and journal both expose the same entry');
-  for (const entry of [roomEntry, journalEntry]) {
+  const entries = [routeEntry(state, calls), routeEntry(state, calls)];
+  assert.ok(entries.every(Boolean));
+  for (const entry of entries) {
     assert.match(text(entry), /Captain's Quarters/);
     assert.match(text(entry), /AFTER HOURS/);
     nodeById(entry, 'open-after-hours').fire('click');

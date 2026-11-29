@@ -1,11 +1,16 @@
 /* SD-14 13.3 step 3: "Your Elysium Treasures" (js/elysium/chest_ui.js). Dark glass, gold and teal, same family as the chest and the
    discovery notice. Only transform and opacity animate. Touch targets are at least 44 px. No inline styles. */
 .treasure-collection { margin: 1rem 0; max-width: 60rem; }
+.treasure-collection, .treasure-detail, .treasure-confirm, .treasure-share, .treasure-banner, .treasure-incoming { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.treasure-actions > * { max-width: 100%; }
+
 .treasure-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
 .treasure-emblem { flex: none; width: 3.4rem; height: 3.4rem; padding: 0.5rem; border-radius: 0.9rem; border: 1px solid rgba(130, 210, 255, 0.45); background: linear-gradient(180deg, #343b66, #0c1030); box-shadow: 0 0 14px rgba(45, 226, 208, 0.2); }
 .treasure-emblem svg { width: 100%; height: 100%; }
-.treasure-title { margin: 0; }
-.treasure-progress { margin: 0.1rem 0 0; font-weight: 800; font-size: 1.2rem; color: #ffe9a8; letter-spacing: 0.04em; }
+.treasure-head-text { min-width: 0; }
+.treasure-title { margin: 0; overflow-wrap: anywhere; }
+.treasure-progress { margin: 0.1rem 0 0; font-weight: 800; font-size: 1.2rem; color: #ffe9a8; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+
 .treasure-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem; }
 .treasure-filter, .treasure-button, .treasures-entry {
   min-width: 44px; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid rgba(150, 220, 255, 0.6); border-radius: 999px;
@@ -50,7 +55,9 @@
 .treasure-confirm, .treasure-share, .treasure-incoming, .treasure-banner { padding: 0.8rem; border: 1px solid rgba(255, 226, 150, 0.7); border-radius: 0.9rem; background: rgba(14, 12, 42, 0.92); display: grid; gap: 0.4rem; }
 .treasure-incoming, .treasure-banner { margin: 0.5rem 0; }
 .treasure-incoming-text { margin: 0; font-weight: 700; color: #ffe9a8; }
-.treasure-banner p { margin: 0; }
+.treasure-banner { box-sizing: border-box; }
+.treasure-banner p { margin: 0; overflow-wrap: anywhere; }
+
 .treasure-error { margin: 0; padding: 0.5rem 0.7rem; border-radius: 0.6rem; border: 1px solid #ffb4a8; background: rgba(80, 20, 30, 0.7); color: #ffe3de; }
 .treasure-note { margin: 0; color: #a9f5ea; }
 .treasure-field, .treasure-check { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }

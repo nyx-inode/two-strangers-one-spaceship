@@ -143,7 +143,7 @@ test('demo store: nine known codes only, no duplicates, fill and reset for revie
   demo.resetDemo();
   assert.deepEqual(demo.demoFound(), []);
 });
-test('CSS: lid hinge, 0.8 to 1.2 s open, reduced motion, only transform and opacity animate; the chest holds the Keepsakes and there is no Keepsakes tab', () => {
+test('CSS: lid hinge, 0.8 to 1.2 s open, reduced motion, only transform and opacity animate; the legacy Keepsakes block is not mounted', () => {
   const css = read('css/treasure_chest.css');
   assert.match(css, /@keyframes chest-lid-open \{ from \{ transform: rotateX\(0deg\); \} to \{ transform: rotateX\(-108deg\); \} \}/);
   assert.match(css, /\.chest-stage\[data-phase="opening"\] \.chest-lid \{ animation: chest-lid-open 1s /);
@@ -152,15 +152,13 @@ test('CSS: lid hinge, 0.8 to 1.2 s open, reduced motion, only transform and opac
   for (const frames of css.match(/@keyframes [\w-]+ \{[^@]*?\} \}/g) ?? []) assert.doesNotMatch(frames, /(width|height|top|left|margin|filter)\s*:/);
   assert.ok(read('index.html').includes('css/treasure_chest.css'));
   const main = read('js/main.js');
-  // 13.3 step 3: the chest tab is the server-backed collection; the keepsakes (inventory) still go into it.
-  assert.match(main, /const keepsakes = inventoryView\(state\);[\s\S]*buildKeepsakes\(document, keepsakes\)[\s\S]*buildCollection\(document, collection\.view\(\), collectionHandlers\(\), \{[^}]*after \}\)/, 'the chest receives the keepsakes (inventory)');
+  assert.doesNotMatch(main, /buildKeepsakes|chest-keepsakes|inventoryView/);
   assert.doesNotMatch(main, /inventoryPanel/, 'the separate Keepsakes panel is gone');
   assert.match(main, /\['missions', 'Mission Log'\], \['chest', 'Treasure Chest'\]\]/, 'two Ships Log tabs, no Keepsakes tab');
   assert.doesNotMatch(main, /'keepsakes', 'Keepsakes'/, 'no Keepsakes tab');
   assert.match(main, /collection\?\.reset\(\)/, 'leaving the log resets the collection view (was chest.reset)');
-  const chestUi = read('js/treasure_chest_ui.js');
-  assert.match(chestUi, /buildKeepsakes/, 'the chest renders a Keepsakes section');
-  assert.match(chestUi, /chest-keepsakes/);
+  const chestUi = read('js/elysium/chest_ui.js');
+  assert.doesNotMatch(chestUi, /buildKeepsakes|chest-keepsakes|\bafter\s*:/);
   assert.match(read('docs/TREASURE_SPRITE_MANIFEST.md'), /whispering_seed[\s\S]*heart_of_the_cosmos[\s\S]*cap_mushroom[\s\S]*fake_core/);
 });
 test('13.3 live regression: local finds do not follow a player into a different room', async () => {

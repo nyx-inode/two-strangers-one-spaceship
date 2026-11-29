@@ -27,7 +27,10 @@
 /* 13.3 live fix: while the incoming-favour banner is in the header, the pill sits below it instead of under it. */
 @media (min-width: 601px) { .glass-panel:has(> .treasure-banner) .explore-launch { top: calc(max(env(safe-area-inset-top), 0.4rem) + 7rem); } }
 /* SD-11 11.6: on narrow screens the header wraps to three lines and the pill sat under the Ships Log button; it now has its own row. */
-@media (max-width: 600px) { .explore-launch { top: 8.4rem; } }
+@media (max-width: 600px) {
+  .explore-launch { top: 8.4rem; }
+  .glass-panel:has(> .treasure-banner) .explore-launch { top: 11rem; }
+}
 .explore-launch:hover { background: rgba(140, 170, 240, 0.3); }
 .explore-launch:focus-visible, .explore-return:focus-visible, .explore-nav:focus-visible, .explore-spot:focus-visible, .explore-scroll:focus-visible { outline: 3px solid #2de2d0; outline-offset: 3px; }
 /* While open: the pane covers the whole stage; the cockpit window beneath is switched off so its animations and spore canvas stop
