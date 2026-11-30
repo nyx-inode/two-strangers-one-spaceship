@@ -32,6 +32,13 @@ export const endings = ENDINGS;
 
 const ENDING_INDEX = new Map(ENDINGS.map((ending) => [ending.code, ending]));
 
+export const SPECIAL_COLLECTIBLE_CODES = Object.freeze(['emergency_chocolate', 'golden_ticket']);
+export const ENDING_RULES = Object.freeze({
+  harmonyMinimum: 3,
+  specialMomentsMinimum: 2,
+  chaosMinimum: 3,
+});
+
 function listFrom(input, property) {
   if (Array.isArray(input)) return input;
   return Array.isArray(input?.[property]) ? input[property] : [];
@@ -48,21 +55,27 @@ function codeOf(collectible) {
 }
 
 /**
- * Mirrors compute_ending exactly: harmony wins ties, then special collectibles,
- * then chaos, then the fallback. Inputs are plain saved mission/collectible data.
+ * Pure balance inputs shared by the JS ending function and the SQL contract.
+ * A special collectible is a mission moment, so repeated chocolate or ticket
+ * outcomes count separately even though the inventory stores each code once.
  */
-export function computeEnding(input = {}) {
-  const missions = listFrom(input, 'missions').filter((mission) => mission?.revealed !== false);
-  const collectibles = listFrom(input, 'collectibles');
+export function endingScore(input = {}) {
+  const missions = listFrom(input, 'missions').filter((mission) => mission?.revealed === true);
   const harmony = missions.filter((mission) => categoryOf(mission) === 'harmony').length;
   const chaos = missions.filter((mission) => categoryOf(mission) === 'chaos').length;
-  const special = collectibles.filter((collectible) =>
-    ['emergency_chocolate', 'golden_ticket'].includes(codeOf(collectible)),
-  ).length;
+  const specialMoments = missions.filter((mission) => SPECIAL_COLLECTIBLE_CODES.includes(codeOf(mission))).length;
+  return Object.freeze({ harmony, specialMoments, chaos });
+}
 
-  if (harmony >= 3) return 'starlight_synchrony';
-  if (special >= 2) return 'glorious_detour';
-  if (chaos >= 3) return 'beautifully_unqualified';
+/**
+ * Mirrors compute_ending exactly. Precedence is harmony, then special
+ * collectible moments, then chaos, then the fallback.
+ */
+export function computeEnding(input = {}) {
+  const { harmony, specialMoments, chaos } = endingScore(input);
+  if (harmony >= ENDING_RULES.harmonyMinimum) return 'starlight_synchrony';
+  if (specialMoments >= ENDING_RULES.specialMomentsMinimum) return 'glorious_detour';
+  if (chaos >= ENDING_RULES.chaosMinimum) return 'beautifully_unqualified';
   return 'questionable_success';
 }
 

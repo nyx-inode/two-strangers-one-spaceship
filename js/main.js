@@ -85,12 +85,15 @@ import {
 } from './route.js';
 import { isPreviewAllowed } from './after_hours/preview_gate.js';
 import { isTreasurePreviewAllowed, TREASURE_HASH } from './vouchers/preview_gate.js';
+import { ENDING_PREVIEW_HASH, isEndingPreviewAllowed } from './ending_preview_gate.js';
 
 const app = document.getElementById('app');
 // Checked once at startup: local development host AND ?preview=airlock. When false the AIRLOCK preview route does not exist and its module is never fetched.
 const AIRLOCK_PREVIEW = isPreviewAllowed({ hostname: window.location.hostname, search: window.location.search });
 // SD-14 Phase 2: same rule for the treasure voucher preview (local host AND ?preview=treasure).
 const TREASURE_PREVIEW = isTreasurePreviewAllowed({ hostname: window.location.hostname, search: window.location.search });
+// Ending balance preview: local host AND ?preview=endings. It never creates a session or reads a room.
+const ENDING_PREVIEW = isEndingPreviewAllowed({ hostname: window.location.hostname, search: window.location.search });
 const sceneRoot = document.getElementById('scene-root');
 let sceneEnvironment;
 let paletteMission = null;
@@ -1184,6 +1187,11 @@ function render() {
     // Development only: voucher renderer preview, no room, no server.
     import('./vouchers/preview_ui.js').then((module) => {
       if (window.location.hash === TREASURE_HASH) module.mountVoucherPreview(app);
+    });
+  } else if (ENDING_PREVIEW && window.location.hash === ENDING_PREVIEW_HASH) {
+    // Development only: ending balance preview, no room, no server.
+    import('./ending_preview_ui.js').then((module) => {
+      if (window.location.hash === ENDING_PREVIEW_HASH) module.mountEndingPreview(app);
     });
   } else {
     forgetInvite();

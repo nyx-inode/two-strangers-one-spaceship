@@ -18,10 +18,14 @@ begin
     from public.missions
    where room_id = p_room_id and revealed;
 
+-- Special collectible moments are counted from revealed mission outcomes rather
+-- than the distinct inventory rows. The inventory has one row per code, so this
+-- keeps two separate chocolate/ticket outcomes meaningful without changing the
+-- six-item inventory or any already-completed room.
   select count(*) into v_special
-    from public.collectibles
-   where room_id = p_room_id
-     and code in ('emergency_chocolate', 'golden_ticket');
+    from public.missions
+   where room_id = p_room_id and revealed
+     and collectible_code in ('emergency_chocolate', 'golden_ticket');
 
   if v_harmony >= 3 then
     return 'starlight_synchrony';

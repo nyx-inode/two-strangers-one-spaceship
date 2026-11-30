@@ -1,0 +1,22 @@
+/* Local-only ending balance preview. Presentation changes use classes, opacity and transform only. */
+.ending-preview { max-width: 76rem; margin: 0 auto; padding: 2rem 1rem 4rem; color: #f2f8ff; }
+.ending-preview h1, .ending-preview h2, .ending-preview h3 { color: #fff; }
+.ending-preview h1 { margin: 0 0 0.75rem; }
+.ending-preview-notice, .ending-preview-pattern { color: #a8f7ec; }
+.ending-preview-intro, .ending-preview-help { max-width: 58rem; line-height: 1.55; }
+.ending-preview-video { display: block; width: min(100%, 60rem); aspect-ratio: 16 / 9; margin: 1.25rem auto; background: #070b16; border: 1px solid rgba(168, 247, 236, 0.4); border-radius: 0.75rem; }
+.ending-preview-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 1rem; }
+.ending-preview-card { display: grid; gap: 0.65rem; padding: 1rem; background: rgba(10, 17, 39, 0.82); border: 1px solid rgba(168, 247, 236, 0.22); border-radius: 0.75rem; }
+.ending-preview-card h2, .ending-preview-card h3, .ending-preview-card p { margin: 0; }
+.ending-preview-destination, .ending-preview-categories, .ending-preview-asset { color: #a8f7ec; font-size: 0.9rem; }
+.ending-preview-asset { overflow-wrap: anywhere; }
+.ending-preview-answers { margin: 0; padding-left: 1.35rem; display: grid; gap: 0.65rem; line-height: 1.4; }
+.ending-preview-outcome { color: #c9d4ee; font-size: 0.88rem; }
+.ending-preview-play { min-height: 48px; justify-self: start; }
+@media (max-width: 560px) {
+  .ending-preview { padding-inline: 0.75rem; }
+  .ending-preview-answers { padding-left: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ending-preview-card { transition: none; }
+}

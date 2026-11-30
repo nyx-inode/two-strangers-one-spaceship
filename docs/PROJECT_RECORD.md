@@ -6,6 +6,7 @@
 - [Decision index](#decision-index)
 - [Verified and unverified functionality](#verified-and-unverified-functionality)
 - [Latest recorded test results](#latest-recorded-test-results)
+- [Ending balance task (separate from SD-14)](#ending-balance-task-separate-from-sd-14)
 - [Credit status](#credit-status)
 - [Credit cap clarification (SD-06, SD-07, SD-08)](#credit-cap-clarification-sd-06-sd-07-sd-08)
 - [Known issues and technical debt](#known-issues-and-technical-debt)
@@ -16,7 +17,7 @@
 - Chronological entries (history, unchanged): Milestone 1 checkpoint, SD-02, SD-03, Milestone 2, Milestone 3, SD-04, Milestone 4 (tasks 4.0-4.15), SD-05, SD-06, SD-06 Phases A-B, SD-07, SD-08, SD-09, SD-10, SD-11
 
 ## Current status summary
-Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass automated tests. SD-14 treasure rewards, Treasure Chest collection sharing and the read-only public snapshot surface are complete and closed. SQL/07 is applied and verified on the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production remains pending. The accepted prior regression and user-performed browser evidence are recorded below. Ending gameplay balance verification is deferred. Specs: [requirements](../.kiro/specs/two-strangers-one-spaceship/requirements.md), [design](../.kiro/specs/two-strangers-one-spaceship/design.md), [tasks](../.kiro/specs/two-strangers-one-spaceship/tasks.md). Rules: `.kiro/steering/`. Setup and tests: [SETUP](SETUP.md), [TESTING](TESTING.md).
+Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass automated tests. SD-14 treasure rewards, Treasure Chest collection sharing and the read-only public snapshot surface are complete and closed. SQL/07 is applied and verified on the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production remains pending. The accepted prior regression and user-performed browser evidence are recorded below. Ending balance is implemented and exhaustively simulated; live SQL application and browser playback remain Not Tested. Specs: [requirements](../.kiro/specs/two-strangers-one-spaceship/requirements.md), [design](../.kiro/specs/two-strangers-one-spaceship/design.md), [tasks](../.kiro/specs/two-strangers-one-spaceship/tasks.md). Rules: `.kiro/steering/`. Setup and tests: [SETUP](SETUP.md), [TESTING](TESTING.md).
 
 ### Milestone table
 | Milestone | Status | Evidence |
@@ -62,6 +63,28 @@ Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass
 ### Latest recorded test results
 Full `node --test` (Phase B step 4): 100 tests, 99 pass, 0 fail, 1 skipped (SQL suite credential guard). `node --check` passed on changed JS. These are the figures last recorded; they were not rerun for this documentation change.
 
+### Ending balance task (separate from SD-14)
+
+**Status:** Implemented in the working tree; no commit, merge, push or deploy. Existing ending IDs, titles, narratives, destinations, completed-room codes and precedence are preserved.
+
+**Before:** `harmony >= 3` → `starlight_synchrony`; otherwise two distinct inventory codes among `emergency_chocolate` and `golden_ticket` → `glorious_detour`; otherwise `chaos >= 3` → `beautifully_unqualified`; otherwise `questionable_success`.
+
+**Revised:** the thresholds and precedence are unchanged. The Golden route now counts **special collectible moments** in revealed mission rows, so two separate chocolate/ticket outcomes qualify even when the inventory has one distinct code because inventory rows are unique. `sql/04_compute_ending.sql` and `js/content/endings.js` use the same metric. `sql/03_rpc.sql` already calls `compute_ending` and needed no edit. The SQL file has not been applied automatically; a live database remains on the old rule until the user applies it.
+
+**Simulation:** exhaustive `16^5 = 1,048,576` valid histories, uniform independent Captain/Co-Pilot choice pairs, all five mission outcome rows revealed. Before: Starlight 60,264 (5.747%), Golden 357,662 (34.109%), Unqualified 49,212 (4.693%), Questionable 581,438 (55.450%). Revised: Starlight 60,264 (5.747%), Golden 576,634 (54.992%), Unqualified 39,648 (3.781%), Questionable 372,030 (35.480%). The simulation is `tests/unit/ending-simulation.test.js`.
+
+**Verified complementary examples:** choices are Captain/Co-Pilot option numbers, 1-based, and differ on every mission.
+- Starlight Synchrony: `2/4, 1/4, 1/2, 1/2, 1/2`; categories `harmony, harmony, blunder, harmony, chaos`.
+- Glorious Detour: `1/2, 1/2, 1/2, 1/2, 1/2`; categories `standoff, mischief, blunder, harmony, chaos`; two special moments.
+- Beautifully Unqualified: `3/4, 2/4, 1/2, 1/2, 1/2`; categories `chaos, chaos, blunder, harmony, chaos`.
+- Questionable Success: `1/2, 1/4, 1/2, 1/2, 1/2`; categories `standoff, harmony, blunder, harmony, chaos`.
+
+**Animation mappings:** `starlight_synchrony` → `assets/Ending Animations/Starlight Synchrony.mp4` → `ending_starlight_synchrony.webp`; `glorious_detour` → `Glorious Detour.mp4` → `ending_glorious_detour.webp`; `beautifully_unqualified` → `Beautifully Unqualified.mp4` → `ending_beautifully_unqualified.webp`; `questionable_success` → `Questionable Success.mp4` → `ending_questionable_success.webp`. Manifest and file-existence tests cover all four.
+
+**Verification:** focused ending/preview/simulation/mission/manifest run: 37 passed; `node --check` and `git diff --check` passed; artwork baseline tests passed (17); required security grep found only existing comments and `explore_ui.js` CSS-variable `style.setProperty` lines, with no new violations.
+
+**Preview:** localhost only at `/?preview=endings#/preview/endings`, gated by hostname and query parameter. It uses production ending copy and manifest mappings, provides play/replay buttons, and performs no room or database writes. Browser playback, live SQL parity and real-device checks are **Not Tested**.
+
 ### Credit status
 - Planning tolerance: about 350 credits (SD-08), not a strict hard cap. Remaining to tolerance: 168.12 (Estimate/Allowance, 350.00 - 181.88; not Actual).
 - Actual readings recorded: 1.00, 71.20, 74.84, 78.23, 111.87 and 181.88 (the last is user-supplied, SD-07).
@@ -80,7 +103,7 @@ Full `node --test` (Phase B step 4): 100 tests, 99 pass, 0 fail, 1 skipped (SQL 
 - Presence ("partner offline after 30 s") is evaluated only when a render happens.
 - `mount()` matches id-less siblings by position, which may rewrite text rather than move nodes.
 - Invite regeneration and refresh behaviour are untested live.
-- No test compares SQL `compute_ending` with JS `computeEnding`. `tests/unit/outcomes.test.js` compares the JS outcome table with `sql/seed_outcomes.sql`; `tests/unit/endings.test.js` tests the JS function only.
+- No live SQL-versus-JS execution test compares `compute_ending` with `computeEnding`; focused static parity and example tests cover the revised contract. `tests/unit/outcomes.test.js` compares the JS outcome table with `sql/seed_outcomes.sql`.
 - `docs/TESTING.md` speaks of a generic throwaway project, while `tests/sql/basic.test.js` hard-codes one approved hosted hostname plus local hosts. Which project that is has not been confirmed in this record.
 - Older entries mention trailing whitespace; the markdown hard-break spaces were removed from this file.
 
@@ -2418,5 +2441,5 @@ Browser verification is **Not Tested** by automated smoke in this pass because n
 - `sql/07_elysium_public_snapshots.sql` is applied and verified on the approved throwaway target `https://dqzzmdwimuwdtpfpwhcp.supabase.co`. Production application remains pending. No production mutation, push or deployment was performed.
 - The user-performed final Treasure Chest and collection-sharing browser verification is accepted as manual user evidence, not automation. The previously recorded real Chrome two-profile application run and its A–J checks are accepted prior evidence. The browser evidence covers the approved individual-voucher sharing and collection flows; no broader browser result is inferred.
 - Accepted prior verification was reused without rerunning expensive tests: the `d014fb8` baseline recorded 533 unit tests passed, the focused SD-14 boundary run recorded 194/194, the four live Elysium SQL expiry tests passed, and the focused SQL/07/unit run recorded 11 passed. These results remain evidence, not a new test execution in this closure pass.
-- Ending gameplay balance verification is deferred. Production checks, other browser/device coverage, and any checks not explicitly recorded above remain pending or Not Tested.
+- Ending balance is implemented and exhaustively simulated; live SQL application and browser playback remain Not Tested. Production checks, other browser/device coverage, and any checks not explicitly recorded above remain pending or Not Tested.
 - The SD-14 implementation and documentation changes are limited to the approved Treasure Chest, collection-sharing and public snapshot scope. Credentials, AIRLOCK gameplay and unrelated files are excluded from this closure commit.
