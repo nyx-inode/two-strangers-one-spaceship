@@ -8657,27 +8657,24 @@ Topic: `spi.how-vocal` · Family: `preferences` · Format: `choice`
 - D) Louder or quieter depending on where we are
 
 ### spi-034
-Topic: `spi.first-noticed` · Family: `attraction` · Format: `choice`
+Topic: `spi.unplanned-first-night` · Family: `attraction` · Format: `nhie` · fixed order
 
-**Question:** What do I notice first about someone I am attracted to?
+**Question:** Never Have I Ever: ended a first date in bed after fully intending to go home alone.
 
-- A) Their smile
-- B) Their hands and forearms
-- C) The way they look at me
-- D) The way they carry themselves
-- E) Their sense of humour
+- A) I have.
+- B) I haven't.
 
-*Conversation starter:* What did you notice first about me?
+*Conversation starter:* What changed your mind?
 
 ### spi-035
 Topic: `spi.wanting-more` · Family: `attraction` · Format: `choice`
 
-**Question:** What makes me want someone more once I already know them well?
+**Question:** What makes me want someone the instant I see it?
 
-- A) Watching them be excellent at something
-- B) Seeing them off guard and unselfconscious
-- C) Seeing them be generous with a stranger
-- D) Hearing them talk about something they love
+- A) Catching them watching me when they thought I had not noticed
+- B) Skin where it is usually covered: a collarbone, a wrist, the back of a knee
+- C) Seeing them flushed, warm and slightly undone
+- D) A low laugh and a look that lasts too long
 
 ### spi-036
 Topic: `spi.private-signal` · Family: `initiation` · Format: `scenario`
@@ -8699,12 +8696,12 @@ A private signal that means tonight: a lingering look, a hand placed low on the 
 ### spi-037
 Topic: `spi.not-tonight` · Family: `initiation` · Format: `choice`
 
-**Question:** When my partner says not tonight, what do I want to happen next?
+**Question:** When my partner says not tonight, which reply would feel most respectful to me?
 
-- A) Agreeing a time for another night
-- B) A joke, then we move on
-- C) Nothing said, and I try again in my own time
-- D) A short talk about what is going on
+- A) A warm thanks for being honest with me
+- B) A playful joke that lets us both laugh it off
+- C) A cuddle with no plans attached
+- D) A kiss that says it is completely fine
 
 ### spi-038
 Topic: `spi.day-of-waiting` · Family: `anticipation` · Format: `scenario`
@@ -8723,24 +8720,24 @@ You agree over breakfast that nothing happens until the evening. All day the pla
 *Conversation starter:* What time would you crack?
 
 ### spi-039
-Topic: `spi.planned-or-spontaneous` · Family: `anticipation` · Format: `choice`
+Topic: `spi.kiss-that-leads` · Family: `anticipation` · Format: `hold_breath` · Timer: 15s
 
-**Question:** How far ahead do I like sex to be planned?
+**Question:** Which kiss would get me undressed fastest?
 
-- A) A day or more, so I can look forward to it
-- B) A few hours, enough to build anticipation
-- C) Barely at all, I prefer it spontaneous
-- D) One planned night a week and spontaneous otherwise
+- A) Slow, in a doorway, with a hand in my hair
+- B) Urgent, against a wall
+- C) Long and unhurried, in the dark
+- D) Stolen mid-sentence, without warning
 
 ### spi-040
 Topic: `spi.after-interruption` · Family: `anticipation` · Format: `choice`
 
-**Question:** After an interruption, how quickly can I get back into the mood?
+**Question:** After an interruption, what gets me straight back in the mood?
 
-- A) Straight away, picking up where we stopped
-- B) After a few minutes and a reset
-- C) Only by starting again from the beginning
-- D) Not tonight, the moment is gone
+- A) A hand returning exactly where it stopped
+- B) A whispered promise of what happens next
+- C) Starting again from the first touch, slower than before
+- D) A dare to be back where we were within a minute
 
 ### spi-041
 Topic: `spi.fantasy-staged` · Family: `fantasy-vs-reality` · Format: `scenario`
@@ -8785,54 +8782,48 @@ Two adults in the same line of work, up for the same contract, neither willing t
 - E) Definitely not my thing.
 
 ### spi-044
-Topic: `spi.stranded-strangers` · Family: `roleplay` · Format: `scenario`
+Topic: `spi.warm-bunk` · Family: `roleplay` · Format: `choice`
 
-**Stranded Strangers**
+**Question:** Aboard the ship, with one bunk shared across opposite shifts, what would I do on climbing into sheets still warm from my partner?
 
-You play two strangers stranded by a cancelled flight in a city neither of you knows. New names, new jobs, a long wait in the terminal, and a shared taxi that ends up outside one hotel.
-
-**Question:** Who would I want to be in the terminal?
-
-- A) The confident traveller who makes the first move
-- B) The reserved one who takes a while to warm up
-- C) The local who knows the city and takes charge
-- D) The one who is off the clock and a little reckless
-
-*Conversation starter:* Give me your character's name and job.
+- A) Breathe it in and take my time settling
+- B) Leave a note on the pillow for the end of their shift
+- C) Set an alarm to wake at the exact moment they climb in
+- D) Stay awake so I am there when they come off shift
 
 ### spi-045
 Topic: `spi.first-night-replay` · Family: `roleplay` · Format: `scenario`
 
 **First Night, Replayed**
 
-Re-enact the night you first slept together, or invent one that never happened: the same nervous start, the lines you rehearsed, and the moment someone finally says yes. You already know how it ends, which changes what you do with the beginning.
+Play out a first night with someone, either one that really happened or one you have only imagined: the nerves, the lines you rehearsed, the moment someone finally says yes. Everyone knows how it ends, which changes what you do with the beginning.
 
-**Question:** Which version of a first night would I want to replay?
+**Question:** Which first night would I most want to play out?
 
-- A) The way it really happened, mistakes included
-- B) The way I wish it had gone
-- C) A completely invented one, with new names
+- A) One I really had, mistakes included
+- B) The way I wish one of mine had gone
+- C) An invented one, with new names
 - D) I would rather not replay one
 
 ### spi-046
 Topic: `spi.where-we-talk` · Family: `communication` · Format: `choice`
 
-**Question:** Where do I find it easiest to talk honestly about sex?
+**Question:** Where would I finally say what I really want in bed?
 
-- A) Lying in bed in the dark
-- B) Side by side, in a car or on a walk
-- C) Over text, where I can choose my words
-- D) Across a table, over a meal
+- A) Whispered into the dark, in the middle of being touched
+- B) In a message sent while we are apart
+- C) On a note left where only they would find it
+- D) Out loud over dinner, holding eye contact
 
 ### spi-047
 Topic: `spi.feedback-style` · Family: `communication` · Format: `choice`
 
-**Question:** What kind of feedback about sex do I like best from a partner?
+**Question:** Which kind of feedback in bed would turn me on most?
 
-- A) A specific thing they loved
-- B) A specific thing they would like more of
-- C) A question about what I want next time
-- D) Nothing in words, just their reaction
+- A) A detailed account of what they loved, right afterwards
+- B) A low request for more of one particular thing
+- C) Being told, in the moment, exactly what to do next
+- D) No words at all, only how their body answers
 
 ### spi-048
 Topic: `spi.said-it-by-text` · Family: `communication` · Format: `nhie` · fixed order
@@ -8929,12 +8920,12 @@ Each of you states three things: two that have happened and one that never has, 
 ### spi-055
 Topic: `spi.sign-they-want-me` · Family: `chemistry` · Format: `hold_breath` · Timer: 15s
 
-**Question:** Which sign tells me someone wants to sleep with me?
+**Question:** Which move from someone would get a yes out of me tonight?
 
-- A) Eye contact that drops to my mouth
-- B) A touch that lingers
-- C) Questions that turn personal
-- D) An excuse to stay when the evening should be ending
+- A) A fingertip along my jaw before a word is said
+- B) Their mouth at my ear, low, saying what they have in mind
+- C) A hand at the small of my back, steering me out of the room
+- D) The words come with me, and nothing else
 
 ### spi-056
 Topic: `spi.where-the-charge-peaks` · Family: `chemistry` · Format: `choice`
@@ -8969,32 +8960,30 @@ Topic: `spi.overstated-experience` · Family: `experiences` · Format: `nhie` ·
 ### spi-059
 Topic: `spi.most-memorable-night` · Family: `experiences` · Format: `choice`
 
-**Question:** What set my most memorable night apart?
+**Question:** What made my most memorable night impossible to forget?
 
-- A) A setting I never expected
-- B) The amount of time we took
-- C) Someone I had wanted for a long time
-- D) Something I had never tried before
+- A) Being wanted so badly that nothing else existed
+- B) Saying yes to something I had never said yes to
+- C) Someone I had wanted for years finally happening
+- D) Hours that vanished until the sun came up
 
 ### spi-060
 Topic: `spi.breaking-a-routine` · Family: `novelty` · Format: `choice`
 
-**Question:** When a routine in bed needs breaking, how do I want it done?
+**Question:** Which routine in bed would I secretly love to see broken?
 
-- A) A direct suggestion from my partner
-- B) A change my partner makes without announcing it
-- C) A new place or setting
-- D) A planned experiment with an idea we agree on
+- A) Who always makes the first move
+- B) The same few positions in the same order
+- C) Always the same room
+- D) Stopping the moment one of us finishes
 
 ### spi-061
-Topic: `spi.only-fine-second-go` · Family: `novelty` · Format: `choice`
+Topic: `spi.dream-recreated` · Family: `novelty` · Format: `nhie` · fixed order
 
-**Question:** If something new turns out to be only fine, what do I do next?
+**Question:** Never Have I Ever: woken from a sex dream so vivid that I tried to recreate it.
 
-- A) Try it again before deciding
-- B) Drop it and move on
-- C) Change one detail and give it another go
-- D) Talk through what was missing
+- A) I have.
+- B) I haven't.
 
 ### spi-062
 Topic: `spi.avoided-position` · Family: `confidence` · Format: `nhie` · fixed order
@@ -9009,14 +8998,14 @@ Topic: `spi.after-a-long-gap` · Family: `confidence` · Format: `scenario`
 
 **After a Long Gap**
 
-A long gap since the last time, after a break-up, a demanding year or a relationship that went quiet. The first night back brings its own nerves about what has changed, what to say and who goes first.
+Imagine a long gap since the last time: months, maybe years, with the wanting building the whole way. Now the door is closed, the nerves and the hunger arrive together, and someone has to be first to touch.
 
-**Question:** After a long gap, how would I handle the first time?
+**Question:** After a long gap, what would I do first?
 
-- A) Saying I am out of practice and laughing about it
-- B) Taking the lead to settle my own nerves
-- C) Asking my partner to lead
-- D) Keeping it simple and unambitious
+- A) Say out loud how long I have been wanting this
+- B) Take the lead and stop thinking
+- C) Hand over control and let myself be taken
+- D) Start slowly, then lose all patience
 
 ### spi-064
 Topic: `spi.matters-less-now` · Family: `change-over-time` · Format: `choice`
@@ -9044,14 +9033,14 @@ Topic: `spi.ordinary-sight` · Family: `turn-ons` · Format: `scenario`
 
 **An Ordinary Sight**
 
-Nothing sexual is happening: a partner in the middle of a job, a drive or a chore, hands busy and attention somewhere else. And yet the thought arrives, unasked and entirely inconvenient.
+Nothing sexual is happening. Someone is driving, cooking or lifting something heavy, hands busy, attention elsewhere and entirely unaware of the effect they are having. And yet the thought arrives, unasked and entirely inconvenient.
 
-**Question:** Which ordinary sight is most likely to turn me on?
+**Question:** Which ordinary sight makes me want to drag someone to bed?
 
-- A) Someone completely absorbed in their work
-- B) A partner getting dressed or undressed
-- C) Someone driving with total confidence
-- D) A partner lifting or fixing something
+- A) Sleeves pushed up and forearms working
+- B) Wet hair, bare shoulders and a towel
+- C) Hands steady on a steering wheel, in no hurry
+- D) Someone bending down to pick something up
 
 ### spi-067
 Topic: `spi.sound-that-works` · Family: `turn-ons` · Format: `choice`
@@ -9064,24 +9053,24 @@ Topic: `spi.sound-that-works` · Family: `turn-ons` · Format: `choice`
 - D) A laugh in the middle of everything
 
 ### spi-068
-Topic: `spi.appetite-gap` · Family: `compatibility` · Format: `choice`
+Topic: `spi.admission-that-lands` · Family: `compatibility` · Format: `choice`
 
-**Question:** When one of us wants sex more often, how do I want it handled?
+**Question:** Which admission from my partner would turn me on most?
 
-- A) A rhythm we agree and plan around
-- B) A rule that whoever wants more starts things, and the other can say not tonight
-- C) Solo time for the one who wants more, on the nights we do not match
-- D) A trade, my preference one night and my partner's the next
+- A) That there is a fantasy they have never told anyone
+- B) That they think about me when they are alone
+- C) That they have been planning something for weeks
+- D) That there is one thing they are desperate for me to try
 
 ### spi-069
 Topic: `spi.comparing-lists` · Family: `compatibility` · Format: `choice`
 
-**Question:** How would I want to compare sexual interests with a partner?
+**Question:** If my partner and I each filled in a yes, no, maybe list, which section would I fill in first?
 
-- A) A shared list we each tick in private
-- B) A game where we only learn the matches
-- C) A conversation, one topic at a time
-- D) Letting it come up on its own
+- A) The yes column, starting with the boldest thing
+- B) The maybe column, where the interesting ones hide
+- C) The no column, to get the limits out of the way
+- D) A fourth column for things I have never dared to say
 
 ### spi-070
 Topic: `spi.solo-versus-partnered` · Family: `masturbation` · Format: `choice`
@@ -9152,21 +9141,21 @@ A bed offers one height and one surface. A chair, a desk or the edge of a sofa b
 - C) The edge of the sofa
 - D) The floor, with cushions
 
-*Conversation starter:* Which one have we already tried?
+*Conversation starter:* Which one would you pick for us first?
 
 ### spi-075
 Topic: `spi.choosing-a-toy` · Family: `sex-toys` · Format: `scenario`
 
-**Choosing a Toy**
+**The Toy Pick**
 
-Browsing together, online or in a shop, with a basket that fills up as you each point at something. The choosing can be as much of the evening as the using, and it shows what each of you has been quietly curious about.
+Forget who holds it and think only about the object. One kind teases quietly for an hour. Another takes over the whole evening within minutes. A third is built for two. The one you reach for first says plenty.
 
-**Question:** How would I want to choose a toy with my partner?
+**Question:** Which kind of toy would I most want brought into the room?
 
-- A) Browsing together and choosing jointly
-- B) Each picking one in secret, then revealing both
-- C) My partner choosing one as a surprise
-- D) Me choosing, with a veto for my partner
+- A) A small, quiet vibrator for slow teasing
+- B) A powerful wand that takes over everything
+- C) A blindfold and soft cuffs
+- D) Something designed for two to use at once
 
 ### spi-076
 Topic: `spi.no-touch-rule` · Family: `edging` · Format: `scenario` · fixed order
@@ -9266,24 +9255,24 @@ Topic: `spi.thin-walls` · Family: `location` · Format: `choice`
 ### spi-083
 Topic: `spi.time-of-day` · Family: `timing` · Format: `choice`
 
-**Question:** When in the day do I most want sex?
+**Question:** If I could claim one hour of the day for sex, every day, which would it be?
 
-- A) First thing in the morning
-- B) Around midday
-- C) Early evening
-- D) Late at night
+- A) Dawn, before the world is up
+- B) Lunchtime, while everyone else is working
+- C) The hour after work, before anything else gets a look in
+- D) After midnight, when nothing else matters
 
-*Conversation starter:* Is that the time you actually get, or just the time you want?
+*Conversation starter:* Is that the hour you actually get, or just the one you want?
 
 ### spi-084
 Topic: `spi.after-sex` · Family: `afterwards` · Format: `choice`
 
-**Question:** What do I want in the ten minutes after sex?
+**Question:** What do I most want in the ten minutes after sex?
 
-- A) A shower
-- B) Something to eat
-- C) A frank debrief of what worked
-- D) Sleep, immediately
+- A) To hear which part was their favourite
+- B) To replay the best moments out loud, one by one
+- C) To hear what they want to do next time
+- D) Nothing said until my pulse settles
 
 ### spi-085
 Topic: `spi.worn-all-day` · Family: `clothing` · Format: `nhie` · fixed order
@@ -9310,17 +9299,17 @@ Topic: `spi.overlooked-places` · Family: `preferences` · Format: `scenario`
 
 **Overlooked Places**
 
-Most of the attention goes to the obvious places, while the back of the neck, the inner thighs, the base of the spine and the scalp wait their turn. Touch there is slower and lighter, and it can take over the whole evening.
+Most of the attention goes to the obvious places, while the back of the neck, the inner thighs, the base of the spine and the hollow below the ear wait their turn. Lips and breath there are slower and lighter than hands, and they can take over the whole evening.
 
-**Question:** Where do I most want attention that I rarely ask for?
+**Question:** Where would I most like to be kissed slowly that I rarely ask for?
 
 - A) The back of my neck
 - B) My inner thighs
 - C) The base of my spine
-- D) My scalp and hair
+- D) Just below my navel
 - E) Behind my ears
 
-*Conversation starter:* Tell me which spot I have been missing.
+*Conversation starter:* Which spot have I been missing, and for how long?
 
 ### spi-088
 Topic: `spi.sex-tone` · Family: `preferences` · Format: `choice`
@@ -9348,14 +9337,14 @@ Scent bypasses opinion. A shirt left over a chair, a collar at the end of a long
 - E) Cold air still on their skin
 
 ### spi-090
-Topic: `spi.first-sight-or-slow` · Family: `attraction` · Format: `choice`
+Topic: `spi.blush-thought` · Family: `attraction` · Format: `choice`
 
-**Question:** Do I want someone at first sight, or only once I know them?
+**Question:** Which thought about my partner would I blush hardest to say out loud?
 
-- A) At first sight, and often wrongly
-- B) After one good conversation
-- C) After weeks of knowing them
-- D) Only once we have been friends for a while
+- A) What I want their mouth to do
+- B) Words I would whisper if nobody else could hear
+- C) Exactly where I want their hands
+- D) A place I have imagined us together, in detail
 
 ### spi-091
 Topic: `spi.wanted-or-wanting` · Family: `attraction` · Format: `choice`
@@ -9370,7 +9359,7 @@ Topic: `spi.wanted-or-wanting` · Family: `attraction` · Format: `choice`
 ### spi-092
 Topic: `spi.missed-the-signal` · Family: `initiation` · Format: `nhie` · fixed order
 
-**Question:** Never Have I Ever: missed a clear sign that my partner wanted sex until the moment had passed.
+**Question:** Never Have I Ever: missed an obvious invitation to bed and replayed it in my head for days.
 
 - A) I have.
 - B) I haven't.
@@ -9380,40 +9369,40 @@ Topic: `spi.first-move` · Family: `initiation` · Format: `scenario`
 
 **The First Move**
 
-An evening has a shape: the meal, the clearing up, the sofa, the slow drift towards bed. Somewhere along it, someone makes the first move, and when it comes changes how it lands. Too early and it takes over the whole evening; too late and the moment has gone.
+The meal is cleared, the lights are low, and someone is about to make the first move. When it comes changes what it means: at the door it is hunger, over dessert it is a promise, and late at night it is a surprise.
 
-**Question:** At what point in an evening do I like the first move to come?
+**Question:** When do I most want the first move to come?
 
-- A) The moment we are through the door
-- B) Over the meal, as a promise for later
-- C) Once we have settled and relaxed
-- D) Late, when I had assumed nothing was going to happen
+- A) The second the door closes, before any greeting
+- B) Mid-dinner, as a hand and a promise
+- C) Late, when I had almost given up hoping
+- D) Out of nowhere, in the middle of something ordinary
 
 *Conversation starter:* When was the last time the timing was perfect?
 
 ### spi-094
-Topic: `spi.starting-more-often` · Family: `initiation` · Format: `choice`
+Topic: `spi.asleep-mid-seduction` · Family: `initiation` · Format: `nhie` · fixed order
 
-**Question:** What would make me start things more often?
+**Question:** Never Have I Ever: fallen asleep in the middle of being seduced.
 
-- A) A clear invitation from my partner first
-- B) More energy by the end of the day
-- C) A lighter calendar
-- D) Feeling sure of a yes before I ask
+- A) I have.
+- B) I haven't.
+
+*Conversation starter:* Who woke up first?
 
 ### spi-095
 Topic: `spi.hour-before` · Family: `anticipation` · Format: `scenario`
 
 **The Hour Before**
 
-Your partner gets home in an hour, and the evening has already been settled between you without a word. There is time to shower, to rearrange the room, to send one message or to do nothing at all. What you do with the hour sets the first impression of the night.
+One hour until the door opens, and the evening has been settled between you without a word. Enough time for a shower, a message, a change of clothes or a very long look in the mirror.
 
-**Question:** With an hour before my partner arrives and the night already understood, what do I do?
+**Question:** With one hour before my partner arrives and the night already understood, what do I do?
 
-- A) A long shower and a careful getting ready
-- B) Send one message with a hint in it
-- C) Clear the room and leave nothing to distract us
-- D) Wait in whatever I am wearing, as if nothing is planned
+- A) Shower slowly and choose what they will see first
+- B) Send a message that says exactly what I plan to do
+- C) Clear away anything that could interrupt, then wait
+- D) Wait in almost nothing, as if the door might open early
 
 ### spi-096
 Topic: `spi.left-early` · Family: `anticipation` · Format: `nhie` · fixed order
@@ -9460,33 +9449,32 @@ Topic: `spi.committing-to-character` · Family: `roleplay` · Format: `choice`
 - D) An evening spent entirely in character
 
 ### spi-100
-Topic: `spi.conference` · Family: `roleplay` · Format: `scenario` · fixed order
+Topic: `spi.comms-only` · Family: `roleplay` · Format: `scenario`
 
-**The Conference**
+**Comms Only**
 
-Two colleagues from different offices who have only ever met on video calls, finally in the same hotel for a three-day conference. The sessions run long, the bar closes late, and a face that looked small on a screen turns out to be full height across the lobby.
+You play two crew on the same long mission who have only ever spoken over comms, each knowing the other's voice by heart. Now the shift rota puts you in the same cabin for the first time, the hatch closed and the ship gone quiet.
 
-**Question:** How appealing is playing two colleagues meeting in person for the first time?
+**Question:** In the cabin, what would I do first?
 
-- A) Love this!
-- B) Interested, but I'm a little shy about it.
-- C) Curious — I would consider trying it.
-- D) Maybe, under the right circumstances.
-- E) Definitely not my thing.
+- A) Say their call sign the way I say it over comms
+- B) Stand very close and say nothing
+- C) Tell them exactly what that voice has been making me think
+- D) Cross the cabin and close the distance in three steps
 
 ### spi-101
 Topic: `spi.the-neighbours` · Family: `roleplay` · Format: `scenario`
 
 **The Neighbours**
 
-You play two neighbours who have nodded in the corridor for a year and never said more than good morning. Then a parcel is delivered to the wrong door, there is a knock, and the first proper conversation happens on the doormat.
+Two neighbours have nodded in the corridor for a year and never said more than good morning. Then a parcel lands at the wrong door, there is a knock, and the first real conversation happens on the doormat.
 
-**Question:** Which neighbour would I be on the doormat?
+**Question:** On the doormat, what would I do?
 
-- A) The one who knocks with the parcel and a pretext
-- B) The one who answers in whatever they were wearing
-- C) The one who has been rehearsing this for months
-- D) The one who invites them in before they finish apologising
+- A) Hold the parcel back and make them ask for it twice
+- B) Open the door in whatever I was wearing and not mention it
+- C) Say the thing I have been rehearsing for months
+- D) Invite them in before they finish apologising
 
 *Conversation starter:* What is my character's name, and what is the pretext?
 
@@ -9525,14 +9513,14 @@ Topic: `spi.call-setup` · Family: `long-distance` · Format: `scenario`
 
 **Apart, Together**
 
-Two screens, a time zone between you, and an evening to fill. The call can carry as much or as little as you like, and the arrangement decides what each of you sees, hears and gives away.
+Two screens, a time zone between you, and an hour with nothing to do but each other. Whatever happens on the call happens in words, glances and whatever the camera is allowed to see.
 
-**Question:** For a night apart on a call, what arrangement would I choose?
+**Question:** On a call across the distance, what would I most want to do?
 
-- A) Both of us on camera, talking the whole time
-- B) Audio only, with the lights off
-- C) The phone propped up while we each get on with our own evening
-- D) Turns spent saying what we would do in the same room
+- A) Undress slowly while they watch
+- B) Describe exactly what I would do if I were in the room
+- C) Listen to them describe it, with the lights off
+- D) Let the camera show only as much as I choose
 
 ### spi-106
 Topic: `spi.itinerary` · Family: `long-distance` · Format: `scenario`
@@ -9608,36 +9596,36 @@ Topic: `spi.tipping-point` · Family: `chemistry` · Format: `scenario`
 
 **The Tipping Point**
 
-It starts as a conversation, with jokes and stories, and then a stretch of the evening in which both of you have stopped listening to the words. There is a moment where friendly becomes something else, and someone has to acknowledge it or let it pass.
+It starts with jokes and stories, then a stretch where both of you have stopped listening to the words. Somewhere in there friendly becomes something else, and someone has to acknowledge it or let it pass.
 
 **Question:** When a conversation tips into something else, what do I do?
 
-- A) Say it outright
-- B) Move a little closer and go quiet
-- C) Change the subject on purpose to raise the tension
-- D) Suggest going somewhere more private
+- A) Say it outright: I want you
+- B) Close the distance and go quiet
+- C) Keep talking about nothing and let the tension do the work
+- D) Take their hand and walk somewhere more private
 
 *Conversation starter:* Tell me about the last time one tipped.
 
 ### spi-112
 Topic: `spi.door-closes` · Family: `chemistry` · Format: `choice`
 
-**Question:** After an evening of flirting, what do I do once the door closes behind us?
+**Question:** After an evening of flirting, what do I do the moment the door closes behind us?
 
-- A) Kiss my partner before either of us speaks
-- B) Say what I have been thinking all night
-- C) Make tea and let the tension sit
-- D) Leave a silence and see who breaks it
+- A) Kiss my partner against the door before either of us speaks
+- B) Say exactly what I have been thinking all night
+- C) Start on their buttons, slowly
+- D) Put the music on and make them wait for it
 
 ### spi-113
 Topic: `spi.hardest-lesson` · Family: `experiences` · Format: `choice`
 
-**Question:** Looking back, what took me longest to learn about sex?
+**Question:** What did I take longest to dare to ask for in bed?
 
-- A) Asking for what I want
-- B) Slowing down
-- C) Not comparing myself with anyone
-- D) Stopping when it is not working
+- A) Something done slower and for longer
+- B) A touch I was too shy to name
+- C) To take complete charge for a whole night
+- D) To be told, plainly, what my partner wants to do to me
 
 ### spi-114
 Topic: `spi.faked-it` · Family: `experiences` · Format: `nhie` · fixed order
@@ -9763,30 +9751,30 @@ Topic: `spi.unasked-yes` · Family: `compatibility` · Format: `black_box` · fi
 - B) No
 
 ### spi-125
-Topic: `spi.hardest-mismatch` · Family: `compatibility` · Format: `choice`
+Topic: `spi.chased-or-chasing` · Family: `compatibility` · Format: `hold_breath` · Timer: 15s
 
-**Question:** Which mismatch would be hardest for me to live with?
+**Question:** Tonight, would I rather be chased or be the one chasing?
 
-- A) A big gap in how adventurous we want to be
-- B) A big gap in how much we want to talk about it
-- C) A big gap in how experienced we are
-- D) A big gap in when we want it
+- A) Chased, all the way down the hall
+- B) Chasing, and not stopping until I catch them
+- C) Both, taking turns until one of us gives in
+- D) Neither, I want a standoff that ends in the same place
 
 ### spi-126
 Topic: `spi.even-split` · Family: `compatibility` · Format: `scenario`
 
 **The Even Split**
 
-An evening divided in two: the first half follows one partner's preferences, the second half the other's. Neither of you has to compromise mid-scene, and both of you get what you asked for. The only open question is who goes first.
+An evening divided in two: the first half follows one partner's wishes, the second half the other's. Neither of you compromises mid-scene, and both of you get exactly what you asked for.
 
-**Question:** In a split evening, whose half do I want first?
+**Question:** What would I put in my half of the evening?
 
-- A) Mine, so I can relax into my partner's
-- B) My partner's, so I have mine to look forward to
-- C) Alternating, a few minutes at a time
-- D) Decided by a coin toss
+- A) An hour that is entirely about my pleasure
+- B) A fantasy I have never told anyone
+- C) My partner doing exactly as I say
+- D) A role I have wanted to play for years
 
-*Conversation starter:* Heads or tails?
+*Conversation starter:* Name the first thing in your half.
 
 ### spi-127
 Topic: `spi.solo-fuel` · Family: `masturbation` · Format: `choice`
@@ -9803,9 +9791,9 @@ Topic: `spi.home-movie` · Family: `being-watched` · Format: `scenario` · fixe
 
 **Home Movie**
 
-A phone propped on a shelf, a recording that exists only for the two of you, and a rule that it is deleted in the morning. The camera changes how you move and what you say, and watching it back is a different experience from being in it.
+A phone propped on a shelf, its red light on, and the two of you in bed in front of it. You both agreed to the recording beforehand, though nobody has said what happens to the file afterwards. The camera changes how you move and what you say, and watching it back is a different experience from being in it.
 
-**Question:** How appealing is recording ourselves for one night?
+**Question:** How appealing is recording ourselves for one night, if we have both agreed to it?
 
 - A) Love this!
 - B) Interested, but I'm a little shy about it.
@@ -9814,29 +9802,24 @@ A phone propped on a shelf, a recording that exists only for the two of you, and
 - E) Definitely not my thing.
 
 ### spi-129
-Topic: `spi.receiving-setup` · Family: `oral-sex` · Format: `scenario`
+Topic: `spi.part-that-lingers` · Family: `oral-sex` · Format: `hold_breath` · Timer: 15s
 
-**The Setup**
+**Question:** Which part of oral sex would I want to last longest?
 
-Receiving oral sex depends on logistics as much as technique: where you are, how you are propped and how much of your own weight you have to carry. A good setup lets you forget all of it. A bad one means you remember every bit.
-
-**Question:** When I am the one receiving, which setup do I want?
-
-- A) Lying back, with pillows under me
-- B) Sitting on the edge of the bed
-- C) Standing, with something to lean on
-- D) In an armchair, with my partner in front of me
+- A) The tease before anything has happened
+- B) The very first touch
+- C) The slow build in the middle
+- D) The last few moments before the finish
 
 ### spi-130
-Topic: `spi.position-cut-short` · Family: `positions` · Format: `choice`
+Topic: `spi.zero-gravity-position` · Family: `positions` · Format: `choice`
 
-**Question:** Why does a position usually end sooner than I planned?
+**Question:** In zero gravity aboard the ship, which position would I most want to try?
 
-- A) Tired arms or legs
-- B) Cramp
-- C) A loss of balance
-- D) A fit of laughter
-- E) Too much heat
+- A) Weightless and face to face, with nothing to hold me up
+- B) Pressed against the bulkhead, hands braced
+- C) Spinning slowly, wrapped around each other
+- D) Anchored by straps so neither of us drifts away
 
 ### spi-131
 Topic: `spi.toy-in-the-drawer` · Family: `sex-toys` · Format: `nhie` · fixed order
@@ -9943,24 +9926,24 @@ Topic: `spi.quick-or-long` · Family: `timing` · Format: `choice`
 ### spi-139
 Topic: `spi.morning-after` · Family: `afterwards` · Format: `choice`
 
-**Question:** What do I do the morning after a really good night?
+**Question:** What would I send my partner the morning after a night that wrecked me?
 
-- A) Replay it in my head all day
-- B) Send a message about it by lunchtime
-- C) Behave as though nothing happened until we are alone again
-- D) Suggest an encore
+- A) A detailed recap of my favourite moment
+- B) A single word only they would understand
+- C) A plan for how to do it all again tonight
+- D) Nothing, so that the look I give later says everything
 
 *Conversation starter:* What was the last night that got you like that?
 
 ### spi-140
 Topic: `spi.partner-outfit` · Family: `clothing` · Format: `choice`
 
-**Question:** For a night in, what would I most like to see my partner wearing?
+**Question:** When I arrive, what would I most like to find my partner wearing?
 
-- A) A well-cut suit
+- A) A well-cut suit that I am allowed to unbutton
 - B) A towel and nothing else
-- C) One of my shirts
-- D) Underwear in a colour I chose
+- C) One of my shirts and very little else
+- D) Underwear I chose for them
 
 ### spi-141
 Topic: `spi.after-the-row` · Family: `preferences` · Format: `scenario`
@@ -9999,43 +9982,39 @@ Topic: `spi.what-i-lead-with` · Family: `preferences` · Format: `choice`
 ### spi-144
 Topic: `spi.my-type` · Family: `attraction` · Format: `choice`
 
-**Question:** Do I have a physical type?
+**Question:** What kind of lover is my type in bed?
 
-- A) Yes, and I keep choosing it
-- B) I had one until someone broke the pattern
-- C) No, it is always one specific person
-- D) My type is a feeling, not a look
+- A) The confident one who knows exactly what they want
+- B) The playful one who turns everything into a game
+- C) The slow one who makes me wait for it
+- D) The intense one who never looks away
 
 ### spi-145
 Topic: `spi.sure-or-flustered` · Family: `attraction` · Format: `choice`
 
-**Question:** In someone I want, which is more attractive: total confidence or visible nerves?
+**Question:** When my partner finally gets close, how do I want them to act?
 
-- A) Total confidence, they know what they are doing
-- B) Confidence that slips when I get close
-- C) Nerves they cannot quite hide
-- D) Nerves, but they go ahead anyway
+- A) Dead calm, completely in control
+- B) A little nervous, hands not quite steady
+- C) Hungry, with no pretence of patience
+- D) Teasing, with a smile that gives nothing away
 
 ### spi-146
-Topic: `spi.before-we-met` · Family: `attraction` · Format: `scenario`
+Topic: `spi.whispered-in-a-crowd` · Family: `dirty-talk` · Format: `nhie` · fixed order
 
-**Before We Met**
+**Question:** Never Have I Ever: whispered something filthy to someone in a crowded room that I would never say at normal volume.
 
-Before two people meet there is already something to go on: a photograph, a voice, a handful of messages. Attraction can start at any of them, long before anyone is in the same room, and it does not always survive the introduction.
+- A) I have.
+- B) I haven't.
 
-**Question:** What first made me want someone I had not yet met?
-
-- A) A photograph
-- B) A voice
-- C) The way they wrote
-- D) A friend's description of them
+*Conversation starter:* What did you whisper?
 
 ### spi-147
 Topic: `spi.woken-for-sex` · Family: `initiation` · Format: `scenario` · fixed order
 
 **Woken Up to It**
 
-Half asleep, in the dark, to a hand on your hip, a warm mouth at your shoulder and a slow press against your back. Nothing has been said and there is no hurry. The start of it belongs to someone else, and you are not yet fully awake.
+You asked to be woken this way the night before, and you both agreed on the limits, which you each understood the same way. Half asleep in the dark, you feel a hand on your hip, a warm mouth at your shoulder and a slow press against your back. There is no hurry, and you are not yet fully awake.
 
 **Question:** How appealing is being woken up for sex?
 
@@ -10048,34 +10027,27 @@ Half asleep, in the dark, to a hand on your hip, a warm mouth at your shoulder a
 ### spi-148
 Topic: `spi.how-to-be-asked` · Family: `initiation` · Format: `choice`
 
-**Question:** Which way of being asked for sex works best on me?
+**Question:** What is the boldest way I would ask my partner for sex?
 
-- A) A plain question
-- B) A hand and a look, no words
-- C) A hint I could ignore if I wanted to
-- D) A proposal with a time attached
+- A) Out loud, in plain words, with no dressing it up
+- B) A text spelling out exactly what I have planned for them
+- C) Wordlessly, leading them to the bedroom by the hand
+- D) A whisper in their ear in a room full of people
 
-*Conversation starter:* How would you ask me, if you could only pick one way?
+*Conversation starter:* Show me how you would ask.
 
 ### spi-149
-Topic: `spi.leaving-the-day-behind` · Family: `anticipation` · Format: `scenario`
+Topic: `spi.control-of-the-night` · Family: `power-exchange` · Format: `black_box` · fixed order
 
-**Leaving the Day Behind**
+**Question:** Would I give my partner control of a whole night, within limits we have both agreed and with the right to stop at any moment?
 
-It is gone eight, the laptop has only just shut, and the evening was supposed to end in bed. Your head is still in the inbox. Between a long day and wanting anything at all there is a gap, and something has to get you across it.
-
-**Question:** What gets me from work mode into the mood?
-
-- A) A shower and a change of clothes
-- B) A walk or a workout
-- C) My phone out of the room
-- D) My partner's hands before I have finished thinking
-- E) The last chore taken off my plate
+- A) Yes
+- B) No
 
 ### spi-150
 Topic: `spi.thinking-about-it` · Family: `anticipation` · Format: `black_box` · fixed order
 
-**Question:** Have I been thinking about sex with my partner more than usual this week?
+**Question:** Is there something specific I have been planning to do to my partner the next time we are alone?
 
 - A) Yes
 - B) No
@@ -10133,20 +10105,14 @@ Topic: `spi.who-runs-the-scene` · Family: `roleplay` · Format: `choice`
 - D) Nobody, we agree the whole story first
 
 ### spi-156
-Topic: `spi.the-safe-house` · Family: `roleplay` · Format: `scenario`
+Topic: `spi.accepted-before-asked` · Family: `initiation` · Format: `hold_breath` · Timer: 15s
 
-**The Safe House**
+**Question:** Which invitation from my partner would I accept before they finished asking?
 
-Two agents in a borrowed flat, waiting for a message that will not arrive until morning. The curtains stay closed, the phone stays face down, and the long hours of waiting turn the cover story into something neither of them can keep up.
-
-**Question:** Which agent would I be in the safe house?
-
-- A) The calm one who has done this before
-- B) The restless one who cannot sit still
-- C) The one who finally says what the cover story is hiding
-- D) The one who keeps checking the window
-
-*Conversation starter:* What is my cover name?
+- A) Take the whole afternoon off with me
+- B) Come and join me in the shower
+- C) Come upstairs, I have an idea
+- D) Stay in tonight and wear nothing
 
 ### spi-157
 Topic: `spi.wrong-number` · Family: `roleplay` · Format: `scenario` · fixed order
@@ -10164,18 +10130,14 @@ A message meant for someone else arrives on your phone. It is flirtatious, speci
 - E) Definitely not my thing.
 
 ### spi-158
-Topic: `spi.the-debrief` · Family: `communication` · Format: `scenario`
+Topic: `spi.pause-and-try` · Family: `communication` · Format: `nhie` · fixed order
 
-**The Debrief**
+**Question:** Never Have I Ever: paused a film in the middle of a sex scene to say we should try exactly that.
 
-A night that did not go well: the rhythm was off, the mood slipped, something fell flat. Talking about it is awkward at any hour, and the timing decides how much of it can actually be said.
+- A) I have.
+- B) I haven't.
 
-**Question:** When would I want to talk about a night that went wrong?
-
-- A) Straight away, still in bed
-- B) The next morning, over coffee
-- C) By text, once the day is under way
-- D) Never in words, I would rather fix it next time
+*Conversation starter:* Which scene was it?
 
 ### spi-159
 Topic: `spi.friends-and-our-sex-life` · Family: `communication` · Format: `choice`
@@ -10192,30 +10154,28 @@ Topic: `spi.not-that-one` · Family: `communication` · Format: `scenario`
 
 **Not That One**
 
-Your partner suggests something you have no interest in. The reply is usually decided in a second, and it shapes whether the next suggestion ever gets made. Tone, timing and what you offer in its place all count.
+Your partner leans in and whispers an idea you want no part of. There is no scene and no sulking, only a quick, honest answer that keeps the mood alive, and maybe a counter-offer that lands better than the first try.
 
-**Question:** What do I say when my partner suggests something I have no interest in?
+**Question:** What do I do when my partner whispers an idea I want no part of?
 
-- A) A clear no and a different idea in its place
-- B) Not yet, and a question about why it appeals
-- C) A laugh, then a plain no
-- D) A pause, and a longer conversation later
+- A) A grin and a flat no, then a better idea of my own
+- B) Not that one, but tell me what made you think of it
+- C) A raised eyebrow, then I steer us somewhere else
+- D) A kiss, and a counter-offer in their ear
 
 ### spi-161
-Topic: `spi.eight-hours-apart` · Family: `long-distance` · Format: `scenario`
+Topic: `spi.late-arriving-message` · Family: `long-distance` · Format: `scenario`
 
-**Eight Hours Apart**
+**Twenty Minutes Late**
 
-Your partner is eight hours ahead, so every call lands at somebody's odd hour: the end of their night or the start of your morning. How badly you want the call decides which hour you give up.
+On a long haul aboard the ship, every message crosses the dark and arrives twenty minutes after it was sent. Your partner's latest is suggestive, and by the time it reaches you they have already moved on to something else. You can answer straight away, or let them wait.
 
-**Question:** Which hour would I give up for a call?
+**Question:** What would I send back to a suggestive message that took twenty minutes to arrive?
 
-- A) Before dawn, still half asleep
-- B) A lunch break with ten minutes to spare
-- C) Midnight, with the house quiet
-- D) A slow Sunday afternoon with nothing else on
-
-*Conversation starter:* Which hour have you already given up for me?
+- A) A description of exactly what I would do if they were here
+- B) A whispered voice note
+- C) One word that leaves them guessing
+- D) Nothing yet, so they wait the same twenty minutes
 
 ### spi-162
 Topic: `spi.the-photo` · Family: `long-distance` · Format: `scenario`
@@ -10232,12 +10192,12 @@ A photo arrives that is meant for you alone. It is suggestive without being expl
 - D) A selfie taken the moment they wake
 
 ### spi-163
-Topic: `spi.call-froze` · Family: `long-distance` · Format: `nhie` · fixed order
+Topic: `spi.unsaid-favourite-place` · Family: `attraction` · Format: `black_box` · fixed order
 
-**Question:** Never Have I Ever: had a video call freeze at the worst possible moment.
+**Question:** Is there a place on my partner's body that I love and have never told them so?
 
-- A) I have.
-- B) I haven't.
+- A) Yes
+- B) No
 
 ### spi-164
 Topic: `spi.the-menu` · Family: `erotic-games` · Format: `scenario` · fixed order
@@ -10269,7 +10229,7 @@ Topic: `spi.weeks-of-looking` · Family: `chemistry` · Format: `scenario`
 
 **Weeks of Looking**
 
-You both know. Nobody has said anything, and the weeks go by with looks that last a beat too long, a hand that brushes a sleeve and a lot of careful conversation about nothing. The tension is the evidence, and one of you will have to name it.
+Months into a long voyage aboard the ship, two crew members have run out of ways to pretend. Every shift change brings a look that lasts a beat too long and a conversation that stops a second too soon. Everyone can feel it, and one of you will have to say it.
 
 **Question:** How long would I let the tension run before saying something?
 
@@ -10301,7 +10261,7 @@ Topic: `spi.plan-fell-apart` · Family: `experiences` · Format: `scenario`
 
 **The Plan That Fell Apart**
 
-You planned the evening in detail, down to the running order. Then something went wrong in a small way, and then in a bigger one. The night became a story you tell later, with the worst part told first.
+You planned the evening down to the running order. Then the outfit gave out, the phone rang, and the whole night became a story you only tell with the worst part first.
 
 **Question:** What wrecked my most carefully planned night?
 
@@ -10310,35 +10270,27 @@ You planned the evening in detail, down to the running order. Then something wen
 - C) Something breaking under us
 - D) One of us falling asleep
 
-*Conversation starter:* Which of those has already happened to us?
+*Conversation starter:* Which of those has happened to you?
 
 ### spi-170
-Topic: `spi.new-bedroom` · Family: `experiences` · Format: `choice`
+Topic: `spi.nameless-night` · Family: `experiences` · Format: `nhie` · fixed order
 
-**Question:** In a new partner's bedroom, what do I look at first?
+**Question:** Never Have I Ever: spent the night with someone and never learned their surname.
 
-- A) The bed and whatever is beside it
-- B) The bookshelf
-- C) The state of the sheets
-- D) The way out
+- A) I have.
+- B) I haven't.
 
-*Conversation starter:* What did you look at first in mine?
+*Conversation starter:* How did that night start?
 
 ### spi-171
-Topic: `spi.where-ideas-come-from` · Family: `novelty` · Format: `scenario`
+Topic: `spi.nothing-but-time` · Family: `novelty` · Format: `choice`
 
-**Where Ideas Come From**
+**Question:** Given one night with nothing to stop us but the clock, what would I ask my partner for first?
 
-Nobody invents every idea from scratch. Something puts a thought in your head, and a few weeks later it turns up in the bedroom wearing a different name. Sooner or later you can usually trace it back to where it started.
-
-**Question:** Where do my new ideas about sex usually come from?
-
-- A) Something I read
-- B) Something I watched
-- C) A remark from a friend
-- D) My own head, usually at a bad moment
-
-*Conversation starter:* Where did the last one come from?
+- A) Their undivided attention, hands first
+- B) To be undressed one piece at a time
+- C) To watch them lose control
+- D) The thing I have never dared ask for
 
 ### spi-172
 Topic: `spi.exact-replay` · Family: `novelty` · Format: `choice`
@@ -10385,14 +10337,12 @@ Topic: `spi.gone-off-a-favourite` · Family: `change-over-time` · Format: `nhie
 - B) I haven't.
 
 ### spi-176
-Topic: `spi.reaction-to-new-ideas` · Family: `change-over-time` · Format: `choice`
+Topic: `spi.left-to-fetch-it` · Family: `experiences` · Format: `nhie` · fixed order
 
-**Question:** How has my first reaction to a new idea in bed changed?
+**Question:** Never Have I Ever: left the bed in the middle of the moment to fetch something and come back to a cold room.
 
-- A) I agree to more than I used to
-- B) I turn down more than I used to
-- C) I ask more questions before deciding
-- D) I bring up more ideas of my own
+- A) I have.
+- B) I haven't.
 
 ### spi-177
 Topic: `spi.marks-on-a-body` · Family: `turn-ons` · Format: `scenario`
@@ -10411,22 +10361,22 @@ Every body carries a few marks that tell a story or none at all: chosen ones, ac
 ### spi-178
 Topic: `spi.hardest-to-resist` · Family: `turn-ons` · Format: `choice`
 
-**Question:** Which version of my partner is hardest to resist?
+**Question:** Which version of my partner would make me cancel everything to get them alone?
 
-- A) Just out of the shower
-- B) Just out of bed
-- C) Dressed for work
-- D) Dressed for a night out
+- A) Just out of the shower, still damp
+- B) Just out of bed, warm and rumpled
+- C) Dressed for work, and all I can think about is undressing them
+- D) Dressed for a night out, looking like trouble
 
 ### spi-179
-Topic: `spi.small-habit` · Family: `turn-ons` · Format: `choice`
+Topic: `spi.walked-in-on` · Family: `turn-ons` · Format: `choice`
 
-**Question:** Which small habit of my partner's does more than it should?
+**Question:** What would I most like to walk in on my partner doing?
 
-- A) Rolling up their sleeves
-- B) Humming while they concentrate
-- C) Pushing their hair back with one hand
-- D) Taking off their watch at the end of the day
+- A) Starting without me
+- B) Waiting on the bed, ready for me
+- C) Reading something filthy and trying not to blush
+- D) Rehearsing a line meant for me in the mirror
 
 ### spi-180
 Topic: `spi.what-i-would-trade` · Family: `compatibility` · Format: `choice`
@@ -10441,30 +10391,22 @@ Topic: `spi.what-i-would-trade` · Family: `compatibility` · Format: `choice`
 *Conversation starter:* Which would you give up tonight?
 
 ### spi-181
-Topic: `spi.a-maybe` · Family: `compatibility` · Format: `scenario`
+Topic: `spi.birthday-promise` · Family: `compatibility` · Format: `choice`
 
-**A Maybe**
+**Question:** For my birthday, which promise would I want from my partner in bed?
 
-You suggest something and the answer is maybe. It is not a yes and it is not a no. What happens to a maybe afterwards depends on whoever asked, and on whether it ever gets mentioned again.
-
-**Question:** When my partner says maybe to my idea, what do I do?
-
-- A) Ask what would make it a yes
-- B) Park it and raise it again in a month
-- C) Treat it as a no and drop it
-- D) Offer a smaller version
-
-*Conversation starter:* Which of my ideas is still a maybe?
+- A) A whole night of being worshipped, in no hurry
+- B) A day in bed with the phones off and nowhere to be
+- C) A surprise they have planned, with no hints
+- D) Total control, mine to direct
 
 ### spi-182
-Topic: `spi.solo-time-of-day` · Family: `masturbation` · Format: `choice`
+Topic: `spi.asked-mid-way` · Family: `communication` · Format: `nhie` · fixed order
 
-**Question:** When does solo time usually happen for me?
+**Question:** Never Have I Ever: asked for something halfway through sex and been given exactly what I wanted.
 
-- A) First thing, before the day starts
-- B) In the shower
-- C) Late at night in bed
-- D) Whenever the place is empty
+- A) I have.
+- B) I haven't.
 
 ### spi-183
 Topic: `spi.five-minute-turns` · Family: `mutual-masturbation` · Format: `scenario` · fixed order
@@ -10498,50 +10440,46 @@ Between the undressing and the first contact there is a route, and the route set
 *Conversation starter:* Which opening do we skip too often?
 
 ### spi-185
-Topic: `spi.swapping-places` · Family: `oral-sex` · Format: `choice`
+Topic: `spi.signature-move` · Family: `confidence` · Format: `choice`
 
-**Question:** After one of us has received oral sex, when does the other's turn come?
+**Question:** What is my signature move in bed?
 
-- A) Straight away, we swap places
-- B) After a break the same night
-- C) On another night, with the debt noted
-- D) We never keep count
+- A) A kiss that starts at the neck and takes its time
+- B) A look that holds until they give in
+- C) A whispered line I only use when I mean it
+- D) Hands that never seem to hurry
 
 ### spi-186
 Topic: `spi.the-keeper` · Family: `positions` · Format: `scenario`
 
 **The Keeper**
 
-Think of the position you would put on a short list of keepers. It earned its place for a reason that has little to do with how it looks, and the reason is usually the first thing you would say if asked to defend it.
+Think of the position that would make your short list of keepers. It earned its place for a reason that has little to do with how it looks, and you can feel exactly why every time you land in it.
 
 **Question:** What makes a position a keeper for me?
 
-- A) It is easy on my body
-- B) It keeps us close
-- C) It gives me control of the pace
-- D) It gives me a good view of my partner
+- A) Skin against skin from head to toe
+- B) How deeply it lets me feel them
+- C) The control it gives me over the pace
+- D) The view of my partner losing themselves
 
 ### spi-187
 Topic: `spi.how-often-to-change` · Family: `positions` · Format: `choice`
 
-**Question:** How often do I want to change position in one night?
+**Question:** Which change of position do I always want and never ask for?
 
-- A) Not at all, one does the job
-- B) Once or twice
-- C) Often, I like the variety
-- D) Whenever the moment pulls us somewhere new
+- A) Rolling over so I end up on top
+- B) Rolling over so my partner takes over
+- C) Slowing everything down halfway through
+- D) Moving to where we can see each other's faces
 
 ### spi-188
-Topic: `spi.where-toys-live` · Family: `sex-toys` · Format: `choice`
+Topic: `spi.unseen-toy` · Family: `sex-toys` · Format: `black_box` · fixed order
 
-**Question:** Where do I keep my toys?
+**Question:** Would I use a toy my partner chose for me without my seeing it first?
 
-- A) In the bedside drawer, within reach
-- B) In a locked box, out of sight
-- C) At the back of a wardrobe, in an old bag
-- D) On display, as nobody else's business
-
-*Conversation starter:* Where would you keep yours?
+- A) Yes
+- B) No
 
 ### spi-189
 Topic: `spi.what-gets-me-there` · Family: `orgasm` · Format: `choice`
@@ -10591,16 +10529,16 @@ Topic: `spi.fabric-on-skin` · Family: `sensory` · Format: `hold_breath` · Tim
 ### spi-193
 Topic: `spi.where-it-goes-in-an-evening` · Family: `timing` · Format: `scenario`
 
-**Where It Goes in an Evening**
+**Dropping Everything**
 
-Most couples have a fixed order for an evening: home, dinner, clearing up, television, bed. Sex slips in somewhere along it, and the slot it takes changes everything around it. The order is rarely discussed, only inherited.
+An ordinary evening: a film half watched, dinner dishes still in the sink, an alarm already set for tomorrow. Then your partner does one small thing, and everything else stops mattering. Some things are worth abandoning a whole evening for.
 
-**Question:** Where does sex go in my ideal evening?
+**Question:** What would it take to make me drop an ordinary evening and head straight to bed?
 
-- A) Before dinner, with an appetite
-- B) After dinner, once everything is cleared away
-- C) Instead of dinner
-- D) Wherever it falls
+- A) One sentence, said low in my ear
+- B) A hand on the back of my neck
+- C) Being told exactly what is planned
+- D) A look across the room
 
 ### spi-194
 Topic: `spi.what-i-wear-to-feel-confident` · Family: `clothing` · Format: `choice`
@@ -10648,30 +10586,22 @@ Topic: `spi.handing-over-the-lead` · Family: `preferences` · Format: `choice`
 - D) No handover at all, the leader keeps going
 
 ### spi-198
-Topic: `spi.body-hair` · Family: `preferences` · Format: `choice`
+Topic: `spi.guilty-pleasure` · Family: `preferences` · Format: `choice`
 
-**Question:** On a partner, how do I like body hair?
+**Question:** Which guilty pleasure in bed would I least like to admit?
 
-- A) Left entirely natural
-- B) Neatly trimmed
-- C) Mostly smooth
-- D) I do not notice either way
+- A) Being told exactly how much I am wanted
+- B) Making my partner wait while I take my time
+- C) Being completely selfish and letting them do the work
+- D) Hearing myself described in detail
 
 ### spi-199
-Topic: `spi.other-language` · Family: `attraction` · Format: `scenario`
+Topic: `spi.unplanned-spark` · Family: `attraction` · Format: `black_box` · fixed order
 
-**A Language I Do Not Speak**
+**Question:** Has something my partner said or done, without meaning to, stuck in my head since we started?
 
-A partner takes a phone call in their first language, which you do not speak. You catch the rhythm and the tone but no meaning at all, and the voice that comes out is a little lower and a little looser than the one you know. Without the words, the sound is the whole message.
-
-**Question:** Which part of hearing my partner in a language I do not understand would get to me most?
-
-- A) The shift in their voice
-- B) The rhythm, with no meaning attached
-- C) A whisper I could not follow
-- D) The translation I demand afterwards
-
-*Conversation starter:* Say something in the language you know best.
+- A) Yes
+- B) No
 
 ### spi-200
 Topic: `spi.strength-or-softness` · Family: `attraction` · Format: `choice`
@@ -10684,25 +10614,23 @@ Topic: `spi.strength-or-softness` · Family: `attraction` · Format: `choice`
 - D) Whatever belongs to the person I want
 
 ### spi-201
-Topic: `spi.saying-not-tonight` · Family: `initiation` · Format: `choice`
+Topic: `spi.before-guests` · Family: `experiences` · Format: `nhie` · fixed order
 
-**Question:** When I am not in the mood, how do I say not tonight?
+**Question:** Never Have I Ever: had sex in the last ten minutes before guests were due to arrive.
 
-- A) Plainly, in those words
-- B) With a joke that softens it
-- C) By offering a specific other night
-- D) Without words, just a hand on theirs
+- A) I have.
+- B) I haven't.
 
-*Conversation starter:* How do you usually say it to me?
+*Conversation starter:* Did anyone notice?
 
 ### spi-202
 Topic: `spi.exit-line` · Family: `initiation` · Format: `scenario`
 
 **The Exit Line**
 
-Dinner with friends is going well, and you would rather be somewhere else with your partner. That needs a way of saying so in public without anyone noticing: a code word, a hand on an arm, a text under the table, or a flat announcement that you are done for the night. The best signals are the ones only one other person understands.
+Dinner with friends is going well, and you would still rather be anywhere else with your partner. You need a signal that means take me home, one that nobody at the table will ever notice except the one person it is meant for.
 
-**Question:** How do I get us out of a dinner when I would rather be in bed with my partner?
+**Question:** What signal would I use to get us out of a dinner and into bed?
 
 - A) A code word dropped into conversation
 - B) A hand on their arm and a look
@@ -10714,7 +10642,7 @@ Dinner with friends is going well, and you would rather be somewhere else with y
 ### spi-203
 Topic: `spi.turned-down-for-a-film` · Family: `initiation` · Format: `nhie` · fixed order
 
-**Question:** Never Have I Ever: turned down sex to finish watching a film, then regretted it within the hour.
+**Question:** Never Have I Ever: said no to sex for the sake of a film, then lain there for two hours thinking about what I had missed.
 
 - A) I have.
 - B) I haven't.
@@ -10722,21 +10650,21 @@ Topic: `spi.turned-down-for-a-film` · Family: `initiation` · Format: `nhie` ·
 ### spi-204
 Topic: `spi.day-before-a-first-night` · Family: `anticipation` · Format: `choice`
 
-**Question:** The day before a first night with someone new, what am I doing?
+**Question:** The day before a first night with someone I had wanted for weeks, what would I be doing?
 
-- A) Tidying my place far past the point of need
+- A) Tidying far past the point of need
 - B) Rehearsing what I will say
 - C) Choosing and rejecting outfits
-- D) Telling a friend the whole plan
+- D) Planning exactly what I will do, step by step
 
-*Conversation starter:* What did you do the day before ours?
+*Conversation starter:* What would you be doing?
 
 ### spi-205
 Topic: `spi.intermission` · Family: `anticipation` · Format: `scenario`
 
 **Intermission**
 
-The first round has ended, the second has been promised, and an unknown number of hours stand between them. The rest of the evening has to be spent somehow: eating, sleeping, staying within reach, or carrying on as though nothing is planned while the wait does the work.
+Deep in a long haul aboard the ship, the first round is over and the second is promised. The next watch is hours away and there is nothing left to do except fill the gap, or let it fill itself.
 
 **Question:** How do I want to spend the gap before round two?
 
@@ -10773,44 +10701,42 @@ Before a fantasy is staged properly there is a dry run: clothes on, script in ha
 - E) Definitely not my thing.
 
 ### spi-208
-Topic: `spi.the-interpreter` · Family: `roleplay` · Format: `scenario`
+Topic: `spi.shore-leave` · Family: `roleplay` · Format: `scenario`
 
-**The Interpreter**
+**Shore Leave**
 
-An international conference, a late dinner, and a client who needs every word translated. One of you plays the interpreter, hired for the evening and professionally neutral. The other plays the client, whose requests all pass through someone else's voice. Everything has to be said twice: once as meant, once as relayed.
+The ship has docked and no watch needs standing. You have one night of shore leave, nothing scheduled, a locked door, and a partner beside you. Outside, the port is loud, and nobody expects to see either of you before morning.
 
-**Question:** Which part would I rather play in the interpreter scene?
+**Question:** Given one night of shore leave with nothing scheduled, what would I do first?
 
-- A) The interpreter who stays professional
-- B) The interpreter who adds a few lines of their own
-- C) The client who makes every request elaborate
-- D) The client who stops needing a translation
-
-*Conversation starter:* Which language would we pretend to speak?
+- A) Lock the door and not come out until morning
+- B) A long shower together, with nobody waiting
+- C) Undress each other the second we are alone
+- D) Eat in bed and take our time getting to the rest
 
 ### spi-209
 Topic: `spi.wedding-table` · Family: `roleplay` · Format: `scenario`
 
 **The Wedding Table**
 
-You play two guests at a wedding for a couple neither of you knows. A seating plan has put you side by side, the speeches run long, the dance floor fills, and by the time the cake is cut you have each found a plausible reason to stay.
+You play two wedding guests who have never met, put side by side at the same table. The speeches drag, the music starts, and by the time the cake is cut you have each found a good reason to stay late.
 
-**Question:** How do I want a night with a stranger at a wedding to open?
+**Question:** As the stranger beside them at a wedding, how would I make my move?
 
-- A) A dance I pretend to be reluctant about
-- B) A whispered running commentary on the speeches
-- C) A walk away from the party
-- D) A direct line before the main course
+- A) Ask them to dance, and take my time about it
+- B) Whisper a running commentary on the speeches
+- C) Walk them out of the party
+- D) Say it straight, before the main course
 
 ### spi-210
 Topic: `spi.stalled-scene` · Family: `roleplay` · Format: `choice`
 
 **Question:** When a roleplay stalls, what rescues it?
 
-- A) A break in character and a laugh
-- B) A twist from my partner
-- C) A silence that does the work
-- D) A skip to the part I wanted
+- A) Dropping the script and kissing them mid-line
+- B) A new rule from my partner that changes everything
+- C) A look that says it is my move
+- D) Skipping straight to the part I came for
 
 ### spi-211
 Topic: `spi.close-signal` · Family: `communication` · Format: `choice`
@@ -10878,16 +10804,14 @@ Topic: `spi.scheduled-message` · Family: `long-distance` · Format: `scenario`
 
 **The Scheduled Message**
 
-A message written a week ago and set to arrive at a time only the sender knows. It lands in the middle of a meeting, on a train, at a till or in the dark before sleep, and nothing warns you it is coming.
+A message written tonight and set to arrive on your partner's phone at a time only you know. It lands in the middle of their day with no warning, so what it says has to be good enough to stop them mid-sentence.
 
-**Question:** When would I schedule a suggestive message to land on my partner?
+**Question:** What would my scheduled message to my partner say?
 
-- A) In the middle of a meeting
-- B) On the way home
-- C) As I walk through my door
-- D) Just before sleep
-
-*Conversation starter:* When would you schedule yours for me?
+- A) What I plan to do to them when I get home
+- B) What I was thinking about this morning, in detail
+- C) One sentence telling them to clear their evening
+- D) A single word, and they can work out the rest
 
 ### spi-217
 Topic: `spi.lost-on-purpose` · Family: `erotic-games` · Format: `nhie` · fixed order
@@ -10902,7 +10826,7 @@ Topic: `spi.bingo-card` · Family: `erotic-games` · Format: `scenario`
 
 **Bingo**
 
-A bingo card of twenty-five squares, each marked with something to try, wear or say. Numbers are called, squares are ticked, and a full line wins a prize chosen in advance. The middle square is the free space, and whatever is written in it counts as already done.
+A bingo card of twenty-five squares, each one something to try, wear or say. Tick a full line and you win a prize chosen in advance. The middle square is the free space, and whatever is written there counts as already done.
 
 **Question:** What would I want written in the free square?
 
@@ -10914,40 +10838,38 @@ A bingo card of twenty-five squares, each marked with something to try, wear or 
 *Conversation starter:* Fill in one square now.
 
 ### spi-219
-Topic: `spi.testing-the-signal` · Family: `chemistry` · Format: `choice`
+Topic: `spi.voice-note` · Family: `messages` · Format: `black_box` · fixed order
 
-**Question:** When I want to know whether the attraction is mutual, what do I try first?
+**Question:** Would I leave my partner a voice note describing exactly what I want tonight?
 
-- A) Eye contact held a beat longer
-- B) A touch on the arm mid-sentence
-- C) A remark with a double meaning
-- D) A wait to see who moves first
+- A) Yes
+- B) No
 
 ### spi-220
 Topic: `spi.the-key-card` · Family: `chemistry` · Format: `scenario`
 
-**The Key Card**
+**The Hatch Panel**
 
-A hotel corridor at midnight, a door at the far end and a key card that refuses to work. The person who walked you here, and whose attention you have felt all evening, is standing close behind you while you try it for the fourth time.
+The corridor lights are dimmed for the night watch aboard the ship, and the hatch to your cabin refuses to open. The person whose attention you have felt all evening is close behind you while you try the panel for the fourth time.
 
-**Question:** What do I want them to do while the key card fails?
+**Question:** What do I want them to do while the hatch refuses to open?
 
-- A) Stand close enough for me to feel them
-- B) Say my name, quietly
-- C) Take over and try the card themselves
-- D) Do nothing and let the wait work
+- A) Press close enough that I feel every breath
+- B) Say my name against my ear
+- C) Reach around me and try the panel, hands over mine
+- D) Do nothing, and make me ask
 
-*Conversation starter:* Whose door is it?
+*Conversation starter:* Whose cabin is it?
 
 ### spi-221
 Topic: `spi.where-chemistry-lands` · Family: `chemistry` · Format: `choice`
 
-**Question:** Where do I feel chemistry first in my body?
+**Question:** What does my body do first when I want someone?
 
-- A) A drop in my stomach
-- B) Heat in my face
-- C) A hum in my hands
-- D) A strange calm
+- A) Heat spreads low in my stomach
+- B) I cannot keep my hands to myself
+- C) My legs weaken and my breath catches
+- D) I go very still and very focused
 
 ### spi-222
 Topic: `spi.courier-at-the-door` · Family: `experiences` · Format: `nhie` · fixed order
@@ -10972,55 +10894,53 @@ Topic: `spi.surprised-by-myself` · Family: `experiences` · Format: `choice`
 ### spi-224
 Topic: `spi.how-many-new-things` · Family: `novelty` · Format: `choice`
 
-**Question:** How much of a night do I want to be new?
+**Question:** Which new thing would I most want to add to a night?
 
-- A) One thing, given proper time
-- B) Two or three small things
-- C) Something new every few minutes
-- D) An entire night of firsts
+- A) Something on bare skin: feathers, ice or oil
+- B) Something to wear that I have never worn
+- C) Somewhere in the home we have not tried
+- D) Something to say that I have never dared say
 
 ### spi-225
-Topic: `spi.the-scorecard` · Family: `novelty` · Format: `scenario`
+Topic: `spi.phones-off-day` · Family: `timing` · Format: `scenario`
 
-**The Scorecard**
+**Phones Off**
 
-A new idea gets one trial. Afterwards each of you writes a score from one to ten on a slip of paper, folds it and hands it over, and the two slips are opened together. Nothing is discussed until both have been read.
+A whole day at home with every phone switched off and shut in a drawer. No messages, no photos, no excuses, and no clock but the daylight. Nothing is planned and nobody is coming, so whatever happens is whatever the two of you start.
 
-**Question:** What would I mark down most on a first attempt at something new?
+**Question:** On a day with no phones and nobody else around, what would I start with?
 
-- A) The idea, which sounded better than it felt
-- B) The timing
-- C) The setup and props
-- D) My own nerves
-
-*Conversation starter:* What score would you give the last new thing?
+- A) A morning in bed that turns into an afternoon in bed
+- B) A bath for two with no end time
+- C) A day-long game of who cracks first
+- D) Whatever the first kiss turns into
 
 ### spi-226
 Topic: `spi.first-undressing` · Family: `confidence` · Format: `scenario`
 
 **The First Undressing**
 
-The first time clothes come off with someone new, the order in which it happens matters more than anyone admits. Together, one at a time, in the light, under the covers: each arrangement changes what you see of the other and what they see of you.
+The first time clothes come off with someone new, the order in which it happens matters more than anyone admits. Together, one at a time, in the light, under the covers: each version changes what you see of them and what they see of you.
 
 **Question:** How do I want undressing to go the first time with someone new?
 
-- A) Both at once and fast
-- B) Me first, to get it over with
-- C) My partner first, so I can watch
-- D) Slowly, each undressing the other
-- E) Under the covers, out of sight
+- A) Both at once, fast, and no looking away
+- B) Me first, so I can watch their face
+- C) Them first, so I can take my time looking
+- D) Slowly, each of us undressing the other
+- E) Under the covers, with the lights low
 
-*Conversation starter:* Which of those did we have?
+*Conversation starter:* Which of those would you pick?
 
 ### spi-227
-Topic: `spi.self-conscious-fix` · Family: `confidence` · Format: `choice`
+Topic: `spi.first-thing-off` · Family: `clothing` · Format: `hold_breath` · Timer: 15s
 
-**Question:** When I feel self-conscious in the middle of sex, what do I do about it?
+**Question:** What is the first thing I would take off my partner?
 
-- A) Make a joke
-- B) Pull the sheet over myself
-- C) Change position
-- D) Say so out loud
+- A) Their shirt, one button at a time
+- B) Their jewellery, so I can take my time
+- C) Their trousers, in a hurry
+- D) Their underwear, slowly, with my mouth
 
 ### spi-228
 Topic: `spi.wanting-first` · Family: `change-over-time` · Format: `choice`
@@ -11033,24 +10953,24 @@ Topic: `spi.wanting-first` · Family: `change-over-time` · Format: `choice`
 - D) It used to be the first and is now the second
 
 ### spi-229
-Topic: `spi.what-improved` · Family: `change-over-time` · Format: `choice`
+Topic: `spi.proudest-reaction` · Family: `confidence` · Format: `choice`
 
-**Question:** What has improved most in my sex life over the years?
+**Question:** Which reaction from my partner would I be proudest to cause?
 
-- A) Knowing my own body
-- B) Letting myself be looked at
-- C) Making time for it
-- D) Choosing who I do it with
+- A) A groan they could not hold back
+- B) Hands that lose all their patience
+- C) My name, said like the only word left
+- D) A long silence, then a laugh of disbelief
 
 ### spi-230
 Topic: `spi.where-the-eye-goes` · Family: `turn-ons` · Format: `choice`
 
-**Question:** When my partner is getting dressed, where does my eye go?
+**Question:** When my partner is getting dressed, where does my eye go, and what does it make me want?
 
-- A) The back of their neck
-- B) Their collarbone
-- C) Their hips
-- D) The backs of their knees
+- A) The back of their neck, so I want to stand behind them
+- B) Their collarbone, so I want to kiss it
+- C) Their hips, so I want my hands there
+- D) The backs of their knees, so I want to get closer
 
 ### spi-231
 Topic: `spi.way-of-moving` · Family: `turn-ons` · Format: `choice`
@@ -11065,12 +10985,12 @@ Topic: `spi.way-of-moving` · Family: `turn-ons` · Format: `choice`
 ### spi-232
 Topic: `spi.ideal-week` · Family: `compatibility` · Format: `choice`
 
-**Question:** In an ideal week, how often would I have sex?
+**Question:** If I had a whole week with nothing else on, how would I spend it with my partner?
 
-- A) Every day
-- B) Three or four times
-- C) Once or twice
-- D) Whenever the mood arrives
+- A) Mostly in bed, with breaks for food
+- B) One big night, and days of building up to it
+- C) Something new each day, a little bolder every time
+- D) In slow stretches, with long gaps to keep wanting it
 
 *Conversation starter:* Which night of that week would you pick?
 
@@ -11089,14 +11009,14 @@ Topic: `spi.different-speeds` · Family: `compatibility` · Format: `scenario`
 
 **Different Speeds**
 
-One of you is ready within minutes, and the other needs a long, slow build. Together they leave one person waiting while the other has long since arrived. The fix is some arrangement of order, pace and patience, and it has to be worked out by the two people who are actually in the bed.
+One of you is ready within minutes, and the other needs a long, slow build. That gap can be turned to your advantage, and it comes down to who goes first, who waits and who gets to enjoy the wait.
 
-**Question:** When one of us gets there much faster, how do I want it handled?
+**Question:** When one of us gets there long before the other, how would I like to play it?
 
-- A) The faster one takes the first turn, then waits
-- B) The slower one leads from the start
-- C) We start apart and meet in the middle
-- D) We stop worrying about order and let it fall where it does
+- A) The faster one first, so the slower one can take their time
+- B) The slower one first, while the faster one waits and watches
+- C) Together, even if one of us has to hurry
+- D) Whoever asks most nicely goes first
 
 ### spi-235
 Topic: `spi.solo-time-rises` · Family: `masturbation` · Format: `choice`
@@ -11215,14 +11135,14 @@ Topic: `spi.the-tasting` · Family: `sensory` · Format: `scenario`
 
 **The Tasting**
 
-Blindfolded, with a plate prepared out of sight: something cold, something sweet, something that takes a moment to place. A partner puts each piece to your lips, and every other sense gets louder once sight is gone.
+Blindfolded, with a plate prepared out of sight: something cold, something sweet, something that takes a moment to place. Your partner trails each one across your skin and then follows it with their mouth, and you cannot tell where the next will land.
 
-**Question:** What would I most want to taste blindfolded?
+**Question:** What would I most want trailed across my skin while I am blindfolded?
 
-- A) Ripe fruit
-- B) Dark chocolate
-- C) Something straight from the freezer
-- D) Warm honey
+- A) Ripe fruit, cold from the fridge
+- B) Dark chocolate, slowly melting
+- C) An ice cube, in no hurry
+- D) Warm honey, and then a mouth
 
 ### spi-246
 Topic: `spi.hourly-rule` · Family: `striptease` · Format: `scenario`
@@ -11262,18 +11182,12 @@ Topic: `spi.alarm-for-sex` · Family: `timing` · Format: `nhie` · fixed order
 - B) I haven't.
 
 ### spi-249
-Topic: `spi.the-clean-up` · Family: `afterwards` · Format: `scenario`
+Topic: `spi.reread-messages` · Family: `messages` · Format: `nhie` · fixed order
 
-**The Clean-Up**
+**Question:** Never Have I Ever: reread old messages from a lover to get myself in the mood.
 
-The practical part that never makes it into the story: towels, wipes, a damp patch on the sheet and the question of who deals with it. It can be planned for in advance, handled by whoever is nearest, or left until morning.
-
-**Question:** How do I deal with the mess afterwards?
-
-- A) A towel put down beforehand
-- B) Whoever is nearest sorts it out
-- C) We take turns being the one who does it
-- D) A shower first, and the sheets can wait
+- A) I have.
+- B) I haven't.
 
 ### spi-250
 Topic: `spi.clothes-free-day` · Family: `clothing` · Format: `black_box` · fixed order

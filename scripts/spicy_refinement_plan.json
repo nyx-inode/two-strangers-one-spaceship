@@ -1,0 +1,3590 @@
+{
+ "purpose": "Dev-only editorial plan for the Spicy 18+ refinement (task 12.2 carrier, pass 1 of 3). Not part of the bank schema, never imported by the app. Read by later passes and the review exporter.",
+ "baseline": {
+  "branch": "feature/ending-balance",
+  "head": "9addf1b",
+  "bank": "js/after_hours/bank/spicy/{pilot,b01,b02,b03,b04}.js",
+  "cards": 250
+ },
+ "tiers": {
+  "W": "warm-up",
+  "D": "direct preference",
+  "B": "bold hypothetical or fantasy",
+  "A": "adventurous and revealing"
+ },
+ "guideline": {
+  "retain": 175,
+  "rewrite": 45,
+  "replace": 30,
+  "tiers": {
+   "W": 25,
+   "D": 75,
+   "B": 100,
+   "A": 50
+  },
+  "shipMaxShare": 0.1
+ },
+ "counts": {
+  "decisions": {
+   "RETAIN": 164,
+   "REPLACE": 34,
+   "REWRITE": 52
+  },
+  "nonPilotDecisions": {
+   "RETAIN": 134,
+   "REPLACE": 34,
+   "REWRITE": 52
+  },
+  "pilotDecisions": {
+   "RETAIN": 30
+  },
+  "tierCurrent": {
+   "W": 49,
+   "D": 123,
+   "B": 56,
+   "A": 22
+  },
+  "tierPlanned": {
+   "W": 27,
+   "D": 88,
+   "B": 88,
+   "A": 47
+  },
+  "formatCurrent": {
+   "scenario": 112,
+   "choice": 104,
+   "nhie": 28,
+   "hold_breath": 3,
+   "black_box": 3
+  },
+  "formatPlanned": {
+   "scenario": 102,
+   "choice": 95,
+   "nhie": 37,
+   "hold_breath": 8,
+   "black_box": 8
+  },
+  "spaceshipPlanned": [
+   "spi-044",
+   "spi-100",
+   "spi-130",
+   "spi-161",
+   "spi-166",
+   "spi-205",
+   "spi-208",
+   "spi-220"
+  ]
+ },
+ "status": "PLAN. before/after, final distribution and the 30-card sample are completed in pass 3.",
+ "cards": [
+  {
+   "id": "spi-001",
+   "topic": "spi.being-watched",
+   "family": "being-watched",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Benchmark card, test-pinned. Revealing, scale kept.",
+   "flags": [
+    "pilot-frozen",
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-002",
+   "topic": "spi.edging",
+   "family": "edging",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Benchmark card, test-pinned. 'partnered sexual experience' reads clinical but cannot change.",
+   "flags": [
+    "pilot-frozen",
+    "clinical: 'partnered sexual experience' (pilot)",
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-003",
+   "topic": "spi.strip-poker",
+   "family": "strip-poker",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Benchmark card, test-pinned options.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-004",
+   "topic": "spi.sexual-positions",
+   "family": "positions",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct position preference, question and options test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-005",
+   "topic": "spi.oral-sex",
+   "family": "oral-sex",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Benchmark card, test-pinned options.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-006",
+   "topic": "spi.unspoken-fantasy",
+   "family": "fantasy",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Benchmark card, test-pinned options.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-007",
+   "topic": "spi.sex-toys",
+   "family": "sex-toys",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Toy roles, question test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-008",
+   "topic": "spi.mutual-masturbation",
+   "family": "mutual-masturbation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing. 'intercourse' is clinical but pilot-frozen.",
+   "flags": [
+    "pilot-frozen",
+    "clinical: 'intercourse' (pilot)"
+   ]
+  },
+  {
+   "id": "spi-009",
+   "topic": "spi.watching-partner",
+   "family": "watching-partner",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing, specific.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-010",
+   "topic": "spi.solo-masturbation",
+   "family": "masturbation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing solo-time disclosure.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-011",
+   "topic": "spi.orgasm-approach",
+   "family": "orgasm",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct preference.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-012",
+   "topic": "spi.power-exchange",
+   "family": "power-exchange",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold power-exchange pick.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-013",
+   "topic": "spi.roleplay",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Roleplay pick, question test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-014",
+   "topic": "spi.adult-games",
+   "family": "erotic-games",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Playful adult games.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-015",
+   "topic": "spi.sensory-play",
+   "family": "sensory",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-016",
+   "topic": "spi.talking-during-sex",
+   "family": "communication",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct preference.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-017",
+   "topic": "spi.build-up",
+   "family": "foreplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual build-up, scenario format test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-018",
+   "topic": "spi.beyond-the-bed",
+   "family": "location",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct experience, scenario format test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-019",
+   "topic": "spi.sharing-a-fantasy",
+   "family": "fantasy-sharing",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold: how to share a fantasy.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-020",
+   "topic": "spi.preferences-change",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "MILD. Reflective choice; pilot-frozen and format test-pinned. Unfreeze candidate (needs approval).",
+   "flags": [
+    "pilot-frozen",
+    "mild"
+   ]
+  },
+  {
+   "id": "spi-021",
+   "topic": "spi.who-initiates",
+   "family": "initiation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "MILD. Initiation basics; pilot-frozen. Unfreeze candidate (needs approval).",
+   "flags": [
+    "pilot-frozen",
+    "mild"
+   ]
+  },
+  {
+   "id": "spi-022",
+   "topic": "spi.familiar-or-different",
+   "family": "novelty",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "MILD. Familiar versus different; pilot-frozen. Unfreeze candidate (needs approval).",
+   "flags": [
+    "pilot-frozen",
+    "mild"
+   ]
+  },
+  {
+   "id": "spi-023",
+   "topic": "spi.imagination-or-real",
+   "family": "fantasy-vs-reality",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "MILD. Imagination versus real life; pilot-frozen. Unfreeze candidate (needs approval).",
+   "flags": [
+    "pilot-frozen",
+    "mild"
+   ]
+  },
+  {
+   "id": "spi-024",
+   "topic": "spi.late-night-messages",
+   "family": "messages",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Late-night message format, scenario format test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-025",
+   "topic": "spi.feeling-desired",
+   "family": "desire",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "MILD. Feeling desired; pilot-frozen. Unfreeze candidate (needs approval).",
+   "flags": [
+    "pilot-frozen",
+    "mild"
+   ]
+  },
+  {
+   "id": "spi-026",
+   "topic": "spi.toy-embarrassment",
+   "family": "sex-toys",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Benchmark NHIE, test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-027",
+   "topic": "spi.asked-expecting-no",
+   "family": "asking",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Benchmark NHIE, test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-028",
+   "topic": "spi.nervous-fantasy",
+   "family": "fantasy-sharing",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Benchmark NHIE, test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-029",
+   "topic": "spi.changed-my-mind",
+   "family": "curiosity",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Benchmark NHIE, test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-030",
+   "topic": "spi.shy-to-initiate",
+   "family": "initiation",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Benchmark NHIE, test-pinned.",
+   "flags": [
+    "pilot-frozen"
+   ]
+  },
+  {
+   "id": "spi-031",
+   "topic": "spi.pace-of-sex",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-032",
+   "topic": "spi.touch-pressure",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-033",
+   "topic": "spi.how-vocal",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-034",
+   "topic": "spi.first-noticed",
+   "family": "attraction",
+   "format": "choice",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "A",
+   "reason": "Mild attraction prompt (\"what do I notice first\"); flagged by the user; starter assumes familiarity.",
+   "replacementIdea": "NHIE: took someone home on the first night without planning to.",
+   "flags": [
+    "mild",
+    "repeat-flirting",
+    "has-starter",
+    "must-review-mild"
+   ]
+  },
+  {
+   "id": "spi-035",
+   "topic": "spi.wanting-more",
+   "family": "attraction",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "D",
+   "reason": "Attraction card with non-sexual triggers (excellent at something, generous).",
+   "change": "Keep \"what makes me want someone more\"; make the triggers physical and charged.",
+   "flags": [
+    "mild"
+   ]
+  },
+  {
+   "id": "spi-036",
+   "topic": "spi.private-signal",
+   "family": "initiation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Specific signal pick; the only initiation card kept besides the pilot two.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-037",
+   "topic": "spi.not-tonight",
+   "family": "initiation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Relationship counselling tone around \"not tonight\".",
+   "change": "Keep the moment after a no; make the options playful and concrete (a promise, a dare, a deal).",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-038",
+   "topic": "spi.day-of-waiting",
+   "family": "anticipation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Playful waiting game, concrete options.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-039",
+   "topic": "spi.planned-or-spontaneous",
+   "family": "anticipation",
+   "format": "choice",
+   "formatPlanned": "hold_breath",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "W",
+   "reason": "Logistics: how far ahead sex is planned.",
+   "replacementIdea": "Hold Breath: which kind of kiss (slow in a doorway, urgent against a wall, long in the dark, stolen mid-sentence).",
+   "flags": [
+    "logistical"
+   ]
+  },
+  {
+   "id": "spi-040",
+   "topic": "spi.after-interruption",
+   "family": "anticipation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Logistics: how fast I recover the mood.",
+   "change": "Ask what restarts me after an interruption; options are moves, not timings.",
+   "flags": [
+    "logistical"
+   ]
+  },
+  {
+   "id": "spi-041",
+   "topic": "spi.fantasy-staged",
+   "family": "fantasy-vs-reality",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-042",
+   "topic": "spi.staged-or-surprised",
+   "family": "fantasy-vs-reality",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-043",
+   "topic": "spi.rivals",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Rivals trope is short and goes straight to the heat.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-044",
+   "topic": "spi.stranded-strangers",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Elaborate stranded-strangers scene with a character pick; flagged by the user.",
+   "replacementIdea": "Choice (ship): hot-bunking, the shared bunk is still warm from the last shift. What do I do?",
+   "spaceship": true,
+   "flags": [
+    "mild",
+    "elaborate-setup",
+    "has-starter",
+    "must-review-mild",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-045",
+   "topic": "spi.first-night-replay",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Description assumes the pair already slept together ('the night you first slept together').",
+   "change": "Open with any first night, real or invented; remove the shared-history assumption.",
+   "flags": [
+    "assumption: assumes the pair already slept together"
+   ]
+  },
+  {
+   "id": "spi-046",
+   "topic": "spi.where-we-talk",
+   "family": "communication",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Counselling: where I can talk about sex.",
+   "change": "Reframe as the place I would finally say what I want; same family and format.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-047",
+   "topic": "spi.feedback-style",
+   "family": "communication",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Feedback style reads like relationship advice.",
+   "change": "Ask which kind of feedback would turn me on; sharper options.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-048",
+   "topic": "spi.said-it-by-text",
+   "family": "communication",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-049",
+   "topic": "spi.dirty-talk",
+   "family": "dirty-talk",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct words, includes explicit option.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-050",
+   "topic": "spi.week-before-a-visit",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Long-distance build-up; still specific.",
+   "flags": []
+  },
+  {
+   "id": "spi-051",
+   "topic": "spi.first-hour-back",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-052",
+   "topic": "spi.photo-regret",
+   "family": "long-distance",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-053",
+   "topic": "spi.the-jar",
+   "family": "erotic-games",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "One of four slip/list games (053, 108, 164, 218); keep this one as the base mechanic.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-054",
+   "topic": "spi.two-truths-and-a-fantasy",
+   "family": "erotic-games",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-055",
+   "topic": "spi.sign-they-want-me",
+   "family": "chemistry",
+   "format": "hold_breath",
+   "formatPlanned": "hold_breath",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "D",
+   "reason": "Repeated flirting prompt with mild signs.",
+   "change": "Hold Breath stays; options become the moves that would get a yes tonight.",
+   "flags": [
+    "repeat-flirting"
+   ]
+  },
+  {
+   "id": "spi-056",
+   "topic": "spi.where-the-charge-peaks",
+   "family": "chemistry",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Chemistry setting pick; keep as one of the few flirting cards.",
+   "flags": [
+    "repeat-flirting",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-057",
+   "topic": "spi.laughing-fit",
+   "family": "experiences",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-058",
+   "topic": "spi.overstated-experience",
+   "family": "experiences",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-059",
+   "topic": "spi.most-memorable-night",
+   "family": "experiences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Generic options (a setting, time, someone I wanted).",
+   "change": "Make options specific and revealing; keep topic and format.",
+   "flags": []
+  },
+  {
+   "id": "spi-060",
+   "topic": "spi.breaking-a-routine",
+   "family": "novelty",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Procedural: how a routine should be broken.",
+   "change": "Ask which routine in bed I would secretly like broken; options are the routines.",
+   "flags": []
+  },
+  {
+   "id": "spi-061",
+   "topic": "spi.only-fine-second-go",
+   "family": "novelty",
+   "format": "choice",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Procedural: what to do if something new is only fine.",
+   "replacementIdea": "NHIE: had a sex dream about someone I saw the next day.",
+   "flags": [],
+   "pass2aAdjustment": "Plan idea adjusted: \"sex dream so vivid I tried to recreate it\" keeps the novelty family and adds an action; the plan wording (sex dream about someone seen the next day) fitted the family less well."
+  },
+  {
+   "id": "spi-062",
+   "topic": "spi.avoided-position",
+   "family": "confidence",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-063",
+   "topic": "spi.after-a-long-gap",
+   "family": "confidence",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Emotional hand-holding after a long gap.",
+   "change": "Ask what I would do first after a long gap; bold options.",
+   "flags": []
+  },
+  {
+   "id": "spi-064",
+   "topic": "spi.matters-less-now",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-065",
+   "topic": "spi.late-arrival",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-066",
+   "topic": "spi.ordinary-sight",
+   "family": "turn-ons",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "D",
+   "reason": "Exposition before a mild question (someone absorbed in work).",
+   "change": "Cut the description; sharper, more physical options.",
+   "flags": []
+  },
+  {
+   "id": "spi-067",
+   "topic": "spi.sound-that-works",
+   "family": "turn-ons",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-068",
+   "topic": "spi.appetite-gap",
+   "family": "compatibility",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Relationship logistics: mismatched appetite.",
+   "replacementIdea": "Choice: a gift for the bedroom, what do I hope to unwrap?",
+   "flags": [
+    "logistical",
+    "counselling-tone"
+   ],
+   "pass2aAdjustment": "Plan idea (a wrapped gift for the bedroom) dropped: it duplicated spi-107 (The Parcel: what I hope to find in the box). Replaced by a distinct compatibility angle: which admission from my partner would turn me on most."
+  },
+  {
+   "id": "spi-069",
+   "topic": "spi.comparing-lists",
+   "family": "compatibility",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: how to compare interests.",
+   "change": "Turn it into a yes/no/maybe list hypothetical; which section I would fill in first.",
+   "flags": []
+  },
+  {
+   "id": "spi-070",
+   "topic": "spi.solo-versus-partnered",
+   "family": "masturbation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-071",
+   "topic": "spi.hold-out-contest",
+   "family": "mutual-masturbation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-072",
+   "topic": "spi.the-mirror",
+   "family": "being-watched",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-073",
+   "topic": "spi.the-long-version",
+   "family": "oral-sex",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-074",
+   "topic": "spi.furniture",
+   "family": "positions",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Starter 'Which one have we already tried?' assumes shared experience.",
+   "change": "Fix the starter only; keep the card.",
+   "flags": [
+    "assumption: starter assumes furniture already tried",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-075",
+   "topic": "spi.choosing-a-toy",
+   "family": "sex-toys",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: how to browse and choose.",
+   "change": "Ask which toy and who holds the control; drop the shopping.",
+   "flags": [],
+   "pass2aAdjustment": "Rewritten as which kind of toy rather than who holds the control: who-holds-the-control is pilot spi-007 and a toy remote is spi-240."
+  },
+  {
+   "id": "spi-076",
+   "topic": "spi.no-touch-rule",
+   "family": "edging",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-077",
+   "topic": "spi.after-orgasm",
+   "family": "orgasm",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-078",
+   "topic": "spi.rule-for-the-evening",
+   "family": "power-exchange",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-079",
+   "topic": "spi.soft-restraint",
+   "family": "power-exchange",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-080",
+   "topic": "spi.sound-play",
+   "family": "sensory",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensory warm-up; mild but earns a slot in the 25 warm-ups.",
+   "flags": []
+  },
+  {
+   "id": "spi-081",
+   "topic": "spi.private-show",
+   "family": "striptease",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-082",
+   "topic": "spi.thin-walls",
+   "family": "location",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-083",
+   "topic": "spi.time-of-day",
+   "family": "timing",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: time of day.",
+   "change": "Make it a bold either/or about the one hour I would claim; keep topic.",
+   "flags": [
+    "logistical",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-084",
+   "topic": "spi.after-sex",
+   "family": "afterwards",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Logistics: shower, snack, sleep.",
+   "change": "Ask what I want to hear or do in the ten minutes after; more revealing options.",
+   "flags": [
+    "logistical"
+   ]
+  },
+  {
+   "id": "spi-085",
+   "topic": "spi.worn-all-day",
+   "family": "clothing",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-086",
+   "topic": "spi.eye-contact",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-087",
+   "topic": "spi.overlooked-places",
+   "family": "preferences",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-088",
+   "topic": "spi.sex-tone",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-089",
+   "topic": "spi.scent",
+   "family": "attraction",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-090",
+   "topic": "spi.first-sight-or-slow",
+   "family": "attraction",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "A",
+   "reason": "Mild attraction: first sight or slow.",
+   "replacementIdea": "Choice: what it does to me to watch someone admire my partner.",
+   "flags": [
+    "mild",
+    "repeat-flirting"
+   ],
+   "pass2aAdjustment": "Plan idea (watching someone admire my partner) dropped: it needs a third party, which the Spicy brief now avoids (same reasoning as dropping spi-199). Replaced by a two-player confession: which thought about my partner would make me blush hardest."
+  },
+  {
+   "id": "spi-091",
+   "topic": "spi.wanted-or-wanting",
+   "family": "attraction",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Wanted versus wanting; one of the few attraction cards worth keeping.",
+   "flags": []
+  },
+  {
+   "id": "spi-092",
+   "topic": "spi.missed-the-signal",
+   "family": "initiation",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Mild NHIE about missing a signal.",
+   "change": "Sharper NHIE confession in the same initiation topic.",
+   "flags": []
+  },
+  {
+   "id": "spi-093",
+   "topic": "spi.first-move",
+   "family": "initiation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Elaborate scenario about timing of a first move.",
+   "change": "Cut the exposition; short choice-style scenario with bolder options.",
+   "flags": [
+    "logistical",
+    "elaborate-setup",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-094",
+   "topic": "spi.starting-more-often",
+   "family": "initiation",
+   "format": "choice",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Counselling: what would make me start things more often.",
+   "replacementIdea": "NHIE: fell asleep in the middle of a seduction.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-095",
+   "topic": "spi.hour-before",
+   "family": "anticipation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Elaborate, low-heat anticipation scenario.",
+   "change": "Shorten; options become what I would actually do in the hour.",
+   "flags": [
+    "elaborate-setup"
+   ]
+  },
+  {
+   "id": "spi-096",
+   "topic": "spi.left-early",
+   "family": "anticipation",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-097",
+   "topic": "spi.fantasy-stays-fantasy",
+   "family": "fantasy-vs-reality",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-098",
+   "topic": "spi.fantasy-cast",
+   "family": "fantasy-vs-reality",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-099",
+   "topic": "spi.committing-to-character",
+   "family": "roleplay",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "BORDERLINE: mild. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-100",
+   "topic": "spi.conference",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Mild conference roleplay on the interest scale; flagged by the user; close to boss and assistant (013).",
+   "replacementIdea": "Scenario (ship): two crew who have only spoken over comms, first time in the same cabin.",
+   "spaceship": true,
+   "flags": [
+    "mild",
+    "elaborate-setup",
+    "interest-scale",
+    "must-review-mild",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-101",
+   "topic": "spi.the-neighbours",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Elaborate scene (neighbours) with a character-pick question.",
+   "change": "Shorten; the question asks what I do on the doormat, not who I am.",
+   "flags": [
+    "elaborate-setup",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-102",
+   "topic": "spi.steering-mid-sex",
+   "family": "communication",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-103",
+   "topic": "spi.words-for-bodies",
+   "family": "communication",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Option 'Plain anatomical terms' is clinical-sounding but is a real answer.",
+   "flags": [
+    "clinical: option 'Plain anatomical terms'"
+   ]
+  },
+  {
+   "id": "spi-104",
+   "topic": "spi.regretted-line",
+   "family": "dirty-talk",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-105",
+   "topic": "spi.call-setup",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Logistics: call arrangement.",
+   "change": "Ask what I would do on the call; same long-distance topic.",
+   "flags": [
+    "logistical"
+   ]
+  },
+  {
+   "id": "spi-106",
+   "topic": "spi.itinerary",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-107",
+   "topic": "spi.the-parcel",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-108",
+   "topic": "spi.the-forfeit",
+   "family": "erotic-games",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Slip/list game; keep (see 053).",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-109",
+   "topic": "spi.clue-trail",
+   "family": "erotic-games",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Ends in the bedroom, scale kept.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-110",
+   "topic": "spi.chemistry-nothing-else",
+   "family": "chemistry",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "BORDERLINE: mild NHIE. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-111",
+   "topic": "spi.tipping-point",
+   "family": "chemistry",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "D",
+   "reason": "Elaborate; the tipping point is mild.",
+   "change": "Cut the description; keep the question and sharpen options.",
+   "flags": [
+    "repeat-flirting",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-112",
+   "topic": "spi.door-closes",
+   "family": "chemistry",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "BORDERLINE: flirting prompt. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "repeat-flirting",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-113",
+   "topic": "spi.hardest-lesson",
+   "family": "experiences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Counselling tone ('what took me longest to learn').",
+   "change": "Ask what I took longest to ask for; concrete and revealing.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-114",
+   "topic": "spi.faked-it",
+   "family": "experiences",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-115",
+   "topic": "spi.new-thing-monthly",
+   "family": "novelty",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Monthly new thing; scale kept.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-116",
+   "topic": "spi.swap-one-thing",
+   "family": "novelty",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "BORDERLINE: mild. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-117",
+   "topic": "spi.lights-on",
+   "family": "confidence",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-118",
+   "topic": "spi.held-back",
+   "family": "confidence",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-119",
+   "topic": "spi.experience-that-changed-me",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "BORDERLINE: reflective. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-120",
+   "topic": "spi.ten-years-ago",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-121",
+   "topic": "spi.mood-ender",
+   "family": "turn-ons",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-122",
+   "topic": "spi.dinner-table",
+   "family": "turn-ons",
+   "format": "hold_breath",
+   "formatPlanned": "hold_breath",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Hold Breath instinct pick; keep.",
+   "flags": []
+  },
+  {
+   "id": "spi-123",
+   "topic": "spi.dressed-and-undressed",
+   "family": "turn-ons",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-124",
+   "topic": "spi.unasked-yes",
+   "family": "compatibility",
+   "format": "black_box",
+   "formatPlanned": "black_box",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Black Box (Yes/No); strong, revealing, keep exactly.",
+   "flags": []
+  },
+  {
+   "id": "spi-125",
+   "topic": "spi.hardest-mismatch",
+   "family": "compatibility",
+   "format": "choice",
+   "formatPlanned": "hold_breath",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Counselling: hardest mismatch to live with.",
+   "replacementIdea": "Hold Breath: chased or chasing.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-126",
+   "topic": "spi.even-split",
+   "family": "compatibility",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: whose half comes first.",
+   "change": "Keep the split evening; ask what I would put in my half.",
+   "flags": [
+    "logistical",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-127",
+   "topic": "spi.solo-fuel",
+   "family": "masturbation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-128",
+   "topic": "spi.home-movie",
+   "family": "being-watched",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Description says the recording 'is deleted in the morning', implying deletion guarantees privacy.",
+   "change": "Remove the deletion rule and any privacy promise; the card is only about being filmed.",
+   "flags": [
+    "assumption: deletion implies guaranteed privacy",
+    "interest-scale",
+    "specific-concern"
+   ]
+  },
+  {
+   "id": "spi-129",
+   "topic": "spi.receiving-setup",
+   "family": "oral-sex",
+   "format": "scenario",
+   "formatPlanned": "hold_breath",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: setup and propping for receiving oral sex; flagged by the user.",
+   "replacementIdea": "Hold Breath: undressed slowly or taken straight to bed.",
+   "flags": [
+    "logistical",
+    "clinical: 'technique' and logistics register",
+    "must-review-logistical"
+   ],
+   "pass2aAdjustment": "Plan idea (undressed slowly or straight to bed) is not an oral-sex card, and \"how oral sex begins\" is spi-184. Replaced within the oral-sex family by which part I would want to last longest (Hold Breath)."
+  },
+  {
+   "id": "spi-130",
+   "topic": "spi.position-cut-short",
+   "family": "positions",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: why a position ends early (cramp, tired arms); flagged by the user.",
+   "replacementIdea": "Choice (ship): which position I would try with no gravity.",
+   "spaceship": true,
+   "flags": [
+    "logistical",
+    "must-review-logistical",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-131",
+   "topic": "spi.toy-in-the-drawer",
+   "family": "sex-toys",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Third toy NHIE with 026 and 239; distinct enough (never used).",
+   "flags": []
+  },
+  {
+   "id": "spi-132",
+   "topic": "spi.to-be-continued",
+   "family": "edging",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-133",
+   "topic": "spi.kind-of-orgasm",
+   "family": "orgasm",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-134",
+   "topic": "spi.sealed-instructions",
+   "family": "power-exchange",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-135",
+   "topic": "spi.silent-hour",
+   "family": "sensory",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-136",
+   "topic": "spi.the-entrance",
+   "family": "striptease",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-137",
+   "topic": "spi.house-sitting",
+   "family": "location",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-138",
+   "topic": "spi.quick-or-long",
+   "family": "timing",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-139",
+   "topic": "spi.morning-after",
+   "family": "afterwards",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "A",
+   "reason": "Mild morning-after replay.",
+   "change": "Sharper options (what I would text, what I would replay).",
+   "flags": [
+    "mild",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-140",
+   "topic": "spi.partner-outfit",
+   "family": "clothing",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-141",
+   "topic": "spi.after-the-row",
+   "family": "preferences",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-142",
+   "topic": "spi.over-or-under-clothes",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-143",
+   "topic": "spi.what-i-lead-with",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-144",
+   "topic": "spi.my-type",
+   "family": "attraction",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "D",
+   "reason": "Mild attraction: physical type.",
+   "change": "Make it a type in bed, not on the street.",
+   "flags": [
+    "mild",
+    "repeat-flirting"
+   ]
+  },
+  {
+   "id": "spi-145",
+   "topic": "spi.sure-or-flustered",
+   "family": "attraction",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "D",
+   "reason": "Mild attraction: confidence versus nerves.",
+   "change": "Make it about how I want a partner to be when they get close.",
+   "flags": [
+    "mild",
+    "repeat-flirting"
+   ]
+  },
+  {
+   "id": "spi-146",
+   "topic": "spi.before-we-met",
+   "family": "attraction",
+   "format": "scenario",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "A",
+   "reason": "Mild attraction: what first made me want someone I had not met.",
+   "replacementIdea": "NHIE: whispered something in public I would never say at normal volume.",
+   "flags": [
+    "mild",
+    "repeat-flirting"
+   ]
+  },
+  {
+   "id": "spi-147",
+   "topic": "spi.woken-for-sex",
+   "family": "initiation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "B",
+   "tierPlanned": "A",
+   "reason": "Description has someone woken for sex with no stated prior agreement.",
+   "change": "Make the agreement part of the premise (agreed in advance, in one clause); keep the scale.",
+   "flags": [
+    "assumption: sleeping partner, no prior agreement stated",
+    "interest-scale",
+    "specific-concern"
+   ]
+  },
+  {
+   "id": "spi-148",
+   "topic": "spi.how-to-be-asked",
+   "family": "initiation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Repeats initiation prompts (021, 036).",
+   "change": "Make it about the exact line or gesture that gets a yes from me.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-149",
+   "topic": "spi.leaving-the-day-behind",
+   "family": "anticipation",
+   "format": "scenario",
+   "formatPlanned": "black_box",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: getting from work mode into the mood.",
+   "replacementIdea": "Black Box: would I say yes to my partner taking charge of the whole night?",
+   "flags": [
+    "logistical"
+   ]
+  },
+  {
+   "id": "spi-150",
+   "topic": "spi.thinking-about-it",
+   "family": "anticipation",
+   "format": "black_box",
+   "formatPlanned": "black_box",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "A",
+   "reason": "Black Box with a mild question.",
+   "change": "Stronger Yes/No; must stay exactly Yes and No.",
+   "flags": []
+  },
+  {
+   "id": "spi-151",
+   "topic": "spi.long-meeting",
+   "family": "anticipation",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-152",
+   "topic": "spi.recurring-fantasy",
+   "family": "fantasy-vs-reality",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-153",
+   "topic": "spi.never-in-real-life",
+   "family": "fantasy-vs-reality",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-154",
+   "topic": "spi.production-budget",
+   "family": "fantasy-vs-reality",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-155",
+   "topic": "spi.who-runs-the-scene",
+   "family": "roleplay",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-156",
+   "topic": "spi.the-safe-house",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "hold_breath",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Elaborate safe-house spy scene with a character pick; flagged by the user.",
+   "replacementIdea": "Hold Breath: which invitation from my partner would I accept without thinking.",
+   "flags": [
+    "mild",
+    "elaborate-setup",
+    "has-starter",
+    "must-review-mild"
+   ]
+  },
+  {
+   "id": "spi-157",
+   "topic": "spi.wrong-number",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-158",
+   "topic": "spi.the-debrief",
+   "family": "communication",
+   "format": "scenario",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Logistics: when to debrief a bad night; flagged by the user.",
+   "replacementIdea": "NHIE: tried to recreate a scene from a film.",
+   "flags": [
+    "logistical",
+    "must-review-logistical"
+   ]
+  },
+  {
+   "id": "spi-159",
+   "topic": "spi.friends-and-our-sex-life",
+   "family": "communication",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-160",
+   "topic": "spi.not-that-one",
+   "family": "communication",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Counselling: responding to a suggestion I do not want.",
+   "change": "Make it playful and concrete; keep the skip-friendly stance.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-161",
+   "topic": "spi.eight-hours-apart",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: which hour to give up for a call across time zones.",
+   "replacementIdea": "Scenario (ship): a suggestive message that arrives twenty minutes after it was sent.",
+   "spaceship": true,
+   "flags": [
+    "logistical",
+    "has-starter",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-162",
+   "topic": "spi.the-photo",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-163",
+   "topic": "spi.call-froze",
+   "family": "long-distance",
+   "format": "nhie",
+   "formatPlanned": "black_box",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "NHIE about a video call freezing: funny but not intimate.",
+   "replacementIdea": "Black Box: is there a place on my partner's body I have never told them I love?",
+   "flags": []
+  },
+  {
+   "id": "spi-164",
+   "topic": "spi.the-menu",
+   "family": "erotic-games",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Slip/list game (see 053).",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-165",
+   "topic": "spi.best-of-three",
+   "family": "erotic-games",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-166",
+   "topic": "spi.weeks-of-looking",
+   "family": "chemistry",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Long exposition (weeks of looking).",
+   "change": "Shorten; optional spaceship setting (long voyage with a crewmate).",
+   "spaceship": true,
+   "flags": [
+    "repeat-flirting",
+    "elaborate-setup",
+    "has-starter",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-167",
+   "topic": "spi.friend-seen-differently",
+   "family": "chemistry",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "BORDERLINE: mild NHIE. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-168",
+   "topic": "spi.holiday-fling",
+   "family": "experiences",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-169",
+   "topic": "spi.plan-fell-apart",
+   "family": "experiences",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Elaborate; starter 'Which of those has already happened to us?' assumes shared history.",
+   "change": "Shorten; fix the starter; keep the comic confession.",
+   "flags": [
+    "assumption: starter assumes shared history",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-170",
+   "topic": "spi.new-bedroom",
+   "family": "experiences",
+   "format": "choice",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Mild; assumes both have been in the other's bedroom (starter too); flagged by the user.",
+   "replacementIdea": "NHIE: spent a night with someone and never learned their surname (avoid \"last name\", on the denylist).",
+   "flags": [
+    "mild",
+    "assumption: assumes both have been in the other bedroom",
+    "has-starter",
+    "must-review-mild",
+    "specific-concern"
+   ]
+  },
+  {
+   "id": "spi-171",
+   "topic": "spi.where-ideas-come-from",
+   "family": "novelty",
+   "format": "scenario",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Non-intimate: where my ideas come from.",
+   "replacementIdea": "Choice: a night with no limits except time, what do I ask for first?",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-172",
+   "topic": "spi.exact-replay",
+   "family": "novelty",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-173",
+   "topic": "spi.most-self-conscious",
+   "family": "confidence",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-174",
+   "topic": "spi.part-i-like-looked-at",
+   "family": "confidence",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-175",
+   "topic": "spi.gone-off-a-favourite",
+   "family": "change-over-time",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "BORDERLINE: mild NHIE. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-176",
+   "topic": "spi.reaction-to-new-ideas",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Counselling: how my first reaction to new ideas has changed.",
+   "replacementIdea": "NHIE: left the room mid-moment to find something and lost the mood.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-177",
+   "topic": "spi.marks-on-a-body",
+   "family": "turn-ons",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-178",
+   "topic": "spi.hardest-to-resist",
+   "family": "turn-ons",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-179",
+   "topic": "spi.small-habit",
+   "family": "turn-ons",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Mild: a partner's small habit; flagged by the user.",
+   "replacementIdea": "Choice: which confession from my partner would turn me on most.",
+   "flags": [
+    "mild",
+    "must-review-mild"
+   ]
+  },
+  {
+   "id": "spi-180",
+   "topic": "spi.what-i-would-trade",
+   "family": "compatibility",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-181",
+   "topic": "spi.a-maybe",
+   "family": "compatibility",
+   "format": "scenario",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Counselling: what to do with a maybe.",
+   "replacementIdea": "Choice: birthday wish, my partner promises one thing in bed.",
+   "flags": [
+    "counselling-tone",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-182",
+   "topic": "spi.solo-time-of-day",
+   "family": "masturbation",
+   "format": "choice",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Logistics: when solo time happens.",
+   "replacementIdea": "NHIE: asked for something halfway through sex and got exactly what I wanted.",
+   "flags": []
+  },
+  {
+   "id": "spi-183",
+   "topic": "spi.five-minute-turns",
+   "family": "mutual-masturbation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-184",
+   "topic": "spi.how-it-begins",
+   "family": "oral-sex",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-185",
+   "topic": "spi.swapping-places",
+   "family": "oral-sex",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Turn-taking logistics after oral sex.",
+   "replacementIdea": "Choice: what I would claim as my signature move.",
+   "flags": []
+  },
+  {
+   "id": "spi-186",
+   "topic": "spi.the-keeper",
+   "family": "positions",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Generic reasons (easy on my body).",
+   "change": "Make the reasons specific and sensual.",
+   "flags": []
+  },
+  {
+   "id": "spi-187",
+   "topic": "spi.how-often-to-change",
+   "family": "positions",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Logistics: how often to change position in a night.",
+   "change": "Ask which position change I always want and never ask for; keep topic and format.",
+   "flags": []
+  },
+  {
+   "id": "spi-188",
+   "topic": "spi.where-toys-live",
+   "family": "sex-toys",
+   "format": "choice",
+   "formatPlanned": "black_box",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Logistics and assumes I own toys (where I keep them); flagged by the user.",
+   "replacementIdea": "Black Box: would I use a toy my partner chose for me without seeing it first?",
+   "flags": [
+    "mild",
+    "logistical",
+    "assumption: assumes the player owns toys",
+    "has-starter",
+    "must-review-mild",
+    "must-review-logistical",
+    "specific-concern"
+   ]
+  },
+  {
+   "id": "spi-189",
+   "topic": "spi.what-gets-me-there",
+   "family": "orgasm",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-190",
+   "topic": "spi.lead-in-life-and-bed",
+   "family": "power-exchange",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-191",
+   "topic": "spi.role-swap",
+   "family": "power-exchange",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-192",
+   "topic": "spi.fabric-on-skin",
+   "family": "sensory",
+   "format": "hold_breath",
+   "formatPlanned": "hold_breath",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Hold Breath; keep.",
+   "flags": []
+  },
+  {
+   "id": "spi-193",
+   "topic": "spi.where-it-goes-in-an-evening",
+   "family": "timing",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: where sex goes in an evening.",
+   "change": "Ask what I would interrupt an ordinary evening for.",
+   "flags": [
+    "logistical"
+   ]
+  },
+  {
+   "id": "spi-194",
+   "topic": "spi.what-i-wear-to-feel-confident",
+   "family": "clothing",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "BORDERLINE: mild. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-195",
+   "topic": "spi.keeping-one-thing-on",
+   "family": "clothing",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-196",
+   "topic": "spi.chest-attention",
+   "family": "preferences",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Uses direct anatomy; fine in Spicy.",
+   "flags": []
+  },
+  {
+   "id": "spi-197",
+   "topic": "spi.handing-over-the-lead",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "BORDERLINE: mild. Retain unless pass 2 needs slots.",
+   "flags": [
+    "mild",
+    "borderline-retain"
+   ]
+  },
+  {
+   "id": "spi-198",
+   "topic": "spi.body-hair",
+   "family": "preferences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Logistics and grooming preference (body hair); flagged by the user.",
+   "replacementIdea": "Choice: a guilty pleasure in bed I would not say out loud.",
+   "flags": [
+    "logistical",
+    "must-review-logistical"
+   ]
+  },
+  {
+   "id": "spi-199",
+   "topic": "spi.other-language",
+   "family": "attraction",
+   "format": "scenario",
+   "formatPlanned": "black_box",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "A",
+   "reason": "Elaborate; hearing a partner on a call in another language.",
+   "replacementIdea": "Black Box (Yes/No): is there something my partner did recently, without meaning to, that I have not been able to stop thinking about? Attraction family, topic spi.unplanned-spark. Between the two players only; no third party.",
+   "flags": [
+    "elaborate-setup",
+    "has-starter"
+   ],
+   "replacementIdeaPrevious": "Black Box: is there a third person in any of my fantasies? (SENSITIVE: needs user OK on topic.) Dropped by user decision.",
+   "userDecision": "Drop the third-person Black Box fantasy; use a bold, consensual, two-player replacement. Authored in pass 2b."
+  },
+  {
+   "id": "spi-200",
+   "topic": "spi.strength-or-softness",
+   "family": "attraction",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-201",
+   "topic": "spi.saying-not-tonight",
+   "family": "initiation",
+   "format": "choice",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Counselling: how to say not tonight; repeats 037.",
+   "replacementIdea": "NHIE: had sex in the ten minutes before guests arrived.",
+   "flags": [
+    "counselling-tone",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-202",
+   "topic": "spi.exit-line",
+   "family": "initiation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Needless exposition (dinner with friends).",
+   "change": "Shorten; keep the signal idea.",
+   "flags": [
+    "elaborate-setup",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-203",
+   "topic": "spi.turned-down-for-a-film",
+   "family": "initiation",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "A",
+   "reason": "Mild NHIE (turned down for a film).",
+   "change": "Sharper NHIE in the same initiation topic.",
+   "flags": [
+    "mild"
+   ]
+  },
+  {
+   "id": "spi-204",
+   "topic": "spi.day-before-a-first-night",
+   "family": "anticipation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Assumes a past 'first night with someone new'; starter 'the day before ours' assumes shared history.",
+   "change": "Make it hypothetical; fix the starter.",
+   "flags": [
+    "assumption: assumes a past first night; starter assumes shared history",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-205",
+   "topic": "spi.intermission",
+   "family": "anticipation",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: how to spend the gap before round two.",
+   "change": "Shorten; optional spaceship setting (long-haul rest period).",
+   "spaceship": true,
+   "flags": [
+    "logistical",
+    "elaborate-setup",
+    "has-starter",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-206",
+   "topic": "spi.fantasy-drift",
+   "family": "fantasy-vs-reality",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-207",
+   "topic": "spi.dress-rehearsal",
+   "family": "fantasy-vs-reality",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-208",
+   "topic": "spi.the-interpreter",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REPLACE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Elaborate interpreter scene; flagged by the user.",
+   "replacementIdea": "Scenario (ship): shore leave after a long voyage, what do I do first?",
+   "spaceship": true,
+   "flags": [
+    "mild",
+    "elaborate-setup",
+    "has-starter",
+    "must-review-mild",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-209",
+   "topic": "spi.wedding-table",
+   "family": "roleplay",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Elaborate wedding scene.",
+   "change": "Shorten; options are what I do, not who I am.",
+   "flags": [
+    "elaborate-setup"
+   ]
+  },
+  {
+   "id": "spi-210",
+   "topic": "spi.stalled-scene",
+   "family": "roleplay",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Mild logistics: what rescues a stalled roleplay.",
+   "change": "Sharper options; keep the topic.",
+   "flags": []
+  },
+  {
+   "id": "spi-211",
+   "topic": "spi.close-signal",
+   "family": "communication",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-212",
+   "topic": "spi.one-question",
+   "family": "communication",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-213",
+   "topic": "spi.talker-or-listener",
+   "family": "dirty-talk",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-214",
+   "topic": "spi.read-aloud",
+   "family": "long-distance",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-215",
+   "topic": "spi.directed-on-camera",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Scale kept.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-216",
+   "topic": "spi.scheduled-message",
+   "family": "long-distance",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Mild: when I would schedule a message.",
+   "change": "Make the message itself the question; delayed-delivery idea.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-217",
+   "topic": "spi.lost-on-purpose",
+   "family": "erotic-games",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-218",
+   "topic": "spi.bingo-card",
+   "family": "erotic-games",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Elaborate bingo mechanics.",
+   "change": "Shorten; keep the free-square question.",
+   "flags": [
+    "elaborate-setup",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-219",
+   "topic": "spi.testing-the-signal",
+   "family": "chemistry",
+   "format": "choice",
+   "formatPlanned": "black_box",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Repeated flirting prompt: testing whether attraction is mutual.",
+   "replacementIdea": "Black Box: would I leave my partner a voice note describing what I want tonight?",
+   "flags": [
+    "repeat-flirting"
+   ]
+  },
+  {
+   "id": "spi-220",
+   "topic": "spi.the-key-card",
+   "family": "chemistry",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Mild: the key-card scene is all waiting and no heat; flagged by the user.",
+   "change": "Raise the heat of the options; optional spaceship twist (cabin hatch panel fails).",
+   "spaceship": true,
+   "flags": [
+    "mild",
+    "repeat-flirting",
+    "elaborate-setup",
+    "has-starter",
+    "must-review-mild",
+    "spaceship-planned"
+   ]
+  },
+  {
+   "id": "spi-221",
+   "topic": "spi.where-chemistry-lands",
+   "family": "chemistry",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "D",
+   "reason": "Clinical-sounding body-location question.",
+   "change": "Make it what my body does when I want someone, in plain words.",
+   "flags": [
+    "repeat-flirting",
+    "clinical: clinical body-location framing"
+   ]
+  },
+  {
+   "id": "spi-222",
+   "topic": "spi.courier-at-the-door",
+   "family": "experiences",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-223",
+   "topic": "spi.surprised-by-myself",
+   "family": "experiences",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-224",
+   "topic": "spi.how-many-new-things",
+   "family": "novelty",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Procedural: how much of a night is new.",
+   "change": "Ask which new thing I would add first; concrete.",
+   "flags": [
+    "logistical"
+   ]
+  },
+  {
+   "id": "spi-225",
+   "topic": "spi.the-scorecard",
+   "family": "novelty",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Procedural: scoring a new idea.",
+   "replacementIdea": "Scenario: a whole day with no phones in the house, what do I do first?",
+   "flags": [
+    "logistical",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-226",
+   "topic": "spi.first-undressing",
+   "family": "confidence",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Starter 'Which of those did we have?' assumes shared history; mild logistics.",
+   "change": "Fix the starter; sharpen options.",
+   "flags": [
+    "assumption: starter assumes shared history",
+    "has-starter"
+   ]
+  },
+  {
+   "id": "spi-227",
+   "topic": "spi.self-conscious-fix",
+   "family": "confidence",
+   "format": "choice",
+   "formatPlanned": "hold_breath",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Counselling and near-duplicate of 173 (self-conscious in the middle of sex).",
+   "replacementIdea": "Hold Breath: the first thing I would take off my partner.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-228",
+   "topic": "spi.wanting-first",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-229",
+   "topic": "spi.what-improved",
+   "family": "change-over-time",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Reflective counselling: what has improved over the years.",
+   "replacementIdea": "Choice: which reaction from my partner I would be proudest to cause.",
+   "flags": [
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-230",
+   "topic": "spi.where-the-eye-goes",
+   "family": "turn-ons",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-231",
+   "topic": "spi.way-of-moving",
+   "family": "turn-ons",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-232",
+   "topic": "spi.ideal-week",
+   "family": "compatibility",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "B",
+   "reason": "Logistics: how often in a week (flagged by the user).",
+   "change": "Make it a bold hypothetical: a week with nothing else on.",
+   "flags": [
+    "logistical",
+    "has-starter",
+    "must-review-logistical"
+   ]
+  },
+  {
+   "id": "spi-233",
+   "topic": "spi.try-once",
+   "family": "compatibility",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-234",
+   "topic": "spi.different-speeds",
+   "family": "compatibility",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Relationship counselling: different speeds.",
+   "change": "Playful and concrete; or fold into a pace question.",
+   "flags": [
+    "logistical",
+    "counselling-tone"
+   ]
+  },
+  {
+   "id": "spi-235",
+   "topic": "spi.solo-time-rises",
+   "family": "masturbation",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Revealing confession or disclosure. Non-graphic, distinct.",
+   "flags": []
+  },
+  {
+   "id": "spi-236",
+   "topic": "spi.while-i-dress",
+   "family": "being-watched",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "W",
+   "tierPlanned": "W",
+   "reason": "Sensual warm-up. Specific, answerable by both, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-237",
+   "topic": "spi.heard-while-giving",
+   "family": "oral-sex",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-238",
+   "topic": "spi.wondering-about-a-position",
+   "family": "positions",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-239",
+   "topic": "spi.toy-in-the-suitcase",
+   "family": "sex-toys",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-240",
+   "topic": "spi.the-remote",
+   "family": "sex-toys",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-241",
+   "topic": "spi.what-breaks-me",
+   "family": "edging",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-242",
+   "topic": "spi.how-many",
+   "family": "orgasm",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-243",
+   "topic": "spi.hands-at-the-finish",
+   "family": "orgasm",
+   "format": "choice",
+   "formatPlanned": "choice",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-244",
+   "topic": "spi.the-count",
+   "family": "power-exchange",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Scale kept.",
+   "flags": [
+    "interest-scale"
+   ]
+  },
+  {
+   "id": "spi-245",
+   "topic": "spi.the-tasting",
+   "family": "sensory",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "REWRITE",
+   "tierCurrent": "W",
+   "tierPlanned": "B",
+   "reason": "Mild: tasting food blindfolded (flagged by the user).",
+   "change": "Stronger sensory content tied to the partner; keep topic.",
+   "flags": [
+    "mild",
+    "must-review-mild"
+   ]
+  },
+  {
+   "id": "spi-246",
+   "topic": "spi.hourly-rule",
+   "family": "striptease",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "B",
+   "tierPlanned": "B",
+   "reason": "Bold hypothetical or fantasy. Distinct idea, text already tight.",
+   "flags": []
+  },
+  {
+   "id": "spi-247",
+   "topic": "spi.room-by-room",
+   "family": "location",
+   "format": "scenario",
+   "formatPlanned": "scenario",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": [
+    "assumption: assumes sex at 'my place' (an option covers none)"
+   ]
+  },
+  {
+   "id": "spi-248",
+   "topic": "spi.alarm-for-sex",
+   "family": "timing",
+   "format": "nhie",
+   "formatPlanned": "nhie",
+   "decision": "RETAIN",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Direct, concrete preference. Distinct concept, no fix needed.",
+   "flags": []
+  },
+  {
+   "id": "spi-249",
+   "topic": "spi.the-clean-up",
+   "family": "afterwards",
+   "format": "scenario",
+   "formatPlanned": "nhie",
+   "decision": "REPLACE",
+   "tierCurrent": "D",
+   "tierPlanned": "D",
+   "reason": "Logistics: cleaning up (flagged by the user).",
+   "replacementIdea": "NHIE: reread old messages from a partner to get in the mood.",
+   "flags": [
+    "logistical",
+    "must-review-logistical"
+   ]
+  },
+  {
+   "id": "spi-250",
+   "topic": "spi.clothes-free-day",
+   "family": "clothing",
+   "format": "black_box",
+   "formatPlanned": "black_box",
+   "decision": "RETAIN",
+   "tierCurrent": "A",
+   "tierPlanned": "A",
+   "reason": "Black Box (Yes/No); keep exactly.",
+   "flags": []
+  }
+ ]
+}

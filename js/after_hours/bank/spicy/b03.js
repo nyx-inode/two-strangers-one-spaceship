@@ -1,6 +1,6 @@
 // SPICY 18+ bank, batch 3 (ids 141-195). One authored entry per object; ids are stable and never reused.
 // Families follow docs/AIRLOCK_TOPIC_PLAN.md (Spicy 18+ section). The pilot (spi-001..030), batch 1 and batch 2 are frozen.
-// 23 scenario, 24 choice, 6 Never Have I Ever, 1 hold breath, 1 black box (Yes/No only; mutual reveal).
+// 17 scenario, 22 choice, 10 Never Have I Ever, 2 hold breath, 4 black box (Yes/No only; mutual reveal). Editorial refinement applied; see docs/AIRLOCK_SPICY_REFINEMENT_REVIEW.md.
 // Voice: candid, playful, specific, non-graphic. No definitions, reassurance or erotic narrative; the consent screens carry that.
 import { SPICY_SCALE } from '../../validate.js';
 
@@ -27,46 +27,43 @@ export const SPICY_B03 = [
   // ---- attraction (3) ----
   {
     id: 'spi-144', category: 'spicy_18', topic: 'spi.my-type', family: 'attraction', format: 'choice', shuffle: true,
-    question: 'Do I have a physical type?',
-    options: ['Yes, and I keep choosing it', 'I had one until someone broke the pattern', 'No, it is always one specific person', 'My type is a feeling, not a look'],
+    question: 'What kind of lover is my type in bed?',
+    options: ['The confident one who knows exactly what they want', 'The playful one who turns everything into a game', 'The slow one who makes me wait for it', 'The intense one who never looks away'],
   },
   {
     id: 'spi-145', category: 'spicy_18', topic: 'spi.sure-or-flustered', family: 'attraction', format: 'choice', shuffle: true,
-    question: 'In someone I want, which is more attractive: total confidence or visible nerves?',
-    options: ['Total confidence, they know what they are doing', 'Confidence that slips when I get close', 'Nerves they cannot quite hide', 'Nerves, but they go ahead anyway'],
+    question: 'When my partner finally gets close, how do I want them to act?',
+    options: ['Dead calm, completely in control', 'A little nervous, hands not quite steady', 'Hungry, with no pretence of patience', 'Teasing, with a smile that gives nothing away'],
   },
   {
-    id: 'spi-146', category: 'spicy_18', topic: 'spi.before-we-met', family: 'attraction', format: 'scenario', shuffle: true,
-    title: 'Before We Met',
-    description: 'Before two people meet there is already something to go on: a photograph, a voice, a handful of messages. Attraction can start at any of them, long before anyone is in the same room, and it does not always survive the introduction.',
-    question: 'What first made me want someone I had not yet met?',
-    options: ['A photograph', 'A voice', 'The way they wrote', 'A friend\'s description of them'],
+    id: 'spi-146', category: 'spicy_18', topic: 'spi.whispered-in-a-crowd', family: 'dirty-talk', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: whispered something filthy to someone in a crowded room that I would never say at normal volume.',
+    options: ['I have.', "I haven't."],
+    starter: 'What did you whisper?',
   },
   // ---- initiation (2) ----
   {
     id: 'spi-147', category: 'spicy_18', topic: 'spi.woken-for-sex', family: 'initiation', format: 'scenario', shuffle: false,
     title: 'Woken Up to It',
-    description: 'Half asleep, in the dark, to a hand on your hip, a warm mouth at your shoulder and a slow press against your back. Nothing has been said and there is no hurry. The start of it belongs to someone else, and you are not yet fully awake.',
+    description: 'You asked to be woken this way the night before, and you both agreed on the limits, which you each understood the same way. Half asleep in the dark, you feel a hand on your hip, a warm mouth at your shoulder and a slow press against your back. There is no hurry, and you are not yet fully awake.',
     question: 'How appealing is being woken up for sex?',
     options: SCALE,
   },
   {
     id: 'spi-148', category: 'spicy_18', topic: 'spi.how-to-be-asked', family: 'initiation', format: 'choice', shuffle: true,
-    question: 'Which way of being asked for sex works best on me?',
-    options: ['A plain question', 'A hand and a look, no words', 'A hint I could ignore if I wanted to', 'A proposal with a time attached'],
-    starter: 'How would you ask me, if you could only pick one way?',
+    question: 'What is the boldest way I would ask my partner for sex?',
+    options: ['Out loud, in plain words, with no dressing it up', 'A text spelling out exactly what I have planned for them', 'Wordlessly, leading them to the bedroom by the hand', 'A whisper in their ear in a room full of people'],
+    starter: 'Show me how you would ask.',
   },
   // ---- anticipation (3) ----
   {
-    id: 'spi-149', category: 'spicy_18', topic: 'spi.leaving-the-day-behind', family: 'anticipation', format: 'scenario', shuffle: true,
-    title: 'Leaving the Day Behind',
-    description: 'It is gone eight, the laptop has only just shut, and the evening was supposed to end in bed. Your head is still in the inbox. Between a long day and wanting anything at all there is a gap, and something has to get you across it.',
-    question: 'What gets me from work mode into the mood?',
-    options: ['A shower and a change of clothes', 'A walk or a workout', 'My phone out of the room', 'My partner\'s hands before I have finished thinking', 'The last chore taken off my plate'],
+    id: 'spi-149', category: 'spicy_18', topic: 'spi.control-of-the-night', family: 'power-exchange', format: 'black_box', shuffle: false,
+    question: 'Would I give my partner control of a whole night, within limits we have both agreed and with the right to stop at any moment?',
+    options: ['Yes', 'No'],
   },
   {
     id: 'spi-150', category: 'spicy_18', topic: 'spi.thinking-about-it', family: 'anticipation', format: 'black_box', shuffle: false,
-    question: 'Have I been thinking about sex with my partner more than usual this week?',
+    question: 'Is there something specific I have been planning to do to my partner the next time we are alone?',
     options: ['Yes', 'No'],
   },
   {
@@ -100,12 +97,9 @@ export const SPICY_B03 = [
     options: ['Me, writing it as it unfolds', 'My partner, with me following', 'Both of us, trading ideas as we go', 'Nobody, we agree the whole story first'],
   },
   {
-    id: 'spi-156', category: 'spicy_18', topic: 'spi.the-safe-house', family: 'roleplay', format: 'scenario', shuffle: true,
-    title: 'The Safe House',
-    description: 'Two agents in a borrowed flat, waiting for a message that will not arrive until morning. The curtains stay closed, the phone stays face down, and the long hours of waiting turn the cover story into something neither of them can keep up.',
-    question: 'Which agent would I be in the safe house?',
-    options: ['The calm one who has done this before', 'The restless one who cannot sit still', 'The one who finally says what the cover story is hiding', 'The one who keeps checking the window'],
-    starter: 'What is my cover name?',
+    id: 'spi-156', category: 'spicy_18', topic: 'spi.accepted-before-asked', family: 'initiation', format: 'hold_breath', shuffle: true, timerSeconds: 15,
+    question: 'Which invitation from my partner would I accept before they finished asking?',
+    options: ['Take the whole afternoon off with me', 'Come and join me in the shower', 'Come upstairs, I have an idea', 'Stay in tonight and wear nothing'],
   },
   {
     id: 'spi-157', category: 'spicy_18', topic: 'spi.wrong-number', family: 'roleplay', format: 'scenario', shuffle: false,
@@ -116,11 +110,10 @@ export const SPICY_B03 = [
   },
   // ---- communication (3) ----
   {
-    id: 'spi-158', category: 'spicy_18', topic: 'spi.the-debrief', family: 'communication', format: 'scenario', shuffle: true,
-    title: 'The Debrief',
-    description: 'A night that did not go well: the rhythm was off, the mood slipped, something fell flat. Talking about it is awkward at any hour, and the timing decides how much of it can actually be said.',
-    question: 'When would I want to talk about a night that went wrong?',
-    options: ['Straight away, still in bed', 'The next morning, over coffee', 'By text, once the day is under way', 'Never in words, I would rather fix it next time'],
+    id: 'spi-158', category: 'spicy_18', topic: 'spi.pause-and-try', family: 'communication', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: paused a film in the middle of a sex scene to say we should try exactly that.',
+    options: ['I have.', "I haven't."],
+    starter: 'Which scene was it?',
   },
   {
     id: 'spi-159', category: 'spicy_18', topic: 'spi.friends-and-our-sex-life', family: 'communication', format: 'choice', shuffle: true,
@@ -130,18 +123,17 @@ export const SPICY_B03 = [
   {
     id: 'spi-160', category: 'spicy_18', topic: 'spi.not-that-one', family: 'communication', format: 'scenario', shuffle: true,
     title: 'Not That One',
-    description: 'Your partner suggests something you have no interest in. The reply is usually decided in a second, and it shapes whether the next suggestion ever gets made. Tone, timing and what you offer in its place all count.',
-    question: 'What do I say when my partner suggests something I have no interest in?',
-    options: ['A clear no and a different idea in its place', 'Not yet, and a question about why it appeals', 'A laugh, then a plain no', 'A pause, and a longer conversation later'],
+    description: 'Your partner leans in and whispers an idea you want no part of. There is no scene and no sulking, only a quick, honest answer that keeps the mood alive, and maybe a counter-offer that lands better than the first try.',
+    question: 'What do I do when my partner whispers an idea I want no part of?',
+    options: ['A grin and a flat no, then a better idea of my own', 'Not that one, but tell me what made you think of it', 'A raised eyebrow, then I steer us somewhere else', 'A kiss, and a counter-offer in their ear'],
   },
   // ---- long-distance (3) ----
   {
-    id: 'spi-161', category: 'spicy_18', topic: 'spi.eight-hours-apart', family: 'long-distance', format: 'scenario', shuffle: true,
-    title: 'Eight Hours Apart',
-    description: 'Your partner is eight hours ahead, so every call lands at somebody\'s odd hour: the end of their night or the start of your morning. How badly you want the call decides which hour you give up.',
-    question: 'Which hour would I give up for a call?',
-    options: ['Before dawn, still half asleep', 'A lunch break with ten minutes to spare', 'Midnight, with the house quiet', 'A slow Sunday afternoon with nothing else on'],
-    starter: 'Which hour have you already given up for me?',
+    id: 'spi-161', category: 'spicy_18', topic: 'spi.late-arriving-message', family: 'long-distance', format: 'scenario', shuffle: true,
+    title: 'Twenty Minutes Late',
+    description: 'On a long haul aboard the ship, every message crosses the dark and arrives twenty minutes after it was sent. Your partner\'s latest is suggestive, and by the time it reaches you they have already moved on to something else. You can answer straight away, or let them wait.',
+    question: 'What would I send back to a suggestive message that took twenty minutes to arrive?',
+    options: ['A description of exactly what I would do if they were here', 'A whispered voice note', 'One word that leaves them guessing', 'Nothing yet, so they wait the same twenty minutes'],
   },
   {
     id: 'spi-162', category: 'spicy_18', topic: 'spi.the-photo', family: 'long-distance', format: 'scenario', shuffle: true,
@@ -151,9 +143,9 @@ export const SPICY_B03 = [
     options: ['A mirror shot, half dressed', 'A fully clothed picture with an obvious message', 'A picture of them in something of mine', 'A selfie taken the moment they wake'],
   },
   {
-    id: 'spi-163', category: 'spicy_18', topic: 'spi.call-froze', family: 'long-distance', format: 'nhie', shuffle: false,
-    question: 'Never Have I Ever: had a video call freeze at the worst possible moment.',
-    options: ['I have.', "I haven't."],
+    id: 'spi-163', category: 'spicy_18', topic: 'spi.unsaid-favourite-place', family: 'attraction', format: 'black_box', shuffle: false,
+    question: 'Is there a place on my partner\'s body that I love and have never told them so?',
+    options: ['Yes', 'No'],
   },
   // ---- erotic-games (2) ----
   {
@@ -172,7 +164,7 @@ export const SPICY_B03 = [
   {
     id: 'spi-166', category: 'spicy_18', topic: 'spi.weeks-of-looking', family: 'chemistry', format: 'scenario', shuffle: true,
     title: 'Weeks of Looking',
-    description: 'You both know. Nobody has said anything, and the weeks go by with looks that last a beat too long, a hand that brushes a sleeve and a lot of careful conversation about nothing. The tension is the evidence, and one of you will have to name it.',
+    description: 'Months into a long voyage aboard the ship, two crew members have run out of ways to pretend. Every shift change brings a look that lasts a beat too long and a conversation that stops a second too soon. Everyone can feel it, and one of you will have to say it.',
     question: 'How long would I let the tension run before saying something?',
     options: ['Until the next time we are alone', 'A week or two', 'Months, because I enjoy the strain', 'Until the next day at the latest'],
     starter: 'Which one of us would crack first?',
@@ -191,25 +183,22 @@ export const SPICY_B03 = [
   {
     id: 'spi-169', category: 'spicy_18', topic: 'spi.plan-fell-apart', family: 'experiences', format: 'scenario', shuffle: true,
     title: 'The Plan That Fell Apart',
-    description: 'You planned the evening in detail, down to the running order. Then something went wrong in a small way, and then in a bigger one. The night became a story you tell later, with the worst part told first.',
+    description: 'You planned the evening down to the running order. Then the outfit gave out, the phone rang, and the whole night became a story you only tell with the worst part first.',
     question: 'What wrecked my most carefully planned night?',
     options: ['The outfit giving out', 'Someone arriving early or phoning at the wrong moment', 'Something breaking under us', 'One of us falling asleep'],
-    starter: 'Which of those has already happened to us?',
+    starter: 'Which of those has happened to you?',
   },
   {
-    id: 'spi-170', category: 'spicy_18', topic: 'spi.new-bedroom', family: 'experiences', format: 'choice', shuffle: true,
-    question: 'In a new partner\'s bedroom, what do I look at first?',
-    options: ['The bed and whatever is beside it', 'The bookshelf', 'The state of the sheets', 'The way out'],
-    starter: 'What did you look at first in mine?',
+    id: 'spi-170', category: 'spicy_18', topic: 'spi.nameless-night', family: 'experiences', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: spent the night with someone and never learned their surname.',
+    options: ['I have.', "I haven't."],
+    starter: 'How did that night start?',
   },
   // ---- novelty (2) ----
   {
-    id: 'spi-171', category: 'spicy_18', topic: 'spi.where-ideas-come-from', family: 'novelty', format: 'scenario', shuffle: true,
-    title: 'Where Ideas Come From',
-    description: 'Nobody invents every idea from scratch. Something puts a thought in your head, and a few weeks later it turns up in the bedroom wearing a different name. Sooner or later you can usually trace it back to where it started.',
-    question: 'Where do my new ideas about sex usually come from?',
-    options: ['Something I read', 'Something I watched', 'A remark from a friend', 'My own head, usually at a bad moment'],
-    starter: 'Where did the last one come from?',
+    id: 'spi-171', category: 'spicy_18', topic: 'spi.nothing-but-time', family: 'novelty', format: 'choice', shuffle: true,
+    question: 'Given one night with nothing to stop us but the clock, what would I ask my partner for first?',
+    options: ['Their undivided attention, hands first', 'To be undressed one piece at a time', 'To watch them lose control', 'The thing I have never dared ask for'],
   },
   {
     id: 'spi-172', category: 'spicy_18', topic: 'spi.exact-replay', family: 'novelty', format: 'choice', shuffle: true,
@@ -237,9 +226,9 @@ export const SPICY_B03 = [
     options: ['I have.', "I haven't."],
   },
   {
-    id: 'spi-176', category: 'spicy_18', topic: 'spi.reaction-to-new-ideas', family: 'change-over-time', format: 'choice', shuffle: true,
-    question: 'How has my first reaction to a new idea in bed changed?',
-    options: ['I agree to more than I used to', 'I turn down more than I used to', 'I ask more questions before deciding', 'I bring up more ideas of my own'],
+    id: 'spi-176', category: 'spicy_18', topic: 'spi.left-to-fetch-it', family: 'experiences', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: left the bed in the middle of the moment to fetch something and come back to a cold room.',
+    options: ['I have.', "I haven't."],
   },
   // ---- turn-ons (3) ----
   {
@@ -251,13 +240,13 @@ export const SPICY_B03 = [
   },
   {
     id: 'spi-178', category: 'spicy_18', topic: 'spi.hardest-to-resist', family: 'turn-ons', format: 'choice', shuffle: true,
-    question: 'Which version of my partner is hardest to resist?',
-    options: ['Just out of the shower', 'Just out of bed', 'Dressed for work', 'Dressed for a night out'],
+    question: 'Which version of my partner would make me cancel everything to get them alone?',
+    options: ['Just out of the shower, still damp', 'Just out of bed, warm and rumpled', 'Dressed for work, and all I can think about is undressing them', 'Dressed for a night out, looking like trouble'],
   },
   {
-    id: 'spi-179', category: 'spicy_18', topic: 'spi.small-habit', family: 'turn-ons', format: 'choice', shuffle: true,
-    question: 'Which small habit of my partner\'s does more than it should?',
-    options: ['Rolling up their sleeves', 'Humming while they concentrate', 'Pushing their hair back with one hand', 'Taking off their watch at the end of the day'],
+    id: 'spi-179', category: 'spicy_18', topic: 'spi.walked-in-on', family: 'turn-ons', format: 'choice', shuffle: true,
+    question: 'What would I most like to walk in on my partner doing?',
+    options: ['Starting without me', 'Waiting on the bed, ready for me', 'Reading something filthy and trying not to blush', 'Rehearsing a line meant for me in the mirror'],
   },
   // ---- compatibility (2) ----
   {
@@ -267,18 +256,15 @@ export const SPICY_B03 = [
     starter: 'Which would you give up tonight?',
   },
   {
-    id: 'spi-181', category: 'spicy_18', topic: 'spi.a-maybe', family: 'compatibility', format: 'scenario', shuffle: true,
-    title: 'A Maybe',
-    description: 'You suggest something and the answer is maybe. It is not a yes and it is not a no. What happens to a maybe afterwards depends on whoever asked, and on whether it ever gets mentioned again.',
-    question: 'When my partner says maybe to my idea, what do I do?',
-    options: ['Ask what would make it a yes', 'Park it and raise it again in a month', 'Treat it as a no and drop it', 'Offer a smaller version'],
-    starter: 'Which of my ideas is still a maybe?',
+    id: 'spi-181', category: 'spicy_18', topic: 'spi.birthday-promise', family: 'compatibility', format: 'choice', shuffle: true,
+    question: 'For my birthday, which promise would I want from my partner in bed?',
+    options: ['A whole night of being worshipped, in no hurry', 'A day in bed with the phones off and nowhere to be', 'A surprise they have planned, with no hints', 'Total control, mine to direct'],
   },
   // ---- masturbation (1) ----
   {
-    id: 'spi-182', category: 'spicy_18', topic: 'spi.solo-time-of-day', family: 'masturbation', format: 'choice', shuffle: true,
-    question: 'When does solo time usually happen for me?',
-    options: ['First thing, before the day starts', 'In the shower', 'Late at night in bed', 'Whenever the place is empty'],
+    id: 'spi-182', category: 'spicy_18', topic: 'spi.asked-mid-way', family: 'communication', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: asked for something halfway through sex and been given exactly what I wanted.',
+    options: ['I have.', "I haven't."],
   },
   // ---- mutual-masturbation (1) ----
   {
@@ -298,29 +284,28 @@ export const SPICY_B03 = [
     starter: 'Which opening do we skip too often?',
   },
   {
-    id: 'spi-185', category: 'spicy_18', topic: 'spi.swapping-places', family: 'oral-sex', format: 'choice', shuffle: true,
-    question: 'After one of us has received oral sex, when does the other\'s turn come?',
-    options: ['Straight away, we swap places', 'After a break the same night', 'On another night, with the debt noted', 'We never keep count'],
+    id: 'spi-185', category: 'spicy_18', topic: 'spi.signature-move', family: 'confidence', format: 'choice', shuffle: true,
+    question: 'What is my signature move in bed?',
+    options: ['A kiss that starts at the neck and takes its time', 'A look that holds until they give in', 'A whispered line I only use when I mean it', 'Hands that never seem to hurry'],
   },
   // ---- positions (2) ----
   {
     id: 'spi-186', category: 'spicy_18', topic: 'spi.the-keeper', family: 'positions', format: 'scenario', shuffle: true,
     title: 'The Keeper',
-    description: 'Think of the position you would put on a short list of keepers. It earned its place for a reason that has little to do with how it looks, and the reason is usually the first thing you would say if asked to defend it.',
+    description: 'Think of the position that would make your short list of keepers. It earned its place for a reason that has little to do with how it looks, and you can feel exactly why every time you land in it.',
     question: 'What makes a position a keeper for me?',
-    options: ['It is easy on my body', 'It keeps us close', 'It gives me control of the pace', 'It gives me a good view of my partner'],
+    options: ['Skin against skin from head to toe', 'How deeply it lets me feel them', 'The control it gives me over the pace', 'The view of my partner losing themselves'],
   },
   {
     id: 'spi-187', category: 'spicy_18', topic: 'spi.how-often-to-change', family: 'positions', format: 'choice', shuffle: true,
-    question: 'How often do I want to change position in one night?',
-    options: ['Not at all, one does the job', 'Once or twice', 'Often, I like the variety', 'Whenever the moment pulls us somewhere new'],
+    question: 'Which change of position do I always want and never ask for?',
+    options: ['Rolling over so I end up on top', 'Rolling over so my partner takes over', 'Slowing everything down halfway through', 'Moving to where we can see each other\'s faces'],
   },
   // ---- sex-toys (1) ----
   {
-    id: 'spi-188', category: 'spicy_18', topic: 'spi.where-toys-live', family: 'sex-toys', format: 'choice', shuffle: true,
-    question: 'Where do I keep my toys?',
-    options: ['In the bedside drawer, within reach', 'In a locked box, out of sight', 'At the back of a wardrobe, in an old bag', 'On display, as nobody else\'s business'],
-    starter: 'Where would you keep yours?',
+    id: 'spi-188', category: 'spicy_18', topic: 'spi.unseen-toy', family: 'sex-toys', format: 'black_box', shuffle: false,
+    question: 'Would I use a toy my partner chose for me without my seeing it first?',
+    options: ['Yes', 'No'],
   },
   // ---- orgasm (1) ----
   {
@@ -350,10 +335,10 @@ export const SPICY_B03 = [
   // ---- timing (1) ----
   {
     id: 'spi-193', category: 'spicy_18', topic: 'spi.where-it-goes-in-an-evening', family: 'timing', format: 'scenario', shuffle: true,
-    title: 'Where It Goes in an Evening',
-    description: 'Most couples have a fixed order for an evening: home, dinner, clearing up, television, bed. Sex slips in somewhere along it, and the slot it takes changes everything around it. The order is rarely discussed, only inherited.',
-    question: 'Where does sex go in my ideal evening?',
-    options: ['Before dinner, with an appetite', 'After dinner, once everything is cleared away', 'Instead of dinner', 'Wherever it falls'],
+    title: 'Dropping Everything',
+    description: 'An ordinary evening: a film half watched, dinner dishes still in the sink, an alarm already set for tomorrow. Then your partner does one small thing, and everything else stops mattering. Some things are worth abandoning a whole evening for.',
+    question: 'What would it take to make me drop an ordinary evening and head straight to bed?',
+    options: ['One sentence, said low in my ear', 'A hand on the back of my neck', 'Being told exactly what is planned', 'A look across the room'],
   },
   // ---- clothing (2) ----
   {

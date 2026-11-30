@@ -44,8 +44,8 @@ Authored entries rejected by the bank validator: 0. Bank-level issues reported b
 | Romantic | 238 (95.2%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 12 (4.8%) | 250 |
 | Deep | 240 (96.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 10 (4.0%) | 250 |
 | Funny | 171 (57.0%) | 117 (39.0%) | 0 (0.0%) | 5 (1.7%) | 7 (2.3%) | 300 |
-| Spicy 18+ | 104 (41.6%) | 28 (11.2%) | 112 (44.8%) | 3 (1.2%) | 3 (1.2%) | 250 |
-| **Bank** | 753 (71.7%) | 145 (13.8%) | 112 (10.7%) | 8 (0.8%) | 32 (3.0%) | 1050 |
+| Spicy 18+ | 95 (38.0%) | 37 (14.8%) | 102 (40.8%) | 8 (3.2%) | 8 (3.2%) | 250 |
+| **Bank** | 744 (70.9%) | 154 (14.7%) | 102 (9.7%) | 13 (1.2%) | 37 (3.5%) | 1050 |
 
 ## 3. Families
 
@@ -56,7 +56,7 @@ Flag threshold: a family above 12% of its category (`bank_check --strict` makes 
 | Romantic | 35 | `dates` | 15 | 6.0% | ok |
 | Deep | 38 | `dilemmas` | 14 | 5.6% | ok |
 | Funny | 39 | `crew-incidents` | 28 | 9.3% | ok |
-| Spicy 18+ | 41 | `roleplay` | 13 | 5.2% | ok |
+| Spicy 18+ | 41 | `communication` | 12 | 4.8% | ok |
 
 ### Romantic families (35)
 
@@ -189,45 +189,45 @@ Flag threshold: a family above 12% of its category (`bank_check --strict` makes 
 
 | Family | Cards | Share |
 |---|---:|---:|
-| `roleplay` | 13 | 5.2% |
+| `communication` | 12 | 4.8% |
+| `experiences` | 12 | 4.8% |
 | `initiation` | 12 | 4.8% |
-| `long-distance` | 12 | 4.8% |
 | `preferences` | 12 | 4.8% |
-| `communication` | 11 | 4.4% |
-| `anticipation` | 10 | 4.0% |
+| `roleplay` | 12 | 4.8% |
+| `long-distance` | 11 | 4.4% |
 | `attraction` | 10 | 4.0% |
-| `chemistry` | 10 | 4.0% |
 | `compatibility` | 10 | 4.0% |
-| `experiences` | 10 | 4.0% |
 | `fantasy-vs-reality` | 10 | 4.0% |
 | `turn-ons` | 10 | 4.0% |
-| `change-over-time` | 9 | 3.6% |
+| `anticipation` | 9 | 3.6% |
+| `chemistry` | 9 | 3.6% |
+| `confidence` | 9 | 3.6% |
 | `erotic-games` | 9 | 3.6% |
-| `novelty` | 9 | 3.6% |
-| `confidence` | 8 | 3.2% |
-| `power-exchange` | 7 | 2.8% |
+| `novelty` | 8 | 3.2% |
+| `power-exchange` | 8 | 3.2% |
+| `change-over-time` | 7 | 2.8% |
 | `sex-toys` | 7 | 2.8% |
-| `oral-sex` | 6 | 2.4% |
+| `clothing` | 6 | 2.4% |
 | `orgasm` | 6 | 2.4% |
 | `positions` | 6 | 2.4% |
-| `clothing` | 5 | 2.0% |
-| `masturbation` | 5 | 2.0% |
+| `oral-sex` | 5 | 2.0% |
 | `sensory` | 5 | 2.0% |
+| `timing` | 5 | 2.0% |
 | `being-watched` | 4 | 1.6% |
+| `dirty-talk` | 4 | 1.6% |
 | `edging` | 4 | 1.6% |
 | `location` | 4 | 1.6% |
-| `timing` | 4 | 1.6% |
-| `afterwards` | 3 | 1.2% |
-| `dirty-talk` | 3 | 1.2% |
+| `masturbation` | 4 | 1.6% |
+| `messages` | 3 | 1.2% |
 | `mutual-masturbation` | 3 | 1.2% |
 | `striptease` | 3 | 1.2% |
+| `afterwards` | 2 | 0.8% |
 | `fantasy-sharing` | 2 | 0.8% |
 | `asking` | 1 | 0.4% |
 | `curiosity` | 1 | 0.4% |
 | `desire` | 1 | 0.4% |
 | `fantasy` | 1 | 0.4% |
 | `foreplay` | 1 | 0.4% |
-| `messages` | 1 | 0.4% |
 | `strip-poker` | 1 | 0.4% |
 | `watching-partner` | 1 | 0.4% |
 
@@ -248,20 +248,20 @@ Flag threshold: a family above 12% of its category (`bank_check --strict` makes 
 | Romantic | 0 | 0 |
 | Deep | 0 | 0 |
 | Funny | 0 | 0 |
-| Spicy 18+ | 112 | 112 |
+| Spicy 18+ | 102 | 102 |
 
-Spicy 18+ scenario descriptions: 112 cards, 31 to 63 words (mean 41.8, median 42). Validator range for Spicy 18+: 30-130 words. Default range for other categories (unused, no scenarios there): 60-120.
-Descriptions below the original 60-word aspiration: 110 of 112. Scenario titles: 112 distinct of 112.
+Spicy 18+ scenario descriptions: 102 cards, 31 to 63 words (mean 41.0, median 40). Validator range for Spicy 18+: 30-130 words. Default range for other categories (unused, no scenarios there): 60-120.
+Descriptions below the original 60-word aspiration: 99 of 102. Scenario titles: 102 distinct of 102.
 
 ## 6. Format cards: Never Have I Ever, black box, hold your breath
 
 | Format | Romantic | Deep | Funny | Spicy 18+ | Bank |
 |---|---:|---:|---:|---:|---:|
-| nhie | 0 | 0 | 117 | 28 | 145 |
-| black_box | 0 | 0 | 5 | 3 | 8 |
-| hold_breath | 12 | 10 | 7 | 3 | 32 |
+| nhie | 0 | 0 | 117 | 37 | 154 |
+| black_box | 0 | 0 | 5 | 8 | 13 |
+| hold_breath | 12 | 10 | 7 | 8 | 37 |
 
-Hold-your-breath timers: 32 cards, 15 to 20 seconds (distinct values: 15, 20).
+Hold-your-breath timers: 37 cards, 15 to 20 seconds (distinct values: 15, 20).
 
 ## 7. Conversation starters
 
@@ -270,8 +270,8 @@ Hold-your-breath timers: 32 cards, 15 to 20 seconds (distinct values: 15, 20).
 | Romantic | 78 | 250 | 31.2% |
 | Deep | 74 | 250 | 29.6% |
 | Funny | 73 | 300 | 24.3% |
-| Spicy 18+ | 55 | 250 | 22.0% |
-| **Bank** | 280 | 1050 | 26.7% |
+| Spicy 18+ | 48 | 250 | 19.2% |
+| **Bank** | 273 | 1050 | 26.0% |
 
 ## 8. Question openers
 
@@ -330,20 +330,20 @@ Never Have I Ever cards: 117. Other cards: 183, 25 distinct openers; top 10 belo
 
 ### Spicy 18+
 
-Never Have I Ever cards: 28. Other cards: 222, 28 distinct openers; top 10 below.
+Never Have I Ever cards: 37. Other cards: 213, 30 distinct openers; top 10 below.
 
 | Opener | Cards | Share of other cards |
 |---|---:|---:|
-| which | 52 | 23.4% |
-| how | 48 | 21.6% |
-| what | 34 | 15.3% |
-| when | 25 | 11.3% |
-| in | 11 | 5.0% |
-| where | 8 | 3.6% |
-| after | 6 | 2.7% |
-| do | 4 | 1.8% |
-| if | 4 | 1.8% |
-| would | 4 | 1.8% |
+| which | 56 | 26.3% |
+| what | 39 | 18.3% |
+| how | 38 | 17.8% |
+| when | 17 | 8.0% |
+| in | 9 | 4.2% |
+| would | 7 | 3.3% |
+| if | 6 | 2.8% |
+| after | 5 | 2.3% |
+| on | 5 | 2.3% |
+| is | 4 | 1.9% |
 
 ## 9. Spaceship terms
 
@@ -354,8 +354,8 @@ Terms matched (substring, lower-case): `spaceship`, `starship`, `the ship`, `air
 | Romantic | 0 | 250 | 0.0% |
 | Deep | 1 | 250 | 0.4% |
 | Funny | 12 | 300 | 4.0% |
-| Spicy 18+ | 0 | 250 | 0.0% |
-| **Bank** | 13 | 1050 | 1.2% |
+| Spicy 18+ | 8 | 250 | 3.2% |
+| **Bank** | 21 | 1050 | 2.0% |
 
 ## 10. Options per card
 
@@ -364,8 +364,8 @@ Terms matched (substring, lower-case): `spaceship`, `starship`, `the ship`, `air
 | Romantic | 0 | 3 | 244 | 3 | 250 |
 | Deep | 0 | 1 | 235 | 14 | 250 |
 | Funny | 122 | 0 | 178 | 0 | 300 |
-| Spicy 18+ | 31 | 0 | 170 | 49 | 250 |
-| **Bank** | 153 | 4 | 827 | 66 | 1050 |
+| Spicy 18+ | 45 | 0 | 160 | 45 | 250 |
+| **Bank** | 167 | 4 | 817 | 62 | 1050 |
 
 ## 11. Standard answer scales
 
@@ -376,8 +376,8 @@ Interest scale (5 options), Never Have I Ever (I have. / I haven't.) and Yes/No 
 | Romantic | 0 | 0 | 0 | 250 | 250 |
 | Deep | 0 | 0 | 0 | 250 | 250 |
 | Funny | 0 | 117 | 5 | 178 | 300 |
-| Spicy 18+ | 22 | 28 | 3 | 197 | 250 |
-| **Bank** | 22 | 145 | 8 | 875 | 1050 |
+| Spicy 18+ | 21 | 37 | 8 | 184 | 250 |
+| **Bank** | 21 | 154 | 13 | 862 | 1050 |
 
 ## 12. Duplicate checks
 
@@ -396,7 +396,7 @@ Method: tokens are lower-case words of four or more letters after removing a fix
 | Romantic | 0 | 0 | 0 | 0 | 0 (max 0.50; 2 at 0.50+) | 0 (max 0.22) | 0 | 0 | 0 | 0 (max 0.50) |
 | Deep | 0 | 0 | 0 | 0 | 0 (max 0.50; 2 at 0.50+) | 0 (max 0.23) | 0 | 0 | 0 | 0 (max 0.50) |
 | Funny | 0 | 0 | 0 | 0 | 0 (max 0.50; 1 at 0.50+) | 0 (max 0.20) | 0 | 0 | 0 | 0 (max 0.33) |
-| Spicy 18+ | 0 | 0 | 0 | 0 | 0 (max 0.50; 4 at 0.50+) | 0 (max 0.38) | 0 | 0 | 0 | 0 (max 0.50) |
+| Spicy 18+ | 0 | 0 | 0 | 0 | 0 (max 0.50; 2 at 0.50+) | 0 (max 0.38) | 0 | 0 | 0 | 0 (max 0.50) |
 
 Across categories (informational; the validator compares within a category): 0 identical normalised questions, 0 question pairs at or above 0.6, highest cross-category question overlap 0.50. Duplicate ids bank-wide: 0.
 
@@ -409,9 +409,9 @@ Closest question pairs inside a category (ids only, all below the threshold when
 - fun-018 / fun-020: 0.50
 - rom-007 / rom-233: 0.50
 - rom-030 / rom-178: 0.50
-- spi-047 / spi-162: 0.50
-- spi-069 / spi-070: 0.50
 - spi-086 / spi-196: 0.50
+- spi-221 / spi-226: 0.50
+- rom-012 / rom-056: 0.44
 
 ## 13. Content scans
 
@@ -435,7 +435,7 @@ Adult-term allowance (SD-13): the groups explicit_anatomy, explicit_act and powe
 | Romantic | 0 | 0 | 0 | no |
 | Deep | 0 | 0 | 0 | no |
 | Funny | 0 | 0 | 0 | no |
-| Spicy 18+ | 1 | 74 | 0 | yes |
+| Spicy 18+ | 1 | 65 | 0 | yes |
 
 Adult-term violations outside Spicy 18+: 0.
 
@@ -468,9 +468,9 @@ funny: 300/300 cards (0 to write)
   families: 39 distinct; top crew-incidents 28 (9.3%), food 16 (5.3%), work 13 (4.3%), dating 12 (4%), disasters 12 (4%)
   spaceship terms: 12 cards (4%; target 10% or less, flag above 12%)
 spicy_18: 250/250 cards (0 to write)
-  formats: scenario 112, choice 104, nhie 28, hold_breath 3, black_box 3
-  families: 41 distinct; top roleplay 13 (5.2%), initiation 12 (4.8%), long-distance 12 (4.8%), preferences 12 (4.8%), communication 11 (4.4%)
-  spaceship terms: 0 cards (0%; target 10% or less, flag above 12%)
+  formats: scenario 102, choice 95, nhie 37, hold_breath 8, black_box 8
+  families: 41 distinct; top communication 12 (4.8%), experiences 12 (4.8%), initiation 12 (4.8%), preferences 12 (4.8%), roleplay 12 (4.8%)
+  spaceship terms: 8 cards (3.2%; target 10% or less, flag above 12%)
 No hard errors. 0 flag(s), 0 note(s).
 ```
 
@@ -484,10 +484,10 @@ The session context reports Claude Sonnet 5.5 as the current model. The model th
 - How the jokes and scenarios read in a browser has not been tested. Layout of long scenario descriptions, option wrapping and timer cards are Not Tested in a real browser.
 - Romantic and Deep contain no black_box cards. They were authored as choice and hold_breath only, and the authoring guide specifies 3-5 options for choice cards, whereas a black box is a two-option Yes/No card. Note that `validateEntry` itself accepts black_box in any category, so this is an authoring choice rather than a validator block.
 - The Spicy 18+ card spi-117 (title "Lights On", family `confidence`, format scenario) was retained and the user may replace it.
-- Spicy 18+ scenario descriptions run 31-63 words (110 of 112 below 60), under the 60-120 word aspiration, by the user's no-padding instruction. The validator range for Spicy 18+ is 30-130.
+- Spicy 18+ scenario descriptions run 31-63 words (99 of 102 below 60), under the 60-120 word aspiration, by the user's no-padding instruction. The validator range for Spicy 18+ is 30-130.
 - Duplicate detection is lexical (token overlap). Two cards can ask for the same thing in different words and pass.
 - The review sample (`docs/AIRLOCK_EXPANSION_REVIEW.md`) covers 100 of 930 new cards and allocates seats in proportion to format, so rare formats (black_box, and hold_breath in Spicy 18+) can receive no seat.
-- Weaker-card candidates: no card has been identified as editorially weak, because no editorial rating has been done. Mechanical pointers only: the closest question pairs listed in section 12, and the shortest Spicy 18+ scenario descriptions (spi-018 31 words, spi-007 32 words, spi-015 32 words, spi-066 32 words, spi-117 32 words).
+- Weaker-card candidates: no card has been identified as editorially weak, because no editorial rating has been done. Mechanical pointers only: the closest question pairs listed in section 12, and the shortest Spicy 18+ scenario descriptions (spi-018 31 words, spi-007 32 words, spi-015 32 words, spi-117 32 words, spi-126 32 words).
 
 ## Verification results (stress tests, full suite, preview)
 

@@ -1,6 +1,6 @@
 // SPICY 18+ bank, batch 4 (ids 196-250). One authored entry per object; ids are stable and never reused.
 // Families follow docs/AIRLOCK_TOPIC_PLAN.md (Spicy 18+ section). The pilot (spi-001..030) and batches 1-3 are frozen.
-// 22 scenario, 27 choice, 5 Never Have I Ever, 1 black box (Yes/No only; mutual reveal), no hold breath.
+// 20 scenario, 24 choice, 7 Never Have I Ever, 1 hold breath, 3 black box (Yes/No only; mutual reveal). Editorial refinement applied; see docs/AIRLOCK_SPICY_REFINEMENT_REVIEW.md.
 // Voice: candid, playful, specific, non-graphic. No definitions, reassurance or erotic narrative; the consent screens carry that.
 import { SPICY_SCALE } from '../../validate.js';
 
@@ -20,18 +20,15 @@ export const SPICY_B04 = [
     options: ['A clear swap, announced out loud', 'My partner turning us over', 'Me taking over without asking', 'No handover at all, the leader keeps going'],
   },
   {
-    id: 'spi-198', category: 'spicy_18', topic: 'spi.body-hair', family: 'preferences', format: 'choice', shuffle: true,
-    question: 'On a partner, how do I like body hair?',
-    options: ['Left entirely natural', 'Neatly trimmed', 'Mostly smooth', 'I do not notice either way'],
+    id: 'spi-198', category: 'spicy_18', topic: 'spi.guilty-pleasure', family: 'preferences', format: 'choice', shuffle: true,
+    question: 'Which guilty pleasure in bed would I least like to admit?',
+    options: ['Being told exactly how much I am wanted', 'Making my partner wait while I take my time', 'Being completely selfish and letting them do the work', 'Hearing myself described in detail'],
   },
   // ---- attraction (2) ----
   {
-    id: 'spi-199', category: 'spicy_18', topic: 'spi.other-language', family: 'attraction', format: 'scenario', shuffle: true,
-    title: 'A Language I Do Not Speak',
-    description: 'A partner takes a phone call in their first language, which you do not speak. You catch the rhythm and the tone but no meaning at all, and the voice that comes out is a little lower and a little looser than the one you know. Without the words, the sound is the whole message.',
-    question: 'Which part of hearing my partner in a language I do not understand would get to me most?',
-    options: ['The shift in their voice', 'The rhythm, with no meaning attached', 'A whisper I could not follow', 'The translation I demand afterwards'],
-    starter: 'Say something in the language you know best.',
+    id: 'spi-199', category: 'spicy_18', topic: 'spi.unplanned-spark', family: 'attraction', format: 'black_box', shuffle: false,
+    question: 'Has something my partner said or done, without meaning to, stuck in my head since we started?',
+    options: ['Yes', 'No'],
   },
   {
     id: 'spi-200', category: 'spicy_18', topic: 'spi.strength-or-softness', family: 'attraction', format: 'choice', shuffle: true,
@@ -40,35 +37,35 @@ export const SPICY_B04 = [
   },
   // ---- initiation (3) ----
   {
-    id: 'spi-201', category: 'spicy_18', topic: 'spi.saying-not-tonight', family: 'initiation', format: 'choice', shuffle: true,
-    question: 'When I am not in the mood, how do I say not tonight?',
-    options: ['Plainly, in those words', 'With a joke that softens it', 'By offering a specific other night', 'Without words, just a hand on theirs'],
-    starter: 'How do you usually say it to me?',
+    id: 'spi-201', category: 'spicy_18', topic: 'spi.before-guests', family: 'experiences', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: had sex in the last ten minutes before guests were due to arrive.',
+    options: ['I have.', "I haven't."],
+    starter: 'Did anyone notice?',
   },
   {
     id: 'spi-202', category: 'spicy_18', topic: 'spi.exit-line', family: 'initiation', format: 'scenario', shuffle: true,
     title: 'The Exit Line',
-    description: 'Dinner with friends is going well, and you would rather be somewhere else with your partner. That needs a way of saying so in public without anyone noticing: a code word, a hand on an arm, a text under the table, or a flat announcement that you are done for the night. The best signals are the ones only one other person understands.',
-    question: 'How do I get us out of a dinner when I would rather be in bed with my partner?',
+    description: 'Dinner with friends is going well, and you would still rather be anywhere else with your partner. You need a signal that means take me home, one that nobody at the table will ever notice except the one person it is meant for.',
+    question: 'What signal would I use to get us out of a dinner and into bed?',
     options: ['A code word dropped into conversation', 'A hand on their arm and a look', 'A text under the table', 'An announcement that I am done for the night'],
     starter: 'What would our code word be?',
   },
   {
     id: 'spi-203', category: 'spicy_18', topic: 'spi.turned-down-for-a-film', family: 'initiation', format: 'nhie', shuffle: false,
-    question: 'Never Have I Ever: turned down sex to finish watching a film, then regretted it within the hour.',
+    question: 'Never Have I Ever: said no to sex for the sake of a film, then lain there for two hours thinking about what I had missed.',
     options: ['I have.', "I haven't."],
   },
   // ---- anticipation (2) ----
   {
     id: 'spi-204', category: 'spicy_18', topic: 'spi.day-before-a-first-night', family: 'anticipation', format: 'choice', shuffle: true,
-    question: 'The day before a first night with someone new, what am I doing?',
-    options: ['Tidying my place far past the point of need', 'Rehearsing what I will say', 'Choosing and rejecting outfits', 'Telling a friend the whole plan'],
-    starter: 'What did you do the day before ours?',
+    question: 'The day before a first night with someone I had wanted for weeks, what would I be doing?',
+    options: ['Tidying far past the point of need', 'Rehearsing what I will say', 'Choosing and rejecting outfits', 'Planning exactly what I will do, step by step'],
+    starter: 'What would you be doing?',
   },
   {
     id: 'spi-205', category: 'spicy_18', topic: 'spi.intermission', family: 'anticipation', format: 'scenario', shuffle: true,
     title: 'Intermission',
-    description: 'The first round has ended, the second has been promised, and an unknown number of hours stand between them. The rest of the evening has to be spent somehow: eating, sleeping, staying within reach, or carrying on as though nothing is planned while the wait does the work.',
+    description: 'Deep in a long haul aboard the ship, the first round is over and the second is promised. The next watch is hours away and there is nothing left to do except fill the gap, or let it fill itself.',
     question: 'How do I want to spend the gap before round two?',
     options: ['Eating, and talking about anything else', 'Sleeping until one of us wakes the other', 'Staying within reach and teasing', 'Staying in separate rooms, so the wait builds'],
     starter: 'How long should the gap be?',
@@ -88,24 +85,23 @@ export const SPICY_B04 = [
   },
   // ---- roleplay (3) ----
   {
-    id: 'spi-208', category: 'spicy_18', topic: 'spi.the-interpreter', family: 'roleplay', format: 'scenario', shuffle: true,
-    title: 'The Interpreter',
-    description: 'An international conference, a late dinner, and a client who needs every word translated. One of you plays the interpreter, hired for the evening and professionally neutral. The other plays the client, whose requests all pass through someone else\'s voice. Everything has to be said twice: once as meant, once as relayed.',
-    question: 'Which part would I rather play in the interpreter scene?',
-    options: ['The interpreter who stays professional', 'The interpreter who adds a few lines of their own', 'The client who makes every request elaborate', 'The client who stops needing a translation'],
-    starter: 'Which language would we pretend to speak?',
+    id: 'spi-208', category: 'spicy_18', topic: 'spi.shore-leave', family: 'roleplay', format: 'scenario', shuffle: true,
+    title: 'Shore Leave',
+    description: 'The ship has docked and no watch needs standing. You have one night of shore leave, nothing scheduled, a locked door, and a partner beside you. Outside, the port is loud, and nobody expects to see either of you before morning.',
+    question: 'Given one night of shore leave with nothing scheduled, what would I do first?',
+    options: ['Lock the door and not come out until morning', 'A long shower together, with nobody waiting', 'Undress each other the second we are alone', 'Eat in bed and take our time getting to the rest'],
   },
   {
     id: 'spi-209', category: 'spicy_18', topic: 'spi.wedding-table', family: 'roleplay', format: 'scenario', shuffle: true,
     title: 'The Wedding Table',
-    description: 'You play two guests at a wedding for a couple neither of you knows. A seating plan has put you side by side, the speeches run long, the dance floor fills, and by the time the cake is cut you have each found a plausible reason to stay.',
-    question: 'How do I want a night with a stranger at a wedding to open?',
-    options: ['A dance I pretend to be reluctant about', 'A whispered running commentary on the speeches', 'A walk away from the party', 'A direct line before the main course'],
+    description: 'You play two wedding guests who have never met, put side by side at the same table. The speeches drag, the music starts, and by the time the cake is cut you have each found a good reason to stay late.',
+    question: 'As the stranger beside them at a wedding, how would I make my move?',
+    options: ['Ask them to dance, and take my time about it', 'Whisper a running commentary on the speeches', 'Walk them out of the party', 'Say it straight, before the main course'],
   },
   {
     id: 'spi-210', category: 'spicy_18', topic: 'spi.stalled-scene', family: 'roleplay', format: 'choice', shuffle: true,
     question: 'When a roleplay stalls, what rescues it?',
-    options: ['A break in character and a laugh', 'A twist from my partner', 'A silence that does the work', 'A skip to the part I wanted'],
+    options: ['Dropping the script and kissing them mid-line', 'A new rule from my partner that changes everything', 'A look that says it is my move', 'Skipping straight to the part I came for'],
   },
   // ---- communication (2) ----
   {
@@ -143,10 +139,9 @@ export const SPICY_B04 = [
   {
     id: 'spi-216', category: 'spicy_18', topic: 'spi.scheduled-message', family: 'long-distance', format: 'scenario', shuffle: true,
     title: 'The Scheduled Message',
-    description: 'A message written a week ago and set to arrive at a time only the sender knows. It lands in the middle of a meeting, on a train, at a till or in the dark before sleep, and nothing warns you it is coming.',
-    question: 'When would I schedule a suggestive message to land on my partner?',
-    options: ['In the middle of a meeting', 'On the way home', 'As I walk through my door', 'Just before sleep'],
-    starter: 'When would you schedule yours for me?',
+    description: 'A message written tonight and set to arrive on your partner\'s phone at a time only you know. It lands in the middle of their day with no warning, so what it says has to be good enough to stop them mid-sentence.',
+    question: 'What would my scheduled message to my partner say?',
+    options: ['What I plan to do to them when I get home', 'What I was thinking about this morning, in detail', 'One sentence telling them to clear their evening', 'A single word, and they can work out the rest'],
   },
   // ---- erotic-games (2) ----
   {
@@ -157,29 +152,29 @@ export const SPICY_B04 = [
   {
     id: 'spi-218', category: 'spicy_18', topic: 'spi.bingo-card', family: 'erotic-games', format: 'scenario', shuffle: true,
     title: 'Bingo',
-    description: 'A bingo card of twenty-five squares, each marked with something to try, wear or say. Numbers are called, squares are ticked, and a full line wins a prize chosen in advance. The middle square is the free space, and whatever is written in it counts as already done.',
+    description: 'A bingo card of twenty-five squares, each one something to try, wear or say. Tick a full line and you win a prize chosen in advance. The middle square is the free space, and whatever is written there counts as already done.',
     question: 'What would I want written in the free square?',
     options: ['An outfit for one of us', 'A line to say out loud', 'A toy to use', 'Something I am too shy to name'],
     starter: 'Fill in one square now.',
   },
   // ---- chemistry (3) ----
   {
-    id: 'spi-219', category: 'spicy_18', topic: 'spi.testing-the-signal', family: 'chemistry', format: 'choice', shuffle: true,
-    question: 'When I want to know whether the attraction is mutual, what do I try first?',
-    options: ['Eye contact held a beat longer', 'A touch on the arm mid-sentence', 'A remark with a double meaning', 'A wait to see who moves first'],
+    id: 'spi-219', category: 'spicy_18', topic: 'spi.voice-note', family: 'messages', format: 'black_box', shuffle: false,
+    question: 'Would I leave my partner a voice note describing exactly what I want tonight?',
+    options: ['Yes', 'No'],
   },
   {
     id: 'spi-220', category: 'spicy_18', topic: 'spi.the-key-card', family: 'chemistry', format: 'scenario', shuffle: true,
-    title: 'The Key Card',
-    description: 'A hotel corridor at midnight, a door at the far end and a key card that refuses to work. The person who walked you here, and whose attention you have felt all evening, is standing close behind you while you try it for the fourth time.',
-    question: 'What do I want them to do while the key card fails?',
-    options: ['Stand close enough for me to feel them', 'Say my name, quietly', 'Take over and try the card themselves', 'Do nothing and let the wait work'],
-    starter: 'Whose door is it?',
+    title: 'The Hatch Panel',
+    description: 'The corridor lights are dimmed for the night watch aboard the ship, and the hatch to your cabin refuses to open. The person whose attention you have felt all evening is close behind you while you try the panel for the fourth time.',
+    question: 'What do I want them to do while the hatch refuses to open?',
+    options: ['Press close enough that I feel every breath', 'Say my name against my ear', 'Reach around me and try the panel, hands over mine', 'Do nothing, and make me ask'],
+    starter: 'Whose cabin is it?',
   },
   {
     id: 'spi-221', category: 'spicy_18', topic: 'spi.where-chemistry-lands', family: 'chemistry', format: 'choice', shuffle: true,
-    question: 'Where do I feel chemistry first in my body?',
-    options: ['A drop in my stomach', 'Heat in my face', 'A hum in my hands', 'A strange calm'],
+    question: 'What does my body do first when I want someone?',
+    options: ['Heat spreads low in my stomach', 'I cannot keep my hands to myself', 'My legs weaken and my breath catches', 'I go very still and very focused'],
   },
   // ---- experiences (2) ----
   {
@@ -196,30 +191,29 @@ export const SPICY_B04 = [
   // ---- novelty (2) ----
   {
     id: 'spi-224', category: 'spicy_18', topic: 'spi.how-many-new-things', family: 'novelty', format: 'choice', shuffle: true,
-    question: 'How much of a night do I want to be new?',
-    options: ['One thing, given proper time', 'Two or three small things', 'Something new every few minutes', 'An entire night of firsts'],
+    question: 'Which new thing would I most want to add to a night?',
+    options: ['Something on bare skin: feathers, ice or oil', 'Something to wear that I have never worn', 'Somewhere in the home we have not tried', 'Something to say that I have never dared say'],
   },
   {
-    id: 'spi-225', category: 'spicy_18', topic: 'spi.the-scorecard', family: 'novelty', format: 'scenario', shuffle: true,
-    title: 'The Scorecard',
-    description: 'A new idea gets one trial. Afterwards each of you writes a score from one to ten on a slip of paper, folds it and hands it over, and the two slips are opened together. Nothing is discussed until both have been read.',
-    question: 'What would I mark down most on a first attempt at something new?',
-    options: ['The idea, which sounded better than it felt', 'The timing', 'The setup and props', 'My own nerves'],
-    starter: 'What score would you give the last new thing?',
+    id: 'spi-225', category: 'spicy_18', topic: 'spi.phones-off-day', family: 'timing', format: 'scenario', shuffle: true,
+    title: 'Phones Off',
+    description: 'A whole day at home with every phone switched off and shut in a drawer. No messages, no photos, no excuses, and no clock but the daylight. Nothing is planned and nobody is coming, so whatever happens is whatever the two of you start.',
+    question: 'On a day with no phones and nobody else around, what would I start with?',
+    options: ['A morning in bed that turns into an afternoon in bed', 'A bath for two with no end time', 'A day-long game of who cracks first', 'Whatever the first kiss turns into'],
   },
   // ---- confidence (2) ----
   {
     id: 'spi-226', category: 'spicy_18', topic: 'spi.first-undressing', family: 'confidence', format: 'scenario', shuffle: true,
     title: 'The First Undressing',
-    description: 'The first time clothes come off with someone new, the order in which it happens matters more than anyone admits. Together, one at a time, in the light, under the covers: each arrangement changes what you see of the other and what they see of you.',
+    description: 'The first time clothes come off with someone new, the order in which it happens matters more than anyone admits. Together, one at a time, in the light, under the covers: each version changes what you see of them and what they see of you.',
     question: 'How do I want undressing to go the first time with someone new?',
-    options: ['Both at once and fast', 'Me first, to get it over with', 'My partner first, so I can watch', 'Slowly, each undressing the other', 'Under the covers, out of sight'],
-    starter: 'Which of those did we have?',
+    options: ['Both at once, fast, and no looking away', 'Me first, so I can watch their face', 'Them first, so I can take my time looking', 'Slowly, each of us undressing the other', 'Under the covers, with the lights low'],
+    starter: 'Which of those would you pick?',
   },
   {
-    id: 'spi-227', category: 'spicy_18', topic: 'spi.self-conscious-fix', family: 'confidence', format: 'choice', shuffle: true,
-    question: 'When I feel self-conscious in the middle of sex, what do I do about it?',
-    options: ['Make a joke', 'Pull the sheet over myself', 'Change position', 'Say so out loud'],
+    id: 'spi-227', category: 'spicy_18', topic: 'spi.first-thing-off', family: 'clothing', format: 'hold_breath', shuffle: true, timerSeconds: 15,
+    question: 'What is the first thing I would take off my partner?',
+    options: ['Their shirt, one button at a time', 'Their jewellery, so I can take my time', 'Their trousers, in a hurry', 'Their underwear, slowly, with my mouth'],
   },
   // ---- change-over-time (2) ----
   {
@@ -228,15 +222,15 @@ export const SPICY_B04 = [
     options: ['Before, as an urge I act on', 'Once we are already touching', 'It depends on how the week has gone', 'It used to be the first and is now the second'],
   },
   {
-    id: 'spi-229', category: 'spicy_18', topic: 'spi.what-improved', family: 'change-over-time', format: 'choice', shuffle: true,
-    question: 'What has improved most in my sex life over the years?',
-    options: ['Knowing my own body', 'Letting myself be looked at', 'Making time for it', 'Choosing who I do it with'],
+    id: 'spi-229', category: 'spicy_18', topic: 'spi.proudest-reaction', family: 'confidence', format: 'choice', shuffle: true,
+    question: 'Which reaction from my partner would I be proudest to cause?',
+    options: ['A groan they could not hold back', 'Hands that lose all their patience', 'My name, said like the only word left', 'A long silence, then a laugh of disbelief'],
   },
   // ---- turn-ons (2) ----
   {
     id: 'spi-230', category: 'spicy_18', topic: 'spi.where-the-eye-goes', family: 'turn-ons', format: 'choice', shuffle: true,
-    question: 'When my partner is getting dressed, where does my eye go?',
-    options: ['The back of their neck', 'Their collarbone', 'Their hips', 'The backs of their knees'],
+    question: 'When my partner is getting dressed, where does my eye go, and what does it make me want?',
+    options: ['The back of their neck, so I want to stand behind them', 'Their collarbone, so I want to kiss it', 'Their hips, so I want my hands there', 'The backs of their knees, so I want to get closer'],
   },
   {
     id: 'spi-231', category: 'spicy_18', topic: 'spi.way-of-moving', family: 'turn-ons', format: 'choice', shuffle: true,
@@ -246,8 +240,8 @@ export const SPICY_B04 = [
   // ---- compatibility (3) ----
   {
     id: 'spi-232', category: 'spicy_18', topic: 'spi.ideal-week', family: 'compatibility', format: 'choice', shuffle: true,
-    question: 'In an ideal week, how often would I have sex?',
-    options: ['Every day', 'Three or four times', 'Once or twice', 'Whenever the mood arrives'],
+    question: 'If I had a whole week with nothing else on, how would I spend it with my partner?',
+    options: ['Mostly in bed, with breaks for food', 'One big night, and days of building up to it', 'Something new each day, a little bolder every time', 'In slow stretches, with long gaps to keep wanting it'],
     starter: 'Which night of that week would you pick?',
   },
   {
@@ -258,9 +252,9 @@ export const SPICY_B04 = [
   {
     id: 'spi-234', category: 'spicy_18', topic: 'spi.different-speeds', family: 'compatibility', format: 'scenario', shuffle: true,
     title: 'Different Speeds',
-    description: 'One of you is ready within minutes, and the other needs a long, slow build. Together they leave one person waiting while the other has long since arrived. The fix is some arrangement of order, pace and patience, and it has to be worked out by the two people who are actually in the bed.',
-    question: 'When one of us gets there much faster, how do I want it handled?',
-    options: ['The faster one takes the first turn, then waits', 'The slower one leads from the start', 'We start apart and meet in the middle', 'We stop worrying about order and let it fall where it does'],
+    description: 'One of you is ready within minutes, and the other needs a long, slow build. That gap can be turned to your advantage, and it comes down to who goes first, who waits and who gets to enjoy the wait.',
+    question: 'When one of us gets there long before the other, how would I like to play it?',
+    options: ['The faster one first, so the slower one can take their time', 'The slower one first, while the faster one waits and watches', 'Together, even if one of us has to hurry', 'Whoever asks most nicely goes first'],
   },
   // ---- masturbation (1) ----
   {
@@ -330,9 +324,9 @@ export const SPICY_B04 = [
   {
     id: 'spi-245', category: 'spicy_18', topic: 'spi.the-tasting', family: 'sensory', format: 'scenario', shuffle: true,
     title: 'The Tasting',
-    description: 'Blindfolded, with a plate prepared out of sight: something cold, something sweet, something that takes a moment to place. A partner puts each piece to your lips, and every other sense gets louder once sight is gone.',
-    question: 'What would I most want to taste blindfolded?',
-    options: ['Ripe fruit', 'Dark chocolate', 'Something straight from the freezer', 'Warm honey'],
+    description: 'Blindfolded, with a plate prepared out of sight: something cold, something sweet, something that takes a moment to place. Your partner trails each one across your skin and then follows it with their mouth, and you cannot tell where the next will land.',
+    question: 'What would I most want trailed across my skin while I am blindfolded?',
+    options: ['Ripe fruit, cold from the fridge', 'Dark chocolate, slowly melting', 'An ice cube, in no hurry', 'Warm honey, and then a mouth'],
   },
   // ---- striptease (1) ----
   {
@@ -358,11 +352,9 @@ export const SPICY_B04 = [
   },
   // ---- afterwards (1) ----
   {
-    id: 'spi-249', category: 'spicy_18', topic: 'spi.the-clean-up', family: 'afterwards', format: 'scenario', shuffle: true,
-    title: 'The Clean-Up',
-    description: 'The practical part that never makes it into the story: towels, wipes, a damp patch on the sheet and the question of who deals with it. It can be planned for in advance, handled by whoever is nearest, or left until morning.',
-    question: 'How do I deal with the mess afterwards?',
-    options: ['A towel put down beforehand', 'Whoever is nearest sorts it out', 'We take turns being the one who does it', 'A shower first, and the sheets can wait'],
+    id: 'spi-249', category: 'spicy_18', topic: 'spi.reread-messages', family: 'messages', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: reread old messages from a lover to get myself in the mood.',
+    options: ['I have.', "I haven't."],
   },
   // ---- clothing (1) ----
   {

@@ -2463,3 +2463,24 @@ Browser verification is **Not Tested** by automated smoke in this pass because n
 - Accepted prior verification was reused without rerunning expensive tests: the `d014fb8` baseline recorded 533 unit tests passed, the focused SD-14 boundary run recorded 194/194, the four live Elysium SQL expiry tests passed, and the focused SQL/07/unit run recorded 11 passed. These results remain evidence, not a new test execution in this closure pass.
 - Ending balance is implemented and exhaustively simulated; live SQL application and browser playback remain Not Tested. Production checks, other browser/device coverage, and any checks not explicitly recorded above remain pending or Not Tested.
 - The SD-14 implementation and documentation changes are limited to the approved Treasure Chest, collection-sharing and public snapshot scope. Credentials, AIRLOCK gameplay and unrelated files are excluded from this closure commit.
+
+## AIRLOCK Spicy 18+ final editorial acceptance (task 12.2 stays in progress)
+
+**Status:** Final editorial acceptance recorded by the user. The accepted text is committed with the AIRLOCK finalize commit on `feature/ending-balance` (see `git log`). Task 12.2 stays in progress until the orchestrator marks it completed. No push, merge, deploy or SQL change was made.
+
+- **Bank.** 1,050 cards in total: Romantic 250, Deep 250, Funny 300, Spicy 18+ 250. All ids are unique. Only `js/after_hours/bank/spicy/b01.js` to `b04.js` changed. The Spicy pilot (spi-001..030), `pilot.js` and the Romantic, Deep and Funny banks are byte-identical to HEAD.
+- **Spicy refinement, card decisions (computed from the diff against HEAD).** 159 retained, 57 rewritten (same id and topic), 34 replaced (same id, new topic). The 30 pilot cards were not modified.
+- **Intensity tiers (W / D / B / A).** 21 / 95 / 93 / 41. Format mix (scenario / choice / Never Have I Ever / Hold Breath / Black Box): 102 / 95 / 37 / 8 / 8. Spaceship-themed cards: 8 of 250 (3.2%). The full distributions and the reasons are in the review document.
+- **Accepted decisions.** The working-tree version of spi-044 is accepted (not HEAD). The six final corrections are accepted: spi-037, spi-128, spi-147, spi-149, spi-199 and spi-208. Black Box spi-149 and spi-199 have options exactly Yes and No.
+- **Frozen.** Romantic, Deep, Funny and the pilot banks are unchanged from HEAD.
+- **Documents (generated, do not hand-edit).** Review: `docs/AIRLOCK_SPICY_REFINEMENT_REVIEW.md` (`scripts/spicy_review_report.mjs`). Full bank: `docs/AIRLOCK_FULL_QUESTION_BANK.md` (`scripts/export_full_bank.mjs`). Sample: `docs/AIRLOCK_EXPANSION_REVIEW.md` (`scripts/export_expansion_review.mjs`). Audit: `docs/AIRLOCK_BANK_AUDIT.md` (`scripts/export_bank_audit.mjs`). Plan and change log: `scripts/spicy_refinement_plan.json`, `scripts/spicy_refinement_changes.json`.
+- **Validation at acceptance (this run).**
+  - `node scripts/bank_check.mjs --strict` and `--final --strict`: no hard errors, 0 flags, 0 notes.
+  - `AIRLOCK_EXPECT_FINAL=1 node --test tests/unit/after_hours_bank_targets.test.js`: 14 pass, 0 fail.
+  - Focused AIRLOCK set (pilot bank, bank targets, dedupe, generator, bank stress, preview, AIRLOCK): 105 pass, 0 fail.
+  - `node scripts/artwork_baseline.mjs --verify`: 44 files and 17 builders match.
+  - `node --check` clean on the changed bank modules and scripts. `git diff --check` clean.
+  - Denylist grep: only the known hits (comments in `js/render.js`, `js/svg.js`, `js/dom_update.js`, and `style.setProperty` in `js/explore_ui.js`).
+  - The export scripts were re-run. Their output matched the committed working-tree files byte for byte.
+- **Not run in this step.** The full regression suite. Live database tests. Browser checks. Any AIRLOCK two-player run with real players. These are **Not Tested** for this acceptance.
+- **Editorial limits.** The tier labels are editorial classification outside the bank schema. The text is an author's self-assessment, and the tier mix is 4 short of the W target and 7 short of the B target. The review document lists the known limits.

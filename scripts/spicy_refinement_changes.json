@@ -1,0 +1,3336 @@
+{
+ "purpose": "Dev-only working data for the Spicy 18+ refinement (task 12.2 carrier). Before/after text for every modified card, so pass 3 can generate the review doc. Not part of the bank schema, never imported by the app. \"before\" is Git HEAD 9addf1b.",
+ "passes": {
+  "3": {
+   "range": "spi-087, spi-112, spi-140, spi-178, spi-230 (+ spi-181 option)",
+   "status": "applied, automated checks only; Not Tested in a browser",
+   "rewrite": 5,
+   "replace": 0,
+   "modified": 5,
+   "formatChanges": [],
+   "tierBefore": {
+    "W": 5
+   },
+   "tierAfter": {
+    "D": 3,
+    "B": 2
+   },
+   "note": "Small strengthening of five previously retained warm-up cards, reclassified RETAIN -> REWRITE. spi-181 option 2 also adjusted (adjacency with spi-171)."
+  },
+  "2a": {
+   "range": "spi-031..spi-140 (b01.js, b02.js)",
+   "status": "applied, automated checks only; Not Tested in a browser",
+   "rewrite": 26,
+   "replace": 11,
+   "modified": 37,
+   "formatChanges": [
+    "spi-034 choice->nhie",
+    "spi-039 choice->hold_breath",
+    "spi-044 scenario->choice",
+    "spi-061 choice->nhie",
+    "spi-094 choice->nhie",
+    "spi-125 choice->hold_breath",
+    "spi-129 scenario->hold_breath"
+   ],
+   "tierAfter": {
+    "A": 10,
+    "D": 11,
+    "B": 16
+   },
+   "tierBefore": {
+    "W": 11,
+    "D": 23,
+    "B": 2,
+    "A": 1
+   },
+   "spaceship": [
+    "spi-044",
+    "spi-100",
+    "spi-130"
+   ]
+  },
+  "2b": {
+   "range": "spi-141..spi-250 (b03.js, b04.js)",
+   "status": "applied, automated checks only; Not Tested in a browser",
+   "rewrite": 26,
+   "replace": 23,
+   "modified": 49,
+   "formatChanges": [
+    "spi-146 scenario->nhie",
+    "spi-149 scenario->black_box",
+    "spi-156 scenario->hold_breath",
+    "spi-158 scenario->nhie",
+    "spi-163 nhie->black_box",
+    "spi-170 choice->nhie",
+    "spi-171 scenario->choice",
+    "spi-176 choice->nhie",
+    "spi-181 scenario->choice",
+    "spi-182 choice->nhie",
+    "spi-188 choice->black_box",
+    "spi-199 scenario->black_box",
+    "spi-201 choice->nhie",
+    "spi-219 choice->black_box",
+    "spi-227 choice->hold_breath",
+    "spi-249 scenario->nhie"
+   ],
+   "tierAfter": {
+    "A": 10,
+    "D": 14,
+    "B": 25
+   },
+   "tierBefore": {
+    "W": 12,
+    "D": 33,
+    "B": 4,
+    "A": 0
+   },
+   "spaceship": [
+    "spi-161",
+    "spi-166",
+    "spi-205",
+    "spi-208",
+    "spi-220"
+   ],
+   "tierNote": "tierAfter is the author self-assessment of the finished card; where it differs from tierPlanned the card note says so."
+  },
+  "final": {
+   "range": "spi-037, spi-128, spi-147, spi-149, spi-199, spi-208 (b01.js to b04.js)",
+   "status": "applied, automated checks only; Not Tested in a browser; awaiting user confirmation of task 12.2",
+   "rewrite": 0,
+   "replace": 0,
+   "modified": 6,
+   "note": "Final correction pass: text-only edits to six already-modified cards. Same ids, topics, formats and tiers; no count change. finalPassBefore holds the text before this pass."
+  }
+ },
+ "notes": {
+  "pilotMildConcern": "Pilot cards spi-020, spi-021, spi-022, spi-023 and spi-025 stay frozen (pinned by tests/unit/after_hours_pilot_bank.test.js) but remain mild preference questions (preferences-change, who-initiates, familiar-or-different, imagination-or-real, feeling-desired). Remaining editorial concern; changing them needs the user to approve a test change.",
+  "spi199": "AUTHORED in pass 2b: Yes/No Black Box, family attraction, topic spi.unplanned-spark. Final correction pass reworded it to \"Has something my partner said or done, without meaning to, stuck in my head since we started?\" so two strangers can answer it without an established relationship or recent shared intimate experience. Between the two players only; no third party.",
+  "pass3Adjacency": {
+   "spi-179 vs spi-009": "Acceptable adjacency, no change: spi-009 asks what I would enjoy about watching my partner masturbate; spi-179 asks what I would most like to walk in on, and \"Starting without me\" is one playful option among four, with my partner expecting me.",
+   "spi-149 vs spi-078/134/190/191": "Acceptable adjacency, no change: spi-149 is a Yes/No on handing over a whole night; 078 picks a temporary rule, 134 picks an instruction, 190 asks about leading in and out of bed, 191 scales a role swap. Different questions, same family.",
+   "spi-171 vs spi-181": "Near-duplicate option found (171 \"The thing I have never dared ask for\" vs 181 \"Whatever I have been too shy to ask for\"). The newer card 181 option 2 was replaced."
+  }
+ },
+ "cards": [
+  {
+   "id": "spi-034",
+   "decision": "REPLACE",
+   "topicBefore": "spi.first-noticed",
+   "topicAfter": "spi.unplanned-first-night",
+   "family": "attraction",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "nhie",
+   "tierBefore": "W",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "What do I notice first about someone I am attracted to?",
+    "options": [
+     "Their smile",
+     "Their hands and forearms",
+     "The way they look at me",
+     "The way they carry themselves",
+     "Their sense of humour"
+    ],
+    "starter": "What did you notice first about me?"
+   },
+   "after": {
+    "question": "Never Have I Ever: ended a first date in bed after fully intending to go home alone.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ],
+    "starter": "What changed your mind?"
+   }
+  },
+  {
+   "id": "spi-035",
+   "decision": "REWRITE",
+   "topicBefore": "spi.wanting-more",
+   "topicAfter": "spi.wanting-more",
+   "family": "attraction",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "What makes me want someone more once I already know them well?",
+    "options": [
+     "Watching them be excellent at something",
+     "Seeing them off guard and unselfconscious",
+     "Seeing them be generous with a stranger",
+     "Hearing them talk about something they love"
+    ]
+   },
+   "after": {
+    "question": "What makes me want someone the instant I see it?",
+    "options": [
+     "Catching them watching me when they thought I had not noticed",
+     "Skin where it is usually covered: a collarbone, a wrist, the back of a knee",
+     "Seeing them flushed, warm and slightly undone",
+     "A low laugh and a look that lasts too long"
+    ]
+   }
+  },
+  {
+   "id": "spi-037",
+   "decision": "REWRITE",
+   "topicBefore": "spi.not-tonight",
+   "topicAfter": "spi.not-tonight",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "When my partner says not tonight, what do I want to happen next?",
+    "options": [
+     "Agreeing a time for another night",
+     "A joke, then we move on",
+     "Nothing said, and I try again in my own time",
+     "A short talk about what is going on"
+    ]
+   },
+   "after": {
+    "question": "When my partner says not tonight, which reply would feel most respectful to me?",
+    "options": [
+     "A warm thanks for being honest with me",
+     "A playful joke that lets us both laugh it off",
+     "A cuddle with no plans attached",
+     "A kiss that says it is completely fine"
+    ]
+   },
+   "finalPassBefore": {
+    "question": "When my partner says not tonight, which reply would leave me wanting tomorrow more?",
+    "options": [
+     "A promise for tomorrow, in specific detail",
+     "A dare I would have to complete first",
+     "A deal: tonight is theirs to plan, tomorrow is mine",
+     "A kiss that says it is only postponed"
+    ]
+   },
+   "note": "Final correction pass: the four replies no longer imply a promise, a deal or an obligation to a future night. The question asks which reply feels most respectful. Topic, format and option count unchanged."
+  },
+  {
+   "id": "spi-039",
+   "decision": "REPLACE",
+   "topicBefore": "spi.planned-or-spontaneous",
+   "topicAfter": "spi.kiss-that-leads",
+   "family": "anticipation",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "hold_breath",
+   "tierBefore": "D",
+   "tierPlanned": "W",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "How far ahead do I like sex to be planned?",
+    "options": [
+     "A day or more, so I can look forward to it",
+     "A few hours, enough to build anticipation",
+     "Barely at all, I prefer it spontaneous",
+     "One planned night a week and spontaneous otherwise"
+    ]
+   },
+   "after": {
+    "question": "Which kiss would get me undressed fastest?",
+    "options": [
+     "Slow, in a doorway, with a hand in my hair",
+     "Urgent, against a wall",
+     "Long and unhurried, in the dark",
+     "Stolen mid-sentence, without warning"
+    ],
+    "timerSeconds": 15
+   },
+   "note": "Planned tier W raised to D: the reframed question (which kiss gets me undressed fastest) is a direct sexual-escalation preference, and plain kissing belongs to Romantic."
+  },
+  {
+   "id": "spi-040",
+   "decision": "REWRITE",
+   "topicBefore": "spi.after-interruption",
+   "topicAfter": "spi.after-interruption",
+   "family": "anticipation",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "After an interruption, how quickly can I get back into the mood?",
+    "options": [
+     "Straight away, picking up where we stopped",
+     "After a few minutes and a reset",
+     "Only by starting again from the beginning",
+     "Not tonight, the moment is gone"
+    ]
+   },
+   "after": {
+    "question": "After an interruption, what gets me straight back in the mood?",
+    "options": [
+     "A hand returning exactly where it stopped",
+     "A whispered promise of what happens next",
+     "Starting again from the first touch, slower than before",
+     "A dare to be back where we were within a minute"
+    ]
+   }
+  },
+  {
+   "id": "spi-044",
+   "decision": "REPLACE",
+   "topicBefore": "spi.stranded-strangers",
+   "topicAfter": "spi.warm-bunk",
+   "family": "roleplay",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "title": "Stranded Strangers",
+    "description": "You play two strangers stranded by a cancelled flight in a city neither of you knows. New names, new jobs, a long wait in the terminal, and a shared taxi that ends up outside one hotel.",
+    "question": "Who would I want to be in the terminal?",
+    "options": [
+     "The confident traveller who makes the first move",
+     "The reserved one who takes a while to warm up",
+     "The local who knows the city and takes charge",
+     "The one who is off the clock and a little reckless"
+    ],
+    "starter": "Give me your character's name and job."
+   },
+   "after": {
+    "question": "Aboard the ship, with one bunk shared across opposite shifts, what would I do on climbing into sheets still warm from my partner?",
+    "options": [
+     "Breathe it in and take my time settling",
+     "Leave a note on the pillow for the end of their shift",
+     "Set an alarm to wake at the exact moment they climb in",
+     "Stay awake so I am there when they come off shift"
+    ]
+   },
+   "note": "Spaceship (organic): hot-bunking aboard the ship. Question kept to one sentence (validator and pilot-bank test)."
+  },
+  {
+   "id": "spi-045",
+   "decision": "REWRITE",
+   "topicBefore": "spi.first-night-replay",
+   "topicAfter": "spi.first-night-replay",
+   "family": "roleplay",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "B",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "First Night, Replayed",
+    "description": "Re-enact the night you first slept together, or invent one that never happened: the same nervous start, the lines you rehearsed, and the moment someone finally says yes. You already know how it ends, which changes what you do with the beginning.",
+    "question": "Which version of a first night would I want to replay?",
+    "options": [
+     "The way it really happened, mistakes included",
+     "The way I wish it had gone",
+     "A completely invented one, with new names",
+     "I would rather not replay one"
+    ]
+   },
+   "after": {
+    "title": "First Night, Replayed",
+    "description": "Play out a first night with someone, either one that really happened or one you have only imagined: the nerves, the lines you rehearsed, the moment someone finally says yes. Everyone knows how it ends, which changes what you do with the beginning.",
+    "question": "Which first night would I most want to play out?",
+    "options": [
+     "One I really had, mistakes included",
+     "The way I wish one of mine had gone",
+     "An invented one, with new names",
+     "I would rather not replay one"
+    ]
+   },
+   "note": "Shared-history assumption removed: any first night, real or imagined."
+  },
+  {
+   "id": "spi-046",
+   "decision": "REWRITE",
+   "topicBefore": "spi.where-we-talk",
+   "topicAfter": "spi.where-we-talk",
+   "family": "communication",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "Where do I find it easiest to talk honestly about sex?",
+    "options": [
+     "Lying in bed in the dark",
+     "Side by side, in a car or on a walk",
+     "Over text, where I can choose my words",
+     "Across a table, over a meal"
+    ]
+   },
+   "after": {
+    "question": "Where would I finally say what I really want in bed?",
+    "options": [
+     "Whispered into the dark, in the middle of being touched",
+     "In a message sent while we are apart",
+     "On a note left where only they would find it",
+     "Out loud over dinner, holding eye contact"
+    ]
+   }
+  },
+  {
+   "id": "spi-047",
+   "decision": "REWRITE",
+   "topicBefore": "spi.feedback-style",
+   "topicAfter": "spi.feedback-style",
+   "family": "communication",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "What kind of feedback about sex do I like best from a partner?",
+    "options": [
+     "A specific thing they loved",
+     "A specific thing they would like more of",
+     "A question about what I want next time",
+     "Nothing in words, just their reaction"
+    ]
+   },
+   "after": {
+    "question": "Which kind of feedback in bed would turn me on most?",
+    "options": [
+     "A detailed account of what they loved, right afterwards",
+     "A low request for more of one particular thing",
+     "Being told, in the moment, exactly what to do next",
+     "No words at all, only how their body answers"
+    ]
+   }
+  },
+  {
+   "id": "spi-055",
+   "decision": "REWRITE",
+   "topicBefore": "spi.sign-they-want-me",
+   "topicAfter": "spi.sign-they-want-me",
+   "family": "chemistry",
+   "familyUnchanged": true,
+   "formatBefore": "hold_breath",
+   "formatAfter": "hold_breath",
+   "tierBefore": "W",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "Which sign tells me someone wants to sleep with me?",
+    "options": [
+     "Eye contact that drops to my mouth",
+     "A touch that lingers",
+     "Questions that turn personal",
+     "An excuse to stay when the evening should be ending"
+    ],
+    "timerSeconds": 15
+   },
+   "after": {
+    "question": "Which move from someone would get a yes out of me tonight?",
+    "options": [
+     "A fingertip along my jaw before a word is said",
+     "Their mouth at my ear, low, saying what they have in mind",
+     "A hand at the small of my back, steering me out of the room",
+     "The words come with me, and nothing else"
+    ],
+    "timerSeconds": 15
+   }
+  },
+  {
+   "id": "spi-059",
+   "decision": "REWRITE",
+   "topicBefore": "spi.most-memorable-night",
+   "topicAfter": "spi.most-memorable-night",
+   "family": "experiences",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "What set my most memorable night apart?",
+    "options": [
+     "A setting I never expected",
+     "The amount of time we took",
+     "Someone I had wanted for a long time",
+     "Something I had never tried before"
+    ]
+   },
+   "after": {
+    "question": "What made my most memorable night impossible to forget?",
+    "options": [
+     "Being wanted so badly that nothing else existed",
+     "Saying yes to something I had never said yes to",
+     "Someone I had wanted for years finally happening",
+     "Hours that vanished until the sun came up"
+    ]
+   }
+  },
+  {
+   "id": "spi-060",
+   "decision": "REWRITE",
+   "topicBefore": "spi.breaking-a-routine",
+   "topicAfter": "spi.breaking-a-routine",
+   "family": "novelty",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "When a routine in bed needs breaking, how do I want it done?",
+    "options": [
+     "A direct suggestion from my partner",
+     "A change my partner makes without announcing it",
+     "A new place or setting",
+     "A planned experiment with an idea we agree on"
+    ]
+   },
+   "after": {
+    "question": "Which routine in bed would I secretly love to see broken?",
+    "options": [
+     "Who always makes the first move",
+     "The same few positions in the same order",
+     "Always the same room",
+     "Stopping the moment one of us finishes"
+    ]
+   }
+  },
+  {
+   "id": "spi-061",
+   "decision": "REPLACE",
+   "topicBefore": "spi.only-fine-second-go",
+   "topicAfter": "spi.dream-recreated",
+   "family": "novelty",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "If something new turns out to be only fine, what do I do next?",
+    "options": [
+     "Try it again before deciding",
+     "Drop it and move on",
+     "Change one detail and give it another go",
+     "Talk through what was missing"
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: woken from a sex dream so vivid that I tried to recreate it.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "note": "Plan idea adjusted: \"sex dream so vivid I tried to recreate it\" keeps the novelty family and adds an action; the plan wording (sex dream about someone seen the next day) fitted the family less well."
+  },
+  {
+   "id": "spi-063",
+   "decision": "REWRITE",
+   "topicBefore": "spi.after-a-long-gap",
+   "topicAfter": "spi.after-a-long-gap",
+   "family": "confidence",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "After a Long Gap",
+    "description": "A long gap since the last time, after a break-up, a demanding year or a relationship that went quiet. The first night back brings its own nerves about what has changed, what to say and who goes first.",
+    "question": "After a long gap, how would I handle the first time?",
+    "options": [
+     "Saying I am out of practice and laughing about it",
+     "Taking the lead to settle my own nerves",
+     "Asking my partner to lead",
+     "Keeping it simple and unambitious"
+    ]
+   },
+   "after": {
+    "title": "After a Long Gap",
+    "description": "Imagine a long gap since the last time: months, maybe years, with the wanting building the whole way. Now the door is closed, the nerves and the hunger arrive together, and someone has to be first to touch.",
+    "question": "After a long gap, what would I do first?",
+    "options": [
+     "Say out loud how long I have been wanting this",
+     "Take the lead and stop thinking",
+     "Hand over control and let myself be taken",
+     "Start slowly, then lose all patience"
+    ]
+   }
+  },
+  {
+   "id": "spi-066",
+   "decision": "REWRITE",
+   "topicBefore": "spi.ordinary-sight",
+   "topicAfter": "spi.ordinary-sight",
+   "family": "turn-ons",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "An Ordinary Sight",
+    "description": "Nothing sexual is happening: a partner in the middle of a job, a drive or a chore, hands busy and attention somewhere else. And yet the thought arrives, unasked and entirely inconvenient.",
+    "question": "Which ordinary sight is most likely to turn me on?",
+    "options": [
+     "Someone completely absorbed in their work",
+     "A partner getting dressed or undressed",
+     "Someone driving with total confidence",
+     "A partner lifting or fixing something"
+    ]
+   },
+   "after": {
+    "title": "An Ordinary Sight",
+    "description": "Nothing sexual is happening. Someone is driving, cooking or lifting something heavy, hands busy, attention elsewhere and entirely unaware of the effect they are having. And yet the thought arrives, unasked and entirely inconvenient.",
+    "question": "Which ordinary sight makes me want to drag someone to bed?",
+    "options": [
+     "Sleeves pushed up and forearms working",
+     "Wet hair, bare shoulders and a towel",
+     "Hands steady on a steering wheel, in no hurry",
+     "Someone bending down to pick something up"
+    ]
+   }
+  },
+  {
+   "id": "spi-068",
+   "decision": "REPLACE",
+   "topicBefore": "spi.appetite-gap",
+   "topicAfter": "spi.admission-that-lands",
+   "family": "compatibility",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "When one of us wants sex more often, how do I want it handled?",
+    "options": [
+     "A rhythm we agree and plan around",
+     "A rule that whoever wants more starts things, and the other can say not tonight",
+     "Solo time for the one who wants more, on the nights we do not match",
+     "A trade, my preference one night and my partner's the next"
+    ]
+   },
+   "after": {
+    "question": "Which admission from my partner would turn me on most?",
+    "options": [
+     "That there is a fantasy they have never told anyone",
+     "That they think about me when they are alone",
+     "That they have been planning something for weeks",
+     "That there is one thing they are desperate for me to try"
+    ]
+   },
+   "note": "Plan idea (a wrapped gift for the bedroom) dropped: it duplicated spi-107 (The Parcel: what I hope to find in the box). Replaced by a distinct compatibility angle: which admission from my partner would turn me on most."
+  },
+  {
+   "id": "spi-069",
+   "decision": "REWRITE",
+   "topicBefore": "spi.comparing-lists",
+   "topicAfter": "spi.comparing-lists",
+   "family": "compatibility",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "How would I want to compare sexual interests with a partner?",
+    "options": [
+     "A shared list we each tick in private",
+     "A game where we only learn the matches",
+     "A conversation, one topic at a time",
+     "Letting it come up on its own"
+    ]
+   },
+   "after": {
+    "question": "If my partner and I each filled in a yes, no, maybe list, which section would I fill in first?",
+    "options": [
+     "The yes column, starting with the boldest thing",
+     "The maybe column, where the interesting ones hide",
+     "The no column, to get the limits out of the way",
+     "A fourth column for things I have never dared to say"
+    ]
+   }
+  },
+  {
+   "id": "spi-074",
+   "decision": "REWRITE",
+   "topicBefore": "spi.furniture",
+   "topicAfter": "spi.furniture",
+   "family": "positions",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "Furniture",
+    "description": "A bed offers one height and one surface. A chair, a desk or the edge of a sofa brings height and leverage that make a different set of positions possible, and a few new ways for things to go wrong.",
+    "question": "Which piece of furniture would I most want to use?",
+    "options": [
+     "A sturdy desk or table",
+     "An armchair",
+     "The edge of the sofa",
+     "The floor, with cushions"
+    ],
+    "starter": "Which one have we already tried?"
+   },
+   "after": {
+    "title": "Furniture",
+    "description": "A bed offers one height and one surface. A chair, a desk or the edge of a sofa brings height and leverage that make a different set of positions possible, and a few new ways for things to go wrong.",
+    "question": "Which piece of furniture would I most want to use?",
+    "options": [
+     "A sturdy desk or table",
+     "An armchair",
+     "The edge of the sofa",
+     "The floor, with cushions"
+    ],
+    "starter": "Which one would you pick for us first?"
+   },
+   "note": "Starter changed only; no longer assumes furniture already tried."
+  },
+  {
+   "id": "spi-075",
+   "decision": "REWRITE",
+   "topicBefore": "spi.choosing-a-toy",
+   "topicAfter": "spi.choosing-a-toy",
+   "family": "sex-toys",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "Choosing a Toy",
+    "description": "Browsing together, online or in a shop, with a basket that fills up as you each point at something. The choosing can be as much of the evening as the using, and it shows what each of you has been quietly curious about.",
+    "question": "How would I want to choose a toy with my partner?",
+    "options": [
+     "Browsing together and choosing jointly",
+     "Each picking one in secret, then revealing both",
+     "My partner choosing one as a surprise",
+     "Me choosing, with a veto for my partner"
+    ]
+   },
+   "after": {
+    "title": "The Toy Pick",
+    "description": "Forget who holds it and think only about the object. One kind teases quietly for an hour. Another takes over the whole evening within minutes. A third is built for two. The one you reach for first says plenty.",
+    "question": "Which kind of toy would I most want brought into the room?",
+    "options": [
+     "A small, quiet vibrator for slow teasing",
+     "A powerful wand that takes over everything",
+     "A blindfold and soft cuffs",
+     "Something designed for two to use at once"
+    ]
+   },
+   "note": "Rewritten as which kind of toy rather than who holds the control: who-holds-the-control is pilot spi-007 and a toy remote is spi-240."
+  },
+  {
+   "id": "spi-083",
+   "decision": "REWRITE",
+   "topicBefore": "spi.time-of-day",
+   "topicAfter": "spi.time-of-day",
+   "family": "timing",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "When in the day do I most want sex?",
+    "options": [
+     "First thing in the morning",
+     "Around midday",
+     "Early evening",
+     "Late at night"
+    ],
+    "starter": "Is that the time you actually get, or just the time you want?"
+   },
+   "after": {
+    "question": "If I could claim one hour of the day for sex, every day, which would it be?",
+    "options": [
+     "Dawn, before the world is up",
+     "Lunchtime, while everyone else is working",
+     "The hour after work, before anything else gets a look in",
+     "After midnight, when nothing else matters"
+    ],
+    "starter": "Is that the hour you actually get, or just the one you want?"
+   }
+  },
+  {
+   "id": "spi-084",
+   "decision": "REWRITE",
+   "topicBefore": "spi.after-sex",
+   "topicAfter": "spi.after-sex",
+   "family": "afterwards",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "What do I want in the ten minutes after sex?",
+    "options": [
+     "A shower",
+     "Something to eat",
+     "A frank debrief of what worked",
+     "Sleep, immediately"
+    ]
+   },
+   "after": {
+    "question": "What do I most want in the ten minutes after sex?",
+    "options": [
+     "To hear which part was their favourite",
+     "To replay the best moments out loud, one by one",
+     "To hear what they want to do next time",
+     "Nothing said until my pulse settles"
+    ]
+   }
+  },
+  {
+   "id": "spi-087",
+   "decision": "REWRITE",
+   "topicBefore": "spi.overlooked-places",
+   "topicAfter": "spi.overlooked-places",
+   "family": "preferences",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "W",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "Where do I most want attention that I rarely ask for?",
+    "options": [
+     "The back of my neck",
+     "My inner thighs",
+     "The base of my spine",
+     "My scalp and hair",
+     "Behind my ears"
+    ],
+    "title": "Overlooked Places",
+    "description": "Most of the attention goes to the obvious places, while the back of the neck, the inner thighs, the base of the spine and the scalp wait their turn. Touch there is slower and lighter, and it can take over the whole evening.",
+    "starter": "Tell me which spot I have been missing."
+   },
+   "after": {
+    "question": "Where would I most like to be kissed slowly that I rarely ask for?",
+    "options": [
+     "The back of my neck",
+     "My inner thighs",
+     "The base of my spine",
+     "Just below my navel",
+     "Behind my ears"
+    ],
+    "title": "Overlooked Places",
+    "description": "Most of the attention goes to the obvious places, while the back of the neck, the inner thighs, the base of the spine and the hollow below the ear wait their turn. Lips and breath there are slower and lighter than hands, and they can take over the whole evening.",
+    "starter": "Which spot have I been missing, and for how long?"
+   },
+   "note": "Pass 3 small strengthening (approved). Sensual warm-up lifted to a direct preference: asks where I want to be kissed slowly, and swaps the scalp option for just below the navel. Same id, topic and format.",
+   "pass": "3"
+  },
+  {
+   "id": "spi-090",
+   "decision": "REPLACE",
+   "topicBefore": "spi.first-sight-or-slow",
+   "topicAfter": "spi.blush-thought",
+   "family": "attraction",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "Do I want someone at first sight, or only once I know them?",
+    "options": [
+     "At first sight, and often wrongly",
+     "After one good conversation",
+     "After weeks of knowing them",
+     "Only once we have been friends for a while"
+    ]
+   },
+   "after": {
+    "question": "Which thought about my partner would I blush hardest to say out loud?",
+    "options": [
+     "What I want their mouth to do",
+     "Words I would whisper if nobody else could hear",
+     "Exactly where I want their hands",
+     "A place I have imagined us together, in detail"
+    ]
+   },
+   "note": "Plan idea (watching someone admire my partner) dropped: it needs a third party, which the Spicy brief now avoids (same reasoning as dropping spi-199). Replaced by a two-player confession: which thought about my partner would make me blush hardest."
+  },
+  {
+   "id": "spi-092",
+   "decision": "REWRITE",
+   "topicBefore": "spi.missed-the-signal",
+   "topicAfter": "spi.missed-the-signal",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "nhie",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "Never Have I Ever: missed a clear sign that my partner wanted sex until the moment had passed.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: missed an obvious invitation to bed and replayed it in my head for days.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   }
+  },
+  {
+   "id": "spi-093",
+   "decision": "REWRITE",
+   "topicBefore": "spi.first-move",
+   "topicAfter": "spi.first-move",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The First Move",
+    "description": "An evening has a shape: the meal, the clearing up, the sofa, the slow drift towards bed. Somewhere along it, someone makes the first move, and when it comes changes how it lands. Too early and it takes over the whole evening; too late and the moment has gone.",
+    "question": "At what point in an evening do I like the first move to come?",
+    "options": [
+     "The moment we are through the door",
+     "Over the meal, as a promise for later",
+     "Once we have settled and relaxed",
+     "Late, when I had assumed nothing was going to happen"
+    ],
+    "starter": "When was the last time the timing was perfect?"
+   },
+   "after": {
+    "title": "The First Move",
+    "description": "The meal is cleared, the lights are low, and someone is about to make the first move. When it comes changes what it means: at the door it is hunger, over dessert it is a promise, and late at night it is a surprise.",
+    "question": "When do I most want the first move to come?",
+    "options": [
+     "The second the door closes, before any greeting",
+     "Mid-dinner, as a hand and a promise",
+     "Late, when I had almost given up hoping",
+     "Out of nowhere, in the middle of something ordinary"
+    ],
+    "starter": "When was the last time the timing was perfect?"
+   }
+  },
+  {
+   "id": "spi-094",
+   "decision": "REPLACE",
+   "topicBefore": "spi.starting-more-often",
+   "topicAfter": "spi.asleep-mid-seduction",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "What would make me start things more often?",
+    "options": [
+     "A clear invitation from my partner first",
+     "More energy by the end of the day",
+     "A lighter calendar",
+     "Feeling sure of a yes before I ask"
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: fallen asleep in the middle of being seduced.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ],
+    "starter": "Who woke up first?"
+   }
+  },
+  {
+   "id": "spi-095",
+   "decision": "REWRITE",
+   "topicBefore": "spi.hour-before",
+   "topicAfter": "spi.hour-before",
+   "family": "anticipation",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Hour Before",
+    "description": "Your partner gets home in an hour, and the evening has already been settled between you without a word. There is time to shower, to rearrange the room, to send one message or to do nothing at all. What you do with the hour sets the first impression of the night.",
+    "question": "With an hour before my partner arrives and the night already understood, what do I do?",
+    "options": [
+     "A long shower and a careful getting ready",
+     "Send one message with a hint in it",
+     "Clear the room and leave nothing to distract us",
+     "Wait in whatever I am wearing, as if nothing is planned"
+    ]
+   },
+   "after": {
+    "title": "The Hour Before",
+    "description": "One hour until the door opens, and the evening has been settled between you without a word. Enough time for a shower, a message, a change of clothes or a very long look in the mirror.",
+    "question": "With one hour before my partner arrives and the night already understood, what do I do?",
+    "options": [
+     "Shower slowly and choose what they will see first",
+     "Send a message that says exactly what I plan to do",
+     "Clear away anything that could interrupt, then wait",
+     "Wait in almost nothing, as if the door might open early"
+    ]
+   }
+  },
+  {
+   "id": "spi-100",
+   "decision": "REPLACE",
+   "topicBefore": "spi.conference",
+   "topicAfter": "spi.comms-only",
+   "family": "roleplay",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "title": "The Conference",
+    "description": "Two colleagues from different offices who have only ever met on video calls, finally in the same hotel for a three-day conference. The sessions run long, the bar closes late, and a face that looked small on a screen turns out to be full height across the lobby.",
+    "question": "How appealing is playing two colleagues meeting in person for the first time?",
+    "options": [
+     "Love this!",
+     "Interested, but I'm a little shy about it.",
+     "Curious — I would consider trying it.",
+     "Maybe, under the right circumstances.",
+     "Definitely not my thing."
+    ]
+   },
+   "after": {
+    "title": "Comms Only",
+    "description": "You play two crew on the same long mission who have only ever spoken over comms, each knowing the other's voice by heart. Now the shift rota puts you in the same cabin for the first time, the hatch closed and the ship gone quiet.",
+    "question": "In the cabin, what would I do first?",
+    "options": [
+     "Say their call sign the way I say it over comms",
+     "Stand very close and say nothing",
+     "Tell them exactly what that voice has been making me think",
+     "Cross the cabin and close the distance in three steps"
+    ]
+   },
+   "note": "Spaceship (organic): two crew who have only spoken over comms. Moved off the interest scale to bespoke options so the card asks what I would do, not how interested I am."
+  },
+  {
+   "id": "spi-101",
+   "decision": "REWRITE",
+   "topicBefore": "spi.the-neighbours",
+   "topicAfter": "spi.the-neighbours",
+   "family": "roleplay",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "B",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Neighbours",
+    "description": "You play two neighbours who have nodded in the corridor for a year and never said more than good morning. Then a parcel is delivered to the wrong door, there is a knock, and the first proper conversation happens on the doormat.",
+    "question": "Which neighbour would I be on the doormat?",
+    "options": [
+     "The one who knocks with the parcel and a pretext",
+     "The one who answers in whatever they were wearing",
+     "The one who has been rehearsing this for months",
+     "The one who invites them in before they finish apologising"
+    ],
+    "starter": "What is my character's name, and what is the pretext?"
+   },
+   "after": {
+    "title": "The Neighbours",
+    "description": "Two neighbours have nodded in the corridor for a year and never said more than good morning. Then a parcel lands at the wrong door, there is a knock, and the first real conversation happens on the doormat.",
+    "question": "On the doormat, what would I do?",
+    "options": [
+     "Hold the parcel back and make them ask for it twice",
+     "Open the door in whatever I was wearing and not mention it",
+     "Say the thing I have been rehearsing for months",
+     "Invite them in before they finish apologising"
+    ],
+    "starter": "What is my character's name, and what is the pretext?"
+   }
+  },
+  {
+   "id": "spi-105",
+   "decision": "REWRITE",
+   "topicBefore": "spi.call-setup",
+   "topicAfter": "spi.call-setup",
+   "family": "long-distance",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "Apart, Together",
+    "description": "Two screens, a time zone between you, and an evening to fill. The call can carry as much or as little as you like, and the arrangement decides what each of you sees, hears and gives away.",
+    "question": "For a night apart on a call, what arrangement would I choose?",
+    "options": [
+     "Both of us on camera, talking the whole time",
+     "Audio only, with the lights off",
+     "The phone propped up while we each get on with our own evening",
+     "Turns spent saying what we would do in the same room"
+    ]
+   },
+   "after": {
+    "title": "Apart, Together",
+    "description": "Two screens, a time zone between you, and an hour with nothing to do but each other. Whatever happens on the call happens in words, glances and whatever the camera is allowed to see.",
+    "question": "On a call across the distance, what would I most want to do?",
+    "options": [
+     "Undress slowly while they watch",
+     "Describe exactly what I would do if I were in the room",
+     "Listen to them describe it, with the lights off",
+     "Let the camera show only as much as I choose"
+    ]
+   }
+  },
+  {
+   "id": "spi-111",
+   "decision": "REWRITE",
+   "topicBefore": "spi.tipping-point",
+   "topicAfter": "spi.tipping-point",
+   "family": "chemistry",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "The Tipping Point",
+    "description": "It starts as a conversation, with jokes and stories, and then a stretch of the evening in which both of you have stopped listening to the words. There is a moment where friendly becomes something else, and someone has to acknowledge it or let it pass.",
+    "question": "When a conversation tips into something else, what do I do?",
+    "options": [
+     "Say it outright",
+     "Move a little closer and go quiet",
+     "Change the subject on purpose to raise the tension",
+     "Suggest going somewhere more private"
+    ],
+    "starter": "Tell me about the last time one tipped."
+   },
+   "after": {
+    "title": "The Tipping Point",
+    "description": "It starts with jokes and stories, then a stretch where both of you have stopped listening to the words. Somewhere in there friendly becomes something else, and someone has to acknowledge it or let it pass.",
+    "question": "When a conversation tips into something else, what do I do?",
+    "options": [
+     "Say it outright: I want you",
+     "Close the distance and go quiet",
+     "Keep talking about nothing and let the tension do the work",
+     "Take their hand and walk somewhere more private"
+    ],
+    "starter": "Tell me about the last time one tipped."
+   }
+  },
+  {
+   "id": "spi-112",
+   "decision": "REWRITE",
+   "topicBefore": "spi.door-closes",
+   "topicAfter": "spi.door-closes",
+   "family": "chemistry",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "W",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "After an evening of flirting, what do I do once the door closes behind us?",
+    "options": [
+     "Kiss my partner before either of us speaks",
+     "Say what I have been thinking all night",
+     "Make tea and let the tension sit",
+     "Leave a silence and see who breaks it"
+    ]
+   },
+   "after": {
+    "question": "After an evening of flirting, what do I do the moment the door closes behind us?",
+    "options": [
+     "Kiss my partner against the door before either of us speaks",
+     "Say exactly what I have been thinking all night",
+     "Start on their buttons, slowly",
+     "Put the music on and make them wait for it"
+    ]
+   },
+   "note": "Pass 3 small strengthening (approved). Flirting warm-up lifted to a bolder hypothetical: the door closes and the options now include kissing against the door and starting on buttons. Same id, topic and format.",
+   "pass": "3"
+  },
+  {
+   "id": "spi-113",
+   "decision": "REWRITE",
+   "topicBefore": "spi.hardest-lesson",
+   "topicAfter": "spi.hardest-lesson",
+   "family": "experiences",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "Looking back, what took me longest to learn about sex?",
+    "options": [
+     "Asking for what I want",
+     "Slowing down",
+     "Not comparing myself with anyone",
+     "Stopping when it is not working"
+    ]
+   },
+   "after": {
+    "question": "What did I take longest to dare to ask for in bed?",
+    "options": [
+     "Something done slower and for longer",
+     "A touch I was too shy to name",
+     "To take complete charge for a whole night",
+     "To be told, plainly, what my partner wants to do to me"
+    ]
+   }
+  },
+  {
+   "id": "spi-125",
+   "decision": "REPLACE",
+   "topicBefore": "spi.hardest-mismatch",
+   "topicAfter": "spi.chased-or-chasing",
+   "family": "compatibility",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "hold_breath",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "Which mismatch would be hardest for me to live with?",
+    "options": [
+     "A big gap in how adventurous we want to be",
+     "A big gap in how much we want to talk about it",
+     "A big gap in how experienced we are",
+     "A big gap in when we want it"
+    ]
+   },
+   "after": {
+    "question": "Tonight, would I rather be chased or be the one chasing?",
+    "options": [
+     "Chased, all the way down the hall",
+     "Chasing, and not stopping until I catch them",
+     "Both, taking turns until one of us gives in",
+     "Neither, I want a standoff that ends in the same place"
+    ],
+    "timerSeconds": 15
+   }
+  },
+  {
+   "id": "spi-126",
+   "decision": "REWRITE",
+   "topicBefore": "spi.even-split",
+   "topicAfter": "spi.even-split",
+   "family": "compatibility",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Even Split",
+    "description": "An evening divided in two: the first half follows one partner's preferences, the second half the other's. Neither of you has to compromise mid-scene, and both of you get what you asked for. The only open question is who goes first.",
+    "question": "In a split evening, whose half do I want first?",
+    "options": [
+     "Mine, so I can relax into my partner's",
+     "My partner's, so I have mine to look forward to",
+     "Alternating, a few minutes at a time",
+     "Decided by a coin toss"
+    ],
+    "starter": "Heads or tails?"
+   },
+   "after": {
+    "title": "The Even Split",
+    "description": "An evening divided in two: the first half follows one partner's wishes, the second half the other's. Neither of you compromises mid-scene, and both of you get exactly what you asked for.",
+    "question": "What would I put in my half of the evening?",
+    "options": [
+     "An hour that is entirely about my pleasure",
+     "A fantasy I have never told anyone",
+     "My partner doing exactly as I say",
+     "A role I have wanted to play for years"
+    ],
+    "starter": "Name the first thing in your half."
+   }
+  },
+  {
+   "id": "spi-128",
+   "decision": "REWRITE",
+   "topicBefore": "spi.home-movie",
+   "topicAfter": "spi.home-movie",
+   "family": "being-watched",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "A",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "title": "Home Movie",
+    "description": "A phone propped on a shelf, a recording that exists only for the two of you, and a rule that it is deleted in the morning. The camera changes how you move and what you say, and watching it back is a different experience from being in it.",
+    "question": "How appealing is recording ourselves for one night?",
+    "options": [
+     "Love this!",
+     "Interested, but I'm a little shy about it.",
+     "Curious — I would consider trying it.",
+     "Maybe, under the right circumstances.",
+     "Definitely not my thing."
+    ]
+   },
+   "after": {
+    "title": "Home Movie",
+    "description": "A phone propped on a shelf, its red light on, and the two of you in bed in front of it. You both agreed to the recording beforehand, though nobody has said what happens to the file afterwards. The camera changes how you move and what you say, and watching it back is a different experience from being in it.",
+    "question": "How appealing is recording ourselves for one night, if we have both agreed to it?",
+    "options": [
+     "Love this!",
+     "Interested, but I'm a little shy about it.",
+     "Curious — I would consider trying it.",
+     "Maybe, under the right circumstances.",
+     "Definitely not my thing."
+    ]
+   },
+   "note": "Final correction pass: the card now says both players agreed to the recording beforehand, and that nobody has said what happens to the file. It makes no privacy or deletion guarantee.",
+   "finalPassBefore": {
+    "title": "Home Movie",
+    "description": "A phone propped on a shelf, its red light on, and the two of you in bed in front of it. The camera changes how you move and what you say, and watching it back is a different experience from being in it.",
+    "question": "How appealing is recording ourselves for one night?",
+    "options": [
+     "Love this!",
+     "Interested, but I'm a little shy about it.",
+     "Curious — I would consider trying it.",
+     "Maybe, under the right circumstances.",
+     "Definitely not my thing."
+    ]
+   }
+  },
+  {
+   "id": "spi-129",
+   "decision": "REPLACE",
+   "topicBefore": "spi.receiving-setup",
+   "topicAfter": "spi.part-that-lingers",
+   "family": "oral-sex",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "hold_breath",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Setup",
+    "description": "Receiving oral sex depends on logistics as much as technique: where you are, how you are propped and how much of your own weight you have to carry. A good setup lets you forget all of it. A bad one means you remember every bit.",
+    "question": "When I am the one receiving, which setup do I want?",
+    "options": [
+     "Lying back, with pillows under me",
+     "Sitting on the edge of the bed",
+     "Standing, with something to lean on",
+     "In an armchair, with my partner in front of me"
+    ]
+   },
+   "after": {
+    "question": "Which part of oral sex would I want to last longest?",
+    "options": [
+     "The tease before anything has happened",
+     "The very first touch",
+     "The slow build in the middle",
+     "The last few moments before the finish"
+    ],
+    "timerSeconds": 15
+   },
+   "note": "Plan idea (undressed slowly or straight to bed) is not an oral-sex card, and \"how oral sex begins\" is spi-184. Replaced within the oral-sex family by which part I would want to last longest (Hold Breath)."
+  },
+  {
+   "id": "spi-130",
+   "decision": "REPLACE",
+   "topicBefore": "spi.position-cut-short",
+   "topicAfter": "spi.zero-gravity-position",
+   "family": "positions",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "question": "Why does a position usually end sooner than I planned?",
+    "options": [
+     "Tired arms or legs",
+     "Cramp",
+     "A loss of balance",
+     "A fit of laughter",
+     "Too much heat"
+    ]
+   },
+   "after": {
+    "question": "In zero gravity aboard the ship, which position would I most want to try?",
+    "options": [
+     "Weightless and face to face, with nothing to hold me up",
+     "Pressed against the bulkhead, hands braced",
+     "Spinning slowly, wrapped around each other",
+     "Anchored by straps so neither of us drifts away"
+    ]
+   },
+   "note": "Spaceship (organic): zero-gravity position. Question kept to one sentence."
+  },
+  {
+   "id": "spi-139",
+   "decision": "REWRITE",
+   "topicBefore": "spi.morning-after",
+   "topicAfter": "spi.morning-after",
+   "family": "afterwards",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "What do I do the morning after a really good night?",
+    "options": [
+     "Replay it in my head all day",
+     "Send a message about it by lunchtime",
+     "Behave as though nothing happened until we are alone again",
+     "Suggest an encore"
+    ],
+    "starter": "What was the last night that got you like that?"
+   },
+   "after": {
+    "question": "What would I send my partner the morning after a night that wrecked me?",
+    "options": [
+     "A detailed recap of my favourite moment",
+     "A single word only they would understand",
+     "A plan for how to do it all again tonight",
+     "Nothing, so that the look I give later says everything"
+    ],
+    "starter": "What was the last night that got you like that?"
+   }
+  },
+  {
+   "id": "spi-140",
+   "decision": "REWRITE",
+   "topicBefore": "spi.partner-outfit",
+   "topicAfter": "spi.partner-outfit",
+   "family": "clothing",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "W",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "For a night in, what would I most like to see my partner wearing?",
+    "options": [
+     "A well-cut suit",
+     "A towel and nothing else",
+     "One of my shirts",
+     "Underwear in a colour I chose"
+    ]
+   },
+   "after": {
+    "question": "When I arrive, what would I most like to find my partner wearing?",
+    "options": [
+     "A well-cut suit that I am allowed to unbutton",
+     "A towel and nothing else",
+     "One of my shirts and very little else",
+     "Underwear I chose for them"
+    ]
+   },
+   "note": "Pass 3 small strengthening (approved). Outfit warm-up lifted: what I would like to find my partner wearing when I arrive; towel, shirt and underwear options made more suggestive. Same id, topic and format.",
+   "pass": "3"
+  },
+  {
+   "id": "spi-144",
+   "decision": "REWRITE",
+   "topicBefore": "spi.my-type",
+   "topicAfter": "spi.my-type",
+   "family": "attraction",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "Do I have a physical type?",
+    "options": [
+     "Yes, and I keep choosing it",
+     "I had one until someone broke the pattern",
+     "No, it is always one specific person",
+     "My type is a feeling, not a look"
+    ]
+   },
+   "after": {
+    "question": "What kind of lover is my type in bed?",
+    "options": [
+     "The confident one who knows exactly what they want",
+     "The playful one who turns everything into a game",
+     "The slow one who makes me wait for it",
+     "The intense one who never looks away"
+    ]
+   },
+   "note": "Made it a type in bed (what kind of lover), not a physical type on the street."
+  },
+  {
+   "id": "spi-145",
+   "decision": "REWRITE",
+   "topicBefore": "spi.sure-or-flustered",
+   "topicAfter": "spi.sure-or-flustered",
+   "family": "attraction",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "In someone I want, which is more attractive: total confidence or visible nerves?",
+    "options": [
+     "Total confidence, they know what they are doing",
+     "Confidence that slips when I get close",
+     "Nerves they cannot quite hide",
+     "Nerves, but they go ahead anyway"
+    ]
+   },
+   "after": {
+    "question": "When my partner finally gets close, how do I want them to act?",
+    "options": [
+     "Dead calm, completely in control",
+     "A little nervous, hands not quite steady",
+     "Hungry, with no pretence of patience",
+     "Teasing, with a smile that gives nothing away"
+    ]
+   },
+   "note": "Reframed from attractive traits to how I want my partner to act once they get close."
+  },
+  {
+   "id": "spi-146",
+   "decision": "REPLACE",
+   "topicBefore": "spi.before-we-met",
+   "topicAfter": "spi.whispered-in-a-crowd",
+   "family": "dirty-talk",
+   "familyUnchanged": false,
+   "formatBefore": "scenario",
+   "formatAfter": "nhie",
+   "tierBefore": "W",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "title": "Before We Met",
+    "description": "Before two people meet there is already something to go on: a photograph, a voice, a handful of messages. Attraction can start at any of them, long before anyone is in the same room, and it does not always survive the introduction.",
+    "question": "What first made me want someone I had not yet met?",
+    "options": [
+     "A photograph",
+     "A voice",
+     "The way they wrote",
+     "A friend's description of them"
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: whispered something filthy to someone in a crowded room that I would never say at normal volume.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ],
+    "starter": "What did you whisper?"
+   },
+   "note": "Plan idea kept (whispered something in public that I would never say at normal volume); 'in a crowded room' wording avoids any outdoor or public-act reading. Family moved attraction -> dirty-talk."
+  },
+  {
+   "id": "spi-147",
+   "decision": "REWRITE",
+   "topicBefore": "spi.woken-for-sex",
+   "topicAfter": "spi.woken-for-sex",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "B",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "title": "Woken Up to It",
+    "description": "Half asleep, in the dark, to a hand on your hip, a warm mouth at your shoulder and a slow press against your back. Nothing has been said and there is no hurry. The start of it belongs to someone else, and you are not yet fully awake.",
+    "question": "How appealing is being woken up for sex?",
+    "options": [
+     "Love this!",
+     "Interested, but I'm a little shy about it.",
+     "Curious — I would consider trying it.",
+     "Maybe, under the right circumstances.",
+     "Definitely not my thing."
+    ]
+   },
+   "after": {
+    "title": "Woken Up to It",
+    "description": "You asked to be woken this way the night before, and you both agreed on the limits, which you each understood the same way. Half asleep in the dark, you feel a hand on your hip, a warm mouth at your shoulder and a slow press against your back. There is no hurry, and you are not yet fully awake.",
+    "question": "How appealing is being woken up for sex?",
+    "options": [
+     "Love this!",
+     "Interested, but I'm a little shy about it.",
+     "Curious — I would consider trying it.",
+     "Maybe, under the right circumstances.",
+     "Definitely not my thing."
+    ]
+   },
+   "note": "Final correction pass: the prior agreement is now a mutually understood set of limits. The sleeping-partner premise still rests on explicit agreement the night before.",
+   "finalPassBefore": {
+    "title": "Woken Up to It",
+    "description": "You asked for this the night before: wake me any way you like. Half asleep in the dark, you feel a hand on your hip, a warm mouth at your shoulder and a slow press against your back. There is no hurry, and you are not yet fully awake.",
+    "question": "How appealing is being woken up for sex?",
+    "options": [
+     "Love this!",
+     "Interested, but I'm a little shy about it.",
+     "Curious — I would consider trying it.",
+     "Maybe, under the right circumstances.",
+     "Definitely not my thing."
+    ]
+   }
+  },
+  {
+   "id": "spi-148",
+   "decision": "REWRITE",
+   "topicBefore": "spi.how-to-be-asked",
+   "topicAfter": "spi.how-to-be-asked",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "Which way of being asked for sex works best on me?",
+    "options": [
+     "A plain question",
+     "A hand and a look, no words",
+     "A hint I could ignore if I wanted to",
+     "A proposal with a time attached"
+    ],
+    "starter": "How would you ask me, if you could only pick one way?"
+   },
+   "after": {
+    "question": "What is the boldest way I would ask my partner for sex?",
+    "options": [
+     "Out loud, in plain words, with no dressing it up",
+     "A text spelling out exactly what I have planned for them",
+     "Wordlessly, leading them to the bedroom by the hand",
+     "A whisper in their ear in a room full of people"
+    ],
+    "starter": "Show me how you would ask."
+   },
+   "note": "Departure from plan: the plan asked for the exact line or gesture that gets a yes from me, but pass 2a already rewrote spi-055 as that question (hold breath). To avoid a semantic duplicate this asks about the boldest way I would ask my partner."
+  },
+  {
+   "id": "spi-149",
+   "decision": "REPLACE",
+   "topicBefore": "spi.leaving-the-day-behind",
+   "topicAfter": "spi.control-of-the-night",
+   "family": "power-exchange",
+   "familyUnchanged": false,
+   "formatBefore": "scenario",
+   "formatAfter": "black_box",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "Leaving the Day Behind",
+    "description": "It is gone eight, the laptop has only just shut, and the evening was supposed to end in bed. Your head is still in the inbox. Between a long day and wanting anything at all there is a gap, and something has to get you across it.",
+    "question": "What gets me from work mode into the mood?",
+    "options": [
+     "A shower and a change of clothes",
+     "A walk or a workout",
+     "My phone out of the room",
+     "My partner's hands before I have finished thinking",
+     "The last chore taken off my plate"
+    ]
+   },
+   "after": {
+    "question": "Would I give my partner control of a whole night, within limits we have both agreed and with the right to stop at any moment?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "note": "Final correction pass: the hypothetical is framed around limits both players have agreed and the right to stop at any moment. Still a Yes/No Black Box.",
+   "finalPassBefore": {
+    "question": "Would I give my partner complete control of a whole night, every decision, start to finish?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  {
+   "id": "spi-150",
+   "decision": "REWRITE",
+   "topicBefore": "spi.thinking-about-it",
+   "topicAfter": "spi.thinking-about-it",
+   "family": "anticipation",
+   "familyUnchanged": true,
+   "formatBefore": "black_box",
+   "formatAfter": "black_box",
+   "tierBefore": "W",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "Have I been thinking about sex with my partner more than usual this week?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "after": {
+    "question": "Is there something specific I have been planning to do to my partner the next time we are alone?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "note": "Same Yes/No, stronger question: a specific plan for the next time we are alone."
+  },
+  {
+   "id": "spi-156",
+   "decision": "REPLACE",
+   "topicBefore": "spi.the-safe-house",
+   "topicAfter": "spi.accepted-before-asked",
+   "family": "initiation",
+   "familyUnchanged": false,
+   "formatBefore": "scenario",
+   "formatAfter": "hold_breath",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "The Safe House",
+    "description": "Two agents in a borrowed flat, waiting for a message that will not arrive until morning. The curtains stay closed, the phone stays face down, and the long hours of waiting turn the cover story into something neither of them can keep up.",
+    "question": "Which agent would I be in the safe house?",
+    "options": [
+     "The calm one who has done this before",
+     "The restless one who cannot sit still",
+     "The one who finally says what the cover story is hiding",
+     "The one who keeps checking the window"
+    ],
+    "starter": "What is my cover name?"
+   },
+   "after": {
+    "question": "Which invitation from my partner would I accept before they finished asking?",
+    "options": [
+     "Take the whole afternoon off with me",
+     "Come and join me in the shower",
+     "Come upstairs, I have an idea",
+     "Stay in tonight and wear nothing"
+    ],
+    "timerSeconds": 15
+   },
+   "note": "Plan idea: Hold Breath on an invitation I would accept without thinking. Options are spoken invitations (spi-055 is physical moves). Family roleplay -> initiation. Self-assessed D, plan said B."
+  },
+  {
+   "id": "spi-158",
+   "decision": "REPLACE",
+   "topicBefore": "spi.the-debrief",
+   "topicAfter": "spi.pause-and-try",
+   "family": "communication",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Debrief",
+    "description": "A night that did not go well: the rhythm was off, the mood slipped, something fell flat. Talking about it is awkward at any hour, and the timing decides how much of it can actually be said.",
+    "question": "When would I want to talk about a night that went wrong?",
+    "options": [
+     "Straight away, still in bed",
+     "The next morning, over coffee",
+     "By text, once the day is under way",
+     "Never in words, I would rather fix it next time"
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: paused a film in the middle of a sex scene to say we should try exactly that.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ],
+    "starter": "Which scene was it?"
+   },
+   "note": "Plan idea: NHIE about recreating a film scene, sharpened to pausing a film mid sex scene to say we should try it. Topic and wording avoid a duplicate of spi-061 (dream recreated)."
+  },
+  {
+   "id": "spi-160",
+   "decision": "REWRITE",
+   "topicBefore": "spi.not-that-one",
+   "topicAfter": "spi.not-that-one",
+   "family": "communication",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "Not That One",
+    "description": "Your partner suggests something you have no interest in. The reply is usually decided in a second, and it shapes whether the next suggestion ever gets made. Tone, timing and what you offer in its place all count.",
+    "question": "What do I say when my partner suggests something I have no interest in?",
+    "options": [
+     "A clear no and a different idea in its place",
+     "Not yet, and a question about why it appeals",
+     "A laugh, then a plain no",
+     "A pause, and a longer conversation later"
+    ]
+   },
+   "after": {
+    "title": "Not That One",
+    "description": "Your partner leans in and whispers an idea you want no part of. There is no scene and no sulking, only a quick, honest answer that keeps the mood alive, and maybe a counter-offer that lands better than the first try.",
+    "question": "What do I do when my partner whispers an idea I want no part of?",
+    "options": [
+     "A grin and a flat no, then a better idea of my own",
+     "Not that one, but tell me what made you think of it",
+     "A raised eyebrow, then I steer us somewhere else",
+     "A kiss, and a counter-offer in their ear"
+    ]
+   },
+   "note": "Description shortened and made playful; keeps the skip-friendly stance with concrete replies."
+  },
+  {
+   "id": "spi-161",
+   "decision": "REPLACE",
+   "topicBefore": "spi.eight-hours-apart",
+   "topicAfter": "spi.late-arriving-message",
+   "family": "long-distance",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "title": "Eight Hours Apart",
+    "description": "Your partner is eight hours ahead, so every call lands at somebody's odd hour: the end of their night or the start of your morning. How badly you want the call decides which hour you give up.",
+    "question": "Which hour would I give up for a call?",
+    "options": [
+     "Before dawn, still half asleep",
+     "A lunch break with ten minutes to spare",
+     "Midnight, with the house quiet",
+     "A slow Sunday afternoon with nothing else on"
+    ],
+    "starter": "Which hour have you already given up for me?"
+   },
+   "after": {
+    "title": "Twenty Minutes Late",
+    "description": "On a long haul aboard the ship, every message crosses the dark and arrives twenty minutes after it was sent. Your partner's latest is suggestive, and by the time it reaches you they have already moved on to something else. You can answer straight away, or let them wait.",
+    "question": "What would I send back to a suggestive message that took twenty minutes to arrive?",
+    "options": [
+     "A description of exactly what I would do if they were here",
+     "A whispered voice note",
+     "One word that leaves them guessing",
+     "Nothing yet, so they wait the same twenty minutes"
+    ]
+   },
+   "note": "Spaceship (organic): message relay delay on a long haul, 'the ship' in the description. Works without the setting (a message that arrives twenty minutes late). Starter assumed shared history and was removed."
+  },
+  {
+   "id": "spi-163",
+   "decision": "REPLACE",
+   "topicBefore": "spi.call-froze",
+   "topicAfter": "spi.unsaid-favourite-place",
+   "family": "attraction",
+   "familyUnchanged": false,
+   "formatBefore": "nhie",
+   "formatAfter": "black_box",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "Never Have I Ever: had a video call freeze at the worst possible moment.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "after": {
+    "question": "Is there a place on my partner's body that I love and have never told them so?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "note": "Plan idea: Black Box about a place on my partner's body I love and have never said so. Family long-distance -> attraction."
+  },
+  {
+   "id": "spi-166",
+   "decision": "REWRITE",
+   "topicBefore": "spi.weeks-of-looking",
+   "topicAfter": "spi.weeks-of-looking",
+   "family": "chemistry",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "B",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "title": "Weeks of Looking",
+    "description": "You both know. Nobody has said anything, and the weeks go by with looks that last a beat too long, a hand that brushes a sleeve and a lot of careful conversation about nothing. The tension is the evidence, and one of you will have to name it.",
+    "question": "How long would I let the tension run before saying something?",
+    "options": [
+     "Until the next time we are alone",
+     "A week or two",
+     "Months, because I enjoy the strain",
+     "Until the next day at the latest"
+    ],
+    "starter": "Which one of us would crack first?"
+   },
+   "after": {
+    "title": "Weeks of Looking",
+    "description": "Months into a long voyage aboard the ship, two crew members have run out of ways to pretend. Every shift change brings a look that lasts a beat too long and a conversation that stops a second too soon. Everyone can feel it, and one of you will have to say it.",
+    "question": "How long would I let the tension run before saying something?",
+    "options": [
+     "Until the next time we are alone",
+     "A week or two",
+     "Months, because I enjoy the strain",
+     "Until the next day at the latest"
+    ],
+    "starter": "Which one of us would crack first?"
+   },
+   "note": "Spaceship (organic): long voyage with a crewmate, 'aboard the ship'. Description shortened; options and starter unchanged."
+  },
+  {
+   "id": "spi-169",
+   "decision": "REWRITE",
+   "topicBefore": "spi.plan-fell-apart",
+   "topicAfter": "spi.plan-fell-apart",
+   "family": "experiences",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "The Plan That Fell Apart",
+    "description": "You planned the evening in detail, down to the running order. Then something went wrong in a small way, and then in a bigger one. The night became a story you tell later, with the worst part told first.",
+    "question": "What wrecked my most carefully planned night?",
+    "options": [
+     "The outfit giving out",
+     "Someone arriving early or phoning at the wrong moment",
+     "Something breaking under us",
+     "One of us falling asleep"
+    ],
+    "starter": "Which of those has already happened to us?"
+   },
+   "after": {
+    "title": "The Plan That Fell Apart",
+    "description": "You planned the evening down to the running order. Then the outfit gave out, the phone rang, and the whole night became a story you only tell with the worst part first.",
+    "question": "What wrecked my most carefully planned night?",
+    "options": [
+     "The outfit giving out",
+     "Someone arriving early or phoning at the wrong moment",
+     "Something breaking under us",
+     "One of us falling asleep"
+    ],
+    "starter": "Which of those has happened to you?"
+   },
+   "note": "Description shortened to the comic confession; starter no longer assumes shared history. Self-assessed D, plan said A."
+  },
+  {
+   "id": "spi-170",
+   "decision": "REPLACE",
+   "topicBefore": "spi.new-bedroom",
+   "topicAfter": "spi.nameless-night",
+   "family": "experiences",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "In a new partner's bedroom, what do I look at first?",
+    "options": [
+     "The bed and whatever is beside it",
+     "The bookshelf",
+     "The state of the sheets",
+     "The way out"
+    ],
+    "starter": "What did you look at first in mine?"
+   },
+   "after": {
+    "question": "Never Have I Ever: spent the night with someone and never learned their surname.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ],
+    "starter": "How did that night start?"
+   },
+   "note": "Plan idea: NHIE about a night with someone whose surname was never learned ('surname', not the denylisted 'last name'). No starter that presumes shared history; no assumption that either has visited the other's home."
+  },
+  {
+   "id": "spi-171",
+   "decision": "REPLACE",
+   "topicBefore": "spi.where-ideas-come-from",
+   "topicAfter": "spi.nothing-but-time",
+   "family": "novelty",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "Where Ideas Come From",
+    "description": "Nobody invents every idea from scratch. Something puts a thought in your head, and a few weeks later it turns up in the bedroom wearing a different name. Sooner or later you can usually trace it back to where it started.",
+    "question": "Where do my new ideas about sex usually come from?",
+    "options": [
+     "Something I read",
+     "Something I watched",
+     "A remark from a friend",
+     "My own head, usually at a bad moment"
+    ],
+    "starter": "Where did the last one come from?"
+   },
+   "after": {
+    "question": "Given one night with nothing to stop us but the clock, what would I ask my partner for first?",
+    "options": [
+     "Their undivided attention, hands first",
+     "To be undressed one piece at a time",
+     "To watch them lose control",
+     "The thing I have never dared ask for"
+    ]
+   },
+   "note": "Plan idea: choice on what I would ask for first given one night with only the clock to stop us. 'No limits' wording avoided."
+  },
+  {
+   "id": "spi-176",
+   "decision": "REPLACE",
+   "topicBefore": "spi.reaction-to-new-ideas",
+   "topicAfter": "spi.left-to-fetch-it",
+   "family": "experiences",
+   "familyUnchanged": false,
+   "formatBefore": "choice",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "How has my first reaction to a new idea in bed changed?",
+    "options": [
+     "I agree to more than I used to",
+     "I turn down more than I used to",
+     "I ask more questions before deciding",
+     "I bring up more ideas of my own"
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: left the bed in the middle of the moment to fetch something and come back to a cold room.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "note": "Plan idea: NHIE about leaving the bed to fetch something and returning to a cold room. Family change-over-time -> experiences. Self-assessed D, plan said A."
+  },
+  {
+   "id": "spi-178",
+   "decision": "REWRITE",
+   "topicBefore": "spi.hardest-to-resist",
+   "topicAfter": "spi.hardest-to-resist",
+   "family": "turn-ons",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "W",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "Which version of my partner is hardest to resist?",
+    "options": [
+     "Just out of the shower",
+     "Just out of bed",
+     "Dressed for work",
+     "Dressed for a night out"
+    ]
+   },
+   "after": {
+    "question": "Which version of my partner would make me cancel everything to get them alone?",
+    "options": [
+     "Just out of the shower, still damp",
+     "Just out of bed, warm and rumpled",
+     "Dressed for work, and all I can think about is undressing them",
+     "Dressed for a night out, looking like trouble"
+    ]
+   },
+   "note": "Pass 3 small strengthening (approved). Hardest-to-resist warm-up lifted: cancel everything to get them alone; options name the wish to undress or take them home. Same id, topic and format.",
+   "pass": "3"
+  },
+  {
+   "id": "spi-179",
+   "decision": "REPLACE",
+   "topicBefore": "spi.small-habit",
+   "topicAfter": "spi.walked-in-on",
+   "family": "turn-ons",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "Which small habit of my partner's does more than it should?",
+    "options": [
+     "Rolling up their sleeves",
+     "Humming while they concentrate",
+     "Pushing their hair back with one hand",
+     "Taking off their watch at the end of the day"
+    ]
+   },
+   "after": {
+    "question": "What would I most like to walk in on my partner doing?",
+    "options": [
+     "Starting without me",
+     "Waiting on the bed, ready for me",
+     "Reading something filthy and trying not to blush",
+     "Rehearsing a line meant for me in the mirror"
+    ]
+   },
+   "note": "Departure from plan: the plan's confession-from-my-partner idea duplicates pass 2a spi-068 (admission that lands). Replaced with what I would most like to walk in on my partner doing; no unknowing observation options."
+  },
+  {
+   "id": "spi-181",
+   "decision": "REPLACE",
+   "topicBefore": "spi.a-maybe",
+   "topicAfter": "spi.birthday-promise",
+   "family": "compatibility",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "A Maybe",
+    "description": "You suggest something and the answer is maybe. It is not a yes and it is not a no. What happens to a maybe afterwards depends on whoever asked, and on whether it ever gets mentioned again.",
+    "question": "When my partner says maybe to my idea, what do I do?",
+    "options": [
+     "Ask what would make it a yes",
+     "Park it and raise it again in a month",
+     "Treat it as a no and drop it",
+     "Offer a smaller version"
+    ],
+    "starter": "Which of my ideas is still a maybe?"
+   },
+   "after": {
+    "question": "For my birthday, which promise would I want from my partner in bed?",
+    "options": [
+     "A whole night of being worshipped, in no hurry",
+     "A day in bed with the phones off and nowhere to be",
+     "A surprise they have planned, with no hints",
+     "Total control, mine to direct"
+    ]
+   },
+   "note": "Plan idea: birthday wish, a promise from my partner in bed. Shared-history starter dropped. Pass 3 adjacency fix: option 2 changed from \"Whatever I have been too shy to ask for\" to \"A day in bed with the phones off and nowhere to be\" because it echoed spi-171 option 4 (\"The thing I have never dared ask for\")."
+  },
+  {
+   "id": "spi-182",
+   "decision": "REPLACE",
+   "topicBefore": "spi.solo-time-of-day",
+   "topicAfter": "spi.asked-mid-way",
+   "family": "communication",
+   "familyUnchanged": false,
+   "formatBefore": "choice",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "When does solo time usually happen for me?",
+    "options": [
+     "First thing, before the day starts",
+     "In the shower",
+     "Late at night in bed",
+     "Whenever the place is empty"
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: asked for something halfway through sex and been given exactly what I wanted.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "note": "Plan idea: NHIE about asking for something halfway through sex and getting it. Family masturbation -> communication. Self-assessed B, plan said A."
+  },
+  {
+   "id": "spi-185",
+   "decision": "REPLACE",
+   "topicBefore": "spi.swapping-places",
+   "topicAfter": "spi.signature-move",
+   "family": "confidence",
+   "familyUnchanged": false,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "After one of us has received oral sex, when does the other's turn come?",
+    "options": [
+     "Straight away, we swap places",
+     "After a break the same night",
+     "On another night, with the debt noted",
+     "We never keep count"
+    ]
+   },
+   "after": {
+    "question": "What is my signature move in bed?",
+    "options": [
+     "A kiss that starts at the neck and takes its time",
+     "A look that holds until they give in",
+     "A whispered line I only use when I mean it",
+     "Hands that never seem to hurry"
+    ]
+   },
+   "note": "Plan idea: signature move. Family oral-sex -> confidence."
+  },
+  {
+   "id": "spi-186",
+   "decision": "REWRITE",
+   "topicBefore": "spi.the-keeper",
+   "topicAfter": "spi.the-keeper",
+   "family": "positions",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "The Keeper",
+    "description": "Think of the position you would put on a short list of keepers. It earned its place for a reason that has little to do with how it looks, and the reason is usually the first thing you would say if asked to defend it.",
+    "question": "What makes a position a keeper for me?",
+    "options": [
+     "It is easy on my body",
+     "It keeps us close",
+     "It gives me control of the pace",
+     "It gives me a good view of my partner"
+    ]
+   },
+   "after": {
+    "title": "The Keeper",
+    "description": "Think of the position that would make your short list of keepers. It earned its place for a reason that has little to do with how it looks, and you can feel exactly why every time you land in it.",
+    "question": "What makes a position a keeper for me?",
+    "options": [
+     "Skin against skin from head to toe",
+     "How deeply it lets me feel them",
+     "The control it gives me over the pace",
+     "The view of my partner losing themselves"
+    ]
+   },
+   "note": "Reasons made specific and sensual; description shortened."
+  },
+  {
+   "id": "spi-187",
+   "decision": "REWRITE",
+   "topicBefore": "spi.how-often-to-change",
+   "topicAfter": "spi.how-often-to-change",
+   "family": "positions",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "How often do I want to change position in one night?",
+    "options": [
+     "Not at all, one does the job",
+     "Once or twice",
+     "Often, I like the variety",
+     "Whenever the moment pulls us somewhere new"
+    ]
+   },
+   "after": {
+    "question": "Which change of position do I always want and never ask for?",
+    "options": [
+     "Rolling over so I end up on top",
+     "Rolling over so my partner takes over",
+     "Slowing everything down halfway through",
+     "Moving to where we can see each other's faces"
+    ]
+   },
+   "note": "Plan: ask which position change I always want and never ask for. Topic and format kept."
+  },
+  {
+   "id": "spi-188",
+   "decision": "REPLACE",
+   "topicBefore": "spi.where-toys-live",
+   "topicAfter": "spi.unseen-toy",
+   "family": "sex-toys",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "black_box",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "Where do I keep my toys?",
+    "options": [
+     "In the bedside drawer, within reach",
+     "In a locked box, out of sight",
+     "At the back of a wardrobe, in an old bag",
+     "On display, as nobody else's business"
+    ],
+    "starter": "Where would you keep yours?"
+   },
+   "after": {
+    "question": "Would I use a toy my partner chose for me without my seeing it first?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "note": "Plan decision: Black Box about using a toy my partner chose, unseen. No ownership assumed; no starter."
+  },
+  {
+   "id": "spi-193",
+   "decision": "REWRITE",
+   "topicBefore": "spi.where-it-goes-in-an-evening",
+   "topicAfter": "spi.where-it-goes-in-an-evening",
+   "family": "timing",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "Where It Goes in an Evening",
+    "description": "Most couples have a fixed order for an evening: home, dinner, clearing up, television, bed. Sex slips in somewhere along it, and the slot it takes changes everything around it. The order is rarely discussed, only inherited.",
+    "question": "Where does sex go in my ideal evening?",
+    "options": [
+     "Before dinner, with an appetite",
+     "After dinner, once everything is cleared away",
+     "Instead of dinner",
+     "Wherever it falls"
+    ]
+   },
+   "after": {
+    "title": "Dropping Everything",
+    "description": "An ordinary evening: a film half watched, dinner dishes still in the sink, an alarm already set for tomorrow. Then your partner does one small thing, and everything else stops mattering. Some things are worth abandoning a whole evening for.",
+    "question": "What would it take to make me drop an ordinary evening and head straight to bed?",
+    "options": [
+     "One sentence, said low in my ear",
+     "A hand on the back of my neck",
+     "Being told exactly what is planned",
+     "A look across the room"
+    ]
+   },
+   "note": "Description shortened and refocused on what would pull me out of an ordinary evening. Topic id kept."
+  },
+  {
+   "id": "spi-198",
+   "decision": "REPLACE",
+   "topicBefore": "spi.body-hair",
+   "topicAfter": "spi.guilty-pleasure",
+   "family": "preferences",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "On a partner, how do I like body hair?",
+    "options": [
+     "Left entirely natural",
+     "Neatly trimmed",
+     "Mostly smooth",
+     "I do not notice either way"
+    ]
+   },
+   "after": {
+    "question": "Which guilty pleasure in bed would I least like to admit?",
+    "options": [
+     "Being told exactly how much I am wanted",
+     "Making my partner wait while I take my time",
+     "Being completely selfish and letting them do the work",
+     "Hearing myself described in detail"
+    ]
+   },
+   "note": "Plan idea: choice on a guilty pleasure in bed I would least like to admit. Grooming topic dropped."
+  },
+  {
+   "id": "spi-199",
+   "decision": "REPLACE",
+   "topicBefore": "spi.other-language",
+   "topicAfter": "spi.unplanned-spark",
+   "family": "attraction",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "black_box",
+   "tierBefore": "W",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "title": "A Language I Do Not Speak",
+    "description": "A partner takes a phone call in their first language, which you do not speak. You catch the rhythm and the tone but no meaning at all, and the voice that comes out is a little lower and a little looser than the one you know. Without the words, the sound is the whole message.",
+    "question": "Which part of hearing my partner in a language I do not understand would get to me most?",
+    "options": [
+     "The shift in their voice",
+     "The rhythm, with no meaning attached",
+     "A whisper I could not follow",
+     "The translation I demand afterwards"
+    ],
+    "starter": "Say something in the language you know best."
+   },
+   "after": {
+    "question": "Has something my partner said or done, without meaning to, stuck in my head since we started?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "note": "Final correction pass: the Black Box no longer assumes an established relationship or recent shared intimate experiences. Two strangers can answer it from this session.",
+   "finalPassBefore": {
+    "question": "Is there something my partner did recently, without meaning to, that I have not been able to stop thinking about?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  {
+   "id": "spi-201",
+   "decision": "REPLACE",
+   "topicBefore": "spi.saying-not-tonight",
+   "topicAfter": "spi.before-guests",
+   "family": "experiences",
+   "familyUnchanged": false,
+   "formatBefore": "choice",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "A",
+   "spaceship": false,
+   "before": {
+    "question": "When I am not in the mood, how do I say not tonight?",
+    "options": [
+     "Plainly, in those words",
+     "With a joke that softens it",
+     "By offering a specific other night",
+     "Without words, just a hand on theirs"
+    ],
+    "starter": "How do you usually say it to me?"
+   },
+   "after": {
+    "question": "Never Have I Ever: had sex in the last ten minutes before guests were due to arrive.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ],
+    "starter": "Did anyone notice?"
+   },
+   "note": "Plan idea: NHIE about sex in the ten minutes before guests arrive. Family initiation -> experiences. Starter 'Did anyone notice?' assumes nothing about a partner."
+  },
+  {
+   "id": "spi-202",
+   "decision": "REWRITE",
+   "topicBefore": "spi.exit-line",
+   "topicAfter": "spi.exit-line",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Exit Line",
+    "description": "Dinner with friends is going well, and you would rather be somewhere else with your partner. That needs a way of saying so in public without anyone noticing: a code word, a hand on an arm, a text under the table, or a flat announcement that you are done for the night. The best signals are the ones only one other person understands.",
+    "question": "How do I get us out of a dinner when I would rather be in bed with my partner?",
+    "options": [
+     "A code word dropped into conversation",
+     "A hand on their arm and a look",
+     "A text under the table",
+     "An announcement that I am done for the night"
+    ],
+    "starter": "What would our code word be?"
+   },
+   "after": {
+    "title": "The Exit Line",
+    "description": "Dinner with friends is going well, and you would still rather be anywhere else with your partner. You need a signal that means take me home, one that nobody at the table will ever notice except the one person it is meant for.",
+    "question": "What signal would I use to get us out of a dinner and into bed?",
+    "options": [
+     "A code word dropped into conversation",
+     "A hand on their arm and a look",
+     "A text under the table",
+     "An announcement that I am done for the night"
+    ],
+    "starter": "What would our code word be?"
+   },
+   "note": "Description shortened; signal idea kept; question now asks for the signal directly."
+  },
+  {
+   "id": "spi-203",
+   "decision": "REWRITE",
+   "topicBefore": "spi.turned-down-for-a-film",
+   "topicAfter": "spi.turned-down-for-a-film",
+   "family": "initiation",
+   "familyUnchanged": true,
+   "formatBefore": "nhie",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "A",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "Never Have I Ever: turned down sex to finish watching a film, then regretted it within the hour.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: said no to sex for the sake of a film, then lain there for two hours thinking about what I had missed.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "note": "Sharper NHIE in the same topic (said no to sex for a film and lay there regretting it). Self-assessed B, plan said A."
+  },
+  {
+   "id": "spi-204",
+   "decision": "REWRITE",
+   "topicBefore": "spi.day-before-a-first-night",
+   "topicAfter": "spi.day-before-a-first-night",
+   "family": "anticipation",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "The day before a first night with someone new, what am I doing?",
+    "options": [
+     "Tidying my place far past the point of need",
+     "Rehearsing what I will say",
+     "Choosing and rejecting outfits",
+     "Telling a friend the whole plan"
+    ],
+    "starter": "What did you do the day before ours?"
+   },
+   "after": {
+    "question": "The day before a first night with someone I had wanted for weeks, what would I be doing?",
+    "options": [
+     "Tidying far past the point of need",
+     "Rehearsing what I will say",
+     "Choosing and rejecting outfits",
+     "Planning exactly what I will do, step by step"
+    ],
+    "starter": "What would you be doing?"
+   },
+   "note": "Made hypothetical (someone wanted for weeks); starter no longer assumes a shared past."
+  },
+  {
+   "id": "spi-205",
+   "decision": "REWRITE",
+   "topicBefore": "spi.intermission",
+   "topicAfter": "spi.intermission",
+   "family": "anticipation",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "title": "Intermission",
+    "description": "The first round has ended, the second has been promised, and an unknown number of hours stand between them. The rest of the evening has to be spent somehow: eating, sleeping, staying within reach, or carrying on as though nothing is planned while the wait does the work.",
+    "question": "How do I want to spend the gap before round two?",
+    "options": [
+     "Eating, and talking about anything else",
+     "Sleeping until one of us wakes the other",
+     "Staying within reach and teasing",
+     "Staying in separate rooms, so the wait builds"
+    ],
+    "starter": "How long should the gap be?"
+   },
+   "after": {
+    "title": "Intermission",
+    "description": "Deep in a long haul aboard the ship, the first round is over and the second is promised. The next watch is hours away and there is nothing left to do except fill the gap, or let it fill itself.",
+    "question": "How do I want to spend the gap before round two?",
+    "options": [
+     "Eating, and talking about anything else",
+     "Sleeping until one of us wakes the other",
+     "Staying within reach and teasing",
+     "Staying in separate rooms, so the wait builds"
+    ],
+    "starter": "How long should the gap be?"
+   },
+   "note": "Spaceship (organic): rest gap on a long haul, 'aboard the ship'. Description shortened; options and starter unchanged. Works without the setting."
+  },
+  {
+   "id": "spi-208",
+   "decision": "REPLACE",
+   "topicBefore": "spi.the-interpreter",
+   "topicAfter": "spi.shore-leave",
+   "family": "roleplay",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "title": "The Interpreter",
+    "description": "An international conference, a late dinner, and a client who needs every word translated. One of you plays the interpreter, hired for the evening and professionally neutral. The other plays the client, whose requests all pass through someone else's voice. Everything has to be said twice: once as meant, once as relayed.",
+    "question": "Which part would I rather play in the interpreter scene?",
+    "options": [
+     "The interpreter who stays professional",
+     "The interpreter who adds a few lines of their own",
+     "The client who makes every request elaborate",
+     "The client who stops needing a translation"
+    ],
+    "starter": "Which language would we pretend to speak?"
+   },
+   "after": {
+    "title": "Shore Leave",
+    "description": "The ship has docked and no watch needs standing. You have one night of shore leave, nothing scheduled, a locked door, and a partner beside you. Outside, the port is loud, and nobody expects to see either of you before morning.",
+    "question": "Given one night of shore leave with nothing scheduled, what would I do first?",
+    "options": [
+     "Lock the door and not come out until morning",
+     "A long shower together, with nobody waiting",
+     "Undress each other the second we are alone",
+     "Eat in bed and take our time getting to the rest"
+    ]
+   },
+   "note": "Spaceship (organic): shore leave after docking, the plan idea. Topic spi.shore-leave. Final correction pass: removed the year of shared history and the identical waiting periods. The premise is one night after docking, nothing scheduled.",
+   "finalPassBefore": {
+    "title": "Shore Leave",
+    "description": "A year of shared corridors aboard the ship, and not one private minute in all of it. Now the ship has docked, no watch needs standing, and you have a single night of shore leave with a partner who has waited exactly as long as you have.",
+    "question": "Given one night of shore leave after a year on the ship, what would I do first?",
+    "options": [
+     "Lock the door and not come out until morning",
+     "A long shower together, with nobody waiting",
+     "Undress each other the second we are alone",
+     "Eat in bed and take our time getting to the rest"
+    ]
+   }
+  },
+  {
+   "id": "spi-209",
+   "decision": "REWRITE",
+   "topicBefore": "spi.wedding-table",
+   "topicAfter": "spi.wedding-table",
+   "family": "roleplay",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "B",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Wedding Table",
+    "description": "You play two guests at a wedding for a couple neither of you knows. A seating plan has put you side by side, the speeches run long, the dance floor fills, and by the time the cake is cut you have each found a plausible reason to stay.",
+    "question": "How do I want a night with a stranger at a wedding to open?",
+    "options": [
+     "A dance I pretend to be reluctant about",
+     "A whispered running commentary on the speeches",
+     "A walk away from the party",
+     "A direct line before the main course"
+    ]
+   },
+   "after": {
+    "title": "The Wedding Table",
+    "description": "You play two wedding guests who have never met, put side by side at the same table. The speeches drag, the music starts, and by the time the cake is cut you have each found a good reason to stay late.",
+    "question": "As the stranger beside them at a wedding, how would I make my move?",
+    "options": [
+     "Ask them to dance, and take my time about it",
+     "Whisper a running commentary on the speeches",
+     "Walk them out of the party",
+     "Say it straight, before the main course"
+    ]
+   },
+   "note": "Shortened; options are what I do, not who I am. Question asks how I would make my move."
+  },
+  {
+   "id": "spi-210",
+   "decision": "REWRITE",
+   "topicBefore": "spi.stalled-scene",
+   "topicAfter": "spi.stalled-scene",
+   "family": "roleplay",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "When a roleplay stalls, what rescues it?",
+    "options": [
+     "A break in character and a laugh",
+     "A twist from my partner",
+     "A silence that does the work",
+     "A skip to the part I wanted"
+    ]
+   },
+   "after": {
+    "question": "When a roleplay stalls, what rescues it?",
+    "options": [
+     "Dropping the script and kissing them mid-line",
+     "A new rule from my partner that changes everything",
+     "A look that says it is my move",
+     "Skipping straight to the part I came for"
+    ]
+   },
+   "note": "Sharper options; question unchanged."
+  },
+  {
+   "id": "spi-216",
+   "decision": "REWRITE",
+   "topicBefore": "spi.scheduled-message",
+   "topicAfter": "spi.scheduled-message",
+   "family": "long-distance",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Scheduled Message",
+    "description": "A message written a week ago and set to arrive at a time only the sender knows. It lands in the middle of a meeting, on a train, at a till or in the dark before sleep, and nothing warns you it is coming.",
+    "question": "When would I schedule a suggestive message to land on my partner?",
+    "options": [
+     "In the middle of a meeting",
+     "On the way home",
+     "As I walk through my door",
+     "Just before sleep"
+    ],
+    "starter": "When would you schedule yours for me?"
+   },
+   "after": {
+    "title": "The Scheduled Message",
+    "description": "A message written tonight and set to arrive on your partner's phone at a time only you know. It lands in the middle of their day with no warning, so what it says has to be good enough to stop them mid-sentence.",
+    "question": "What would my scheduled message to my partner say?",
+    "options": [
+     "What I plan to do to them when I get home",
+     "What I was thinking about this morning, in detail",
+     "One sentence telling them to clear their evening",
+     "A single word, and they can work out the rest"
+    ]
+   },
+   "note": "Message itself is now the question; delayed-delivery idea kept. Starter removed."
+  },
+  {
+   "id": "spi-218",
+   "decision": "REWRITE",
+   "topicBefore": "spi.bingo-card",
+   "topicAfter": "spi.bingo-card",
+   "family": "erotic-games",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "B",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "Bingo",
+    "description": "A bingo card of twenty-five squares, each marked with something to try, wear or say. Numbers are called, squares are ticked, and a full line wins a prize chosen in advance. The middle square is the free space, and whatever is written in it counts as already done.",
+    "question": "What would I want written in the free square?",
+    "options": [
+     "An outfit for one of us",
+     "A line to say out loud",
+     "A toy to use",
+     "Something I am too shy to name"
+    ],
+    "starter": "Fill in one square now."
+   },
+   "after": {
+    "title": "Bingo",
+    "description": "A bingo card of twenty-five squares, each one something to try, wear or say. Tick a full line and you win a prize chosen in advance. The middle square is the free space, and whatever is written there counts as already done.",
+    "question": "What would I want written in the free square?",
+    "options": [
+     "An outfit for one of us",
+     "A line to say out loud",
+     "A toy to use",
+     "Something I am too shy to name"
+    ],
+    "starter": "Fill in one square now."
+   },
+   "note": "Description shortened; free-square question and options unchanged."
+  },
+  {
+   "id": "spi-219",
+   "decision": "REPLACE",
+   "topicBefore": "spi.testing-the-signal",
+   "topicAfter": "spi.voice-note",
+   "family": "messages",
+   "familyUnchanged": false,
+   "formatBefore": "choice",
+   "formatAfter": "black_box",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "When I want to know whether the attraction is mutual, what do I try first?",
+    "options": [
+     "Eye contact held a beat longer",
+     "A touch on the arm mid-sentence",
+     "A remark with a double meaning",
+     "A wait to see who moves first"
+    ]
+   },
+   "after": {
+    "question": "Would I leave my partner a voice note describing exactly what I want tonight?",
+    "options": [
+     "Yes",
+     "No"
+    ]
+   },
+   "note": "Plan idea: Black Box on a voice note describing what I want tonight. Family chemistry -> messages."
+  },
+  {
+   "id": "spi-220",
+   "decision": "REWRITE",
+   "topicBefore": "spi.the-key-card",
+   "topicAfter": "spi.the-key-card",
+   "family": "chemistry",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": true,
+   "before": {
+    "title": "The Key Card",
+    "description": "A hotel corridor at midnight, a door at the far end and a key card that refuses to work. The person who walked you here, and whose attention you have felt all evening, is standing close behind you while you try it for the fourth time.",
+    "question": "What do I want them to do while the key card fails?",
+    "options": [
+     "Stand close enough for me to feel them",
+     "Say my name, quietly",
+     "Take over and try the card themselves",
+     "Do nothing and let the wait work"
+    ],
+    "starter": "Whose door is it?"
+   },
+   "after": {
+    "title": "The Hatch Panel",
+    "description": "The corridor lights are dimmed for the night watch aboard the ship, and the hatch to your cabin refuses to open. The person whose attention you have felt all evening is close behind you while you try the panel for the fourth time.",
+    "question": "What do I want them to do while the hatch refuses to open?",
+    "options": [
+     "Press close enough that I feel every breath",
+     "Say my name against my ear",
+     "Reach around me and try the panel, hands over mine",
+     "Do nothing, and make me ask"
+    ],
+    "starter": "Whose cabin is it?"
+   },
+   "note": "Spaceship (organic): cabin hatch panel fails, 'aboard the ship'. Options made hotter. Works without the setting (a door that will not open). Title now 'The Hatch Panel'."
+  },
+  {
+   "id": "spi-221",
+   "decision": "REWRITE",
+   "topicBefore": "spi.where-chemistry-lands",
+   "topicAfter": "spi.where-chemistry-lands",
+   "family": "chemistry",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "Where do I feel chemistry first in my body?",
+    "options": [
+     "A drop in my stomach",
+     "Heat in my face",
+     "A hum in my hands",
+     "A strange calm"
+    ]
+   },
+   "after": {
+    "question": "What does my body do first when I want someone?",
+    "options": [
+     "Heat spreads low in my stomach",
+     "I cannot keep my hands to myself",
+     "My legs weaken and my breath catches",
+     "I go very still and very focused"
+    ]
+   },
+   "note": "Plain-words body question replaces the clinical body-location framing."
+  },
+  {
+   "id": "spi-224",
+   "decision": "REWRITE",
+   "topicBefore": "spi.how-many-new-things",
+   "topicAfter": "spi.how-many-new-things",
+   "family": "novelty",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "How much of a night do I want to be new?",
+    "options": [
+     "One thing, given proper time",
+     "Two or three small things",
+     "Something new every few minutes",
+     "An entire night of firsts"
+    ]
+   },
+   "after": {
+    "question": "Which new thing would I most want to add to a night?",
+    "options": [
+     "Something on bare skin: feathers, ice or oil",
+     "Something to wear that I have never worn",
+     "Somewhere in the home we have not tried",
+     "Something to say that I have never dared say"
+    ]
+   },
+   "note": "Asks which new thing I would add first; options kept distinct from spi-233."
+  },
+  {
+   "id": "spi-225",
+   "decision": "REPLACE",
+   "topicBefore": "spi.the-scorecard",
+   "topicAfter": "spi.phones-off-day",
+   "family": "timing",
+   "familyUnchanged": false,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Scorecard",
+    "description": "A new idea gets one trial. Afterwards each of you writes a score from one to ten on a slip of paper, folds it and hands it over, and the two slips are opened together. Nothing is discussed until both have been read.",
+    "question": "What would I mark down most on a first attempt at something new?",
+    "options": [
+     "The idea, which sounded better than it felt",
+     "The timing",
+     "The setup and props",
+     "My own nerves"
+    ],
+    "starter": "What score would you give the last new thing?"
+   },
+   "after": {
+    "title": "Phones Off",
+    "description": "A whole day at home with every phone switched off and shut in a drawer. No messages, no photos, no excuses, and no clock but the daylight. Nothing is planned and nobody is coming, so whatever happens is whatever the two of you start.",
+    "question": "On a day with no phones and nobody else around, what would I start with?",
+    "options": [
+     "A morning in bed that turns into an afternoon in bed",
+     "A bath for two with no end time",
+     "A day-long game of who cracks first",
+     "Whatever the first kiss turns into"
+    ]
+   },
+   "note": "Plan idea: a whole day with no phones, what I would start with. Family novelty -> timing. Options avoid spi-250 (clothes-free day)."
+  },
+  {
+   "id": "spi-226",
+   "decision": "REWRITE",
+   "topicBefore": "spi.first-undressing",
+   "topicAfter": "spi.first-undressing",
+   "family": "confidence",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "The First Undressing",
+    "description": "The first time clothes come off with someone new, the order in which it happens matters more than anyone admits. Together, one at a time, in the light, under the covers: each arrangement changes what you see of the other and what they see of you.",
+    "question": "How do I want undressing to go the first time with someone new?",
+    "options": [
+     "Both at once and fast",
+     "Me first, to get it over with",
+     "My partner first, so I can watch",
+     "Slowly, each undressing the other",
+     "Under the covers, out of sight"
+    ],
+    "starter": "Which of those did we have?"
+   },
+   "after": {
+    "title": "The First Undressing",
+    "description": "The first time clothes come off with someone new, the order in which it happens matters more than anyone admits. Together, one at a time, in the light, under the covers: each version changes what you see of them and what they see of you.",
+    "question": "How do I want undressing to go the first time with someone new?",
+    "options": [
+     "Both at once, fast, and no looking away",
+     "Me first, so I can watch their face",
+     "Them first, so I can take my time looking",
+     "Slowly, each of us undressing the other",
+     "Under the covers, with the lights low"
+    ],
+    "starter": "Which of those would you pick?"
+   },
+   "note": "Starter no longer assumes shared history; options sharpened."
+  },
+  {
+   "id": "spi-227",
+   "decision": "REPLACE",
+   "topicBefore": "spi.self-conscious-fix",
+   "topicAfter": "spi.first-thing-off",
+   "family": "clothing",
+   "familyUnchanged": false,
+   "formatBefore": "choice",
+   "formatAfter": "hold_breath",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "When I feel self-conscious in the middle of sex, what do I do about it?",
+    "options": [
+     "Make a joke",
+     "Pull the sheet over myself",
+     "Change position",
+     "Say so out loud"
+    ]
+   },
+   "after": {
+    "question": "What is the first thing I would take off my partner?",
+    "options": [
+     "Their shirt, one button at a time",
+     "Their jewellery, so I can take my time",
+     "Their trousers, in a hurry",
+     "Their underwear, slowly, with my mouth"
+    ],
+    "timerSeconds": 15
+   },
+   "note": "Plan idea: Hold Breath on the first thing I would take off my partner. Family confidence -> clothing."
+  },
+  {
+   "id": "spi-229",
+   "decision": "REPLACE",
+   "topicBefore": "spi.what-improved",
+   "topicAfter": "spi.proudest-reaction",
+   "family": "confidence",
+   "familyUnchanged": false,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "What has improved most in my sex life over the years?",
+    "options": [
+     "Knowing my own body",
+     "Letting myself be looked at",
+     "Making time for it",
+     "Choosing who I do it with"
+    ]
+   },
+   "after": {
+    "question": "Which reaction from my partner would I be proudest to cause?",
+    "options": [
+     "A groan they could not hold back",
+     "Hands that lose all their patience",
+     "My name, said like the only word left",
+     "A long silence, then a laugh of disbelief"
+    ]
+   },
+   "note": "Plan idea: the reaction from my partner I would be proudest to cause. Family change-over-time -> confidence."
+  },
+  {
+   "id": "spi-230",
+   "decision": "REWRITE",
+   "topicBefore": "spi.where-the-eye-goes",
+   "topicAfter": "spi.where-the-eye-goes",
+   "family": "turn-ons",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "W",
+   "tierPlanned": "W",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "question": "When my partner is getting dressed, where does my eye go?",
+    "options": [
+     "The back of their neck",
+     "Their collarbone",
+     "Their hips",
+     "The backs of their knees"
+    ]
+   },
+   "after": {
+    "question": "When my partner is getting dressed, where does my eye go, and what does it make me want?",
+    "options": [
+     "The back of their neck, so I want to stand behind them",
+     "Their collarbone, so I want to kiss it",
+     "Their hips, so I want my hands there",
+     "The backs of their knees, so I want to get closer"
+    ]
+   },
+   "note": "Pass 3 small strengthening (approved). Where-the-eye-goes warm-up lifted: each option now pairs the spot with what it makes me want to do. Same id, topic and format.",
+   "pass": "3"
+  },
+  {
+   "id": "spi-232",
+   "decision": "REWRITE",
+   "topicBefore": "spi.ideal-week",
+   "topicAfter": "spi.ideal-week",
+   "family": "compatibility",
+   "familyUnchanged": true,
+   "formatBefore": "choice",
+   "formatAfter": "choice",
+   "tierBefore": "D",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "question": "In an ideal week, how often would I have sex?",
+    "options": [
+     "Every day",
+     "Three or four times",
+     "Once or twice",
+     "Whenever the mood arrives"
+    ],
+    "starter": "Which night of that week would you pick?"
+   },
+   "after": {
+    "question": "If I had a whole week with nothing else on, how would I spend it with my partner?",
+    "options": [
+     "Mostly in bed, with breaks for food",
+     "One big night, and days of building up to it",
+     "Something new each day, a little bolder every time",
+     "In slow stretches, with long gaps to keep wanting it"
+    ],
+    "starter": "Which night of that week would you pick?"
+   },
+   "note": "Bold hypothetical: a week with nothing else on. Frequency logistics removed; topic id kept."
+  },
+  {
+   "id": "spi-234",
+   "decision": "REWRITE",
+   "topicBefore": "spi.different-speeds",
+   "topicAfter": "spi.different-speeds",
+   "family": "compatibility",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "Different Speeds",
+    "description": "One of you is ready within minutes, and the other needs a long, slow build. Together they leave one person waiting while the other has long since arrived. The fix is some arrangement of order, pace and patience, and it has to be worked out by the two people who are actually in the bed.",
+    "question": "When one of us gets there much faster, how do I want it handled?",
+    "options": [
+     "The faster one takes the first turn, then waits",
+     "The slower one leads from the start",
+     "We start apart and meet in the middle",
+     "We stop worrying about order and let it fall where it does"
+    ]
+   },
+   "after": {
+    "title": "Different Speeds",
+    "description": "One of you is ready within minutes, and the other needs a long, slow build. That gap can be turned to your advantage, and it comes down to who goes first, who waits and who gets to enjoy the wait.",
+    "question": "When one of us gets there long before the other, how would I like to play it?",
+    "options": [
+     "The faster one first, so the slower one can take their time",
+     "The slower one first, while the faster one waits and watches",
+     "Together, even if one of us has to hurry",
+     "Whoever asks most nicely goes first"
+    ]
+   },
+   "note": "Playful and concrete: who goes first when one of us gets there much sooner. No counselling tone."
+  },
+  {
+   "id": "spi-245",
+   "decision": "REWRITE",
+   "topicBefore": "spi.the-tasting",
+   "topicAfter": "spi.the-tasting",
+   "family": "sensory",
+   "familyUnchanged": true,
+   "formatBefore": "scenario",
+   "formatAfter": "scenario",
+   "tierBefore": "W",
+   "tierPlanned": "B",
+   "tierAfter": "B",
+   "spaceship": false,
+   "before": {
+    "title": "The Tasting",
+    "description": "Blindfolded, with a plate prepared out of sight: something cold, something sweet, something that takes a moment to place. A partner puts each piece to your lips, and every other sense gets louder once sight is gone.",
+    "question": "What would I most want to taste blindfolded?",
+    "options": [
+     "Ripe fruit",
+     "Dark chocolate",
+     "Something straight from the freezer",
+     "Warm honey"
+    ]
+   },
+   "after": {
+    "title": "The Tasting",
+    "description": "Blindfolded, with a plate prepared out of sight: something cold, something sweet, something that takes a moment to place. Your partner trails each one across your skin and then follows it with their mouth, and you cannot tell where the next will land.",
+    "question": "What would I most want trailed across my skin while I am blindfolded?",
+    "options": [
+     "Ripe fruit, cold from the fridge",
+     "Dark chocolate, slowly melting",
+     "An ice cube, in no hurry",
+     "Warm honey, and then a mouth"
+    ]
+   },
+   "note": "Stronger sensory content tied to the partner: items trailed across my skin and followed by a mouth."
+  },
+  {
+   "id": "spi-249",
+   "decision": "REPLACE",
+   "topicBefore": "spi.the-clean-up",
+   "topicAfter": "spi.reread-messages",
+   "family": "messages",
+   "familyUnchanged": false,
+   "formatBefore": "scenario",
+   "formatAfter": "nhie",
+   "tierBefore": "D",
+   "tierPlanned": "D",
+   "tierAfter": "D",
+   "spaceship": false,
+   "before": {
+    "title": "The Clean-Up",
+    "description": "The practical part that never makes it into the story: towels, wipes, a damp patch on the sheet and the question of who deals with it. It can be planned for in advance, handled by whoever is nearest, or left until morning.",
+    "question": "How do I deal with the mess afterwards?",
+    "options": [
+     "A towel put down beforehand",
+     "Whoever is nearest sorts it out",
+     "We take turns being the one who does it",
+     "A shower first, and the sheets can wait"
+    ]
+   },
+   "after": {
+    "question": "Never Have I Ever: reread old messages from a lover to get myself in the mood.",
+    "options": [
+     "I have.",
+     "I haven't."
+    ]
+   },
+   "note": "Plan idea: NHIE about rereading old messages to get in the mood. Family afterwards -> messages. Self-assessed D, as planned."
+  }
+ ]
+}

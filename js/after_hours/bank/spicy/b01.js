@@ -1,6 +1,6 @@
 // SPICY 18+ bank, batch 1 (ids 031-085). One authored entry per object; ids are stable and never reused.
 // Families follow docs/AIRLOCK_TOPIC_PLAN.md (Spicy 18+ section). The pilot (spi-001..030) is frozen.
-// 23 scenario, 25 choice, 6 Never Have I Ever, 1 hold breath, 0 black box (see the plan: a Yes/No card needs a test change).
+// 22 scenario, 23 choice, 8 Never Have I Ever, 2 hold breath, 0 black box (editorial refinement applied; see docs/AIRLOCK_SPICY_REFINEMENT_REVIEW.md).
 // Voice: candid, playful, specific, non-graphic. No definitions, reassurance or erotic narrative; the consent screens carry that.
 import { SPICY_SCALE } from '../../validate.js';
 
@@ -25,15 +25,15 @@ export const SPICY_B01 = [
   },
   // ---- attraction (2) ----
   {
-    id: 'spi-034', category: 'spicy_18', topic: 'spi.first-noticed', family: 'attraction', format: 'choice', shuffle: true,
-    question: 'What do I notice first about someone I am attracted to?',
-    options: ['Their smile', 'Their hands and forearms', 'The way they look at me', 'The way they carry themselves', 'Their sense of humour'],
-    starter: 'What did you notice first about me?',
+    id: 'spi-034', category: 'spicy_18', topic: 'spi.unplanned-first-night', family: 'attraction', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: ended a first date in bed after fully intending to go home alone.',
+    options: ['I have.', "I haven't."],
+    starter: 'What changed your mind?',
   },
   {
     id: 'spi-035', category: 'spicy_18', topic: 'spi.wanting-more', family: 'attraction', format: 'choice', shuffle: true,
-    question: 'What makes me want someone more once I already know them well?',
-    options: ['Watching them be excellent at something', 'Seeing them off guard and unselfconscious', 'Seeing them be generous with a stranger', 'Hearing them talk about something they love'],
+    question: 'What makes me want someone the instant I see it?',
+    options: ['Catching them watching me when they thought I had not noticed', 'Skin where it is usually covered: a collarbone, a wrist, the back of a knee', 'Seeing them flushed, warm and slightly undone', 'A low laugh and a look that lasts too long'],
   },
   // ---- initiation (2) ----
   {
@@ -46,8 +46,8 @@ export const SPICY_B01 = [
   },
   {
     id: 'spi-037', category: 'spicy_18', topic: 'spi.not-tonight', family: 'initiation', format: 'choice', shuffle: true,
-    question: 'When my partner says not tonight, what do I want to happen next?',
-    options: ['Agreeing a time for another night', 'A joke, then we move on', 'Nothing said, and I try again in my own time', 'A short talk about what is going on'],
+    question: 'When my partner says not tonight, which reply would feel most respectful to me?',
+    options: ['A warm thanks for being honest with me', 'A playful joke that lets us both laugh it off', 'A cuddle with no plans attached', 'A kiss that says it is completely fine'],
   },
   // ---- anticipation (3) ----
   {
@@ -59,14 +59,14 @@ export const SPICY_B01 = [
     starter: 'What time would you crack?',
   },
   {
-    id: 'spi-039', category: 'spicy_18', topic: 'spi.planned-or-spontaneous', family: 'anticipation', format: 'choice', shuffle: true,
-    question: 'How far ahead do I like sex to be planned?',
-    options: ['A day or more, so I can look forward to it', 'A few hours, enough to build anticipation', 'Barely at all, I prefer it spontaneous', 'One planned night a week and spontaneous otherwise'],
+    id: 'spi-039', category: 'spicy_18', topic: 'spi.kiss-that-leads', family: 'anticipation', format: 'hold_breath', shuffle: true, timerSeconds: 15,
+    question: 'Which kiss would get me undressed fastest?',
+    options: ['Slow, in a doorway, with a hand in my hair', 'Urgent, against a wall', 'Long and unhurried, in the dark', 'Stolen mid-sentence, without warning'],
   },
   {
     id: 'spi-040', category: 'spicy_18', topic: 'spi.after-interruption', family: 'anticipation', format: 'choice', shuffle: true,
-    question: 'After an interruption, how quickly can I get back into the mood?',
-    options: ['Straight away, picking up where we stopped', 'After a few minutes and a reset', 'Only by starting again from the beginning', 'Not tonight, the moment is gone'],
+    question: 'After an interruption, what gets me straight back in the mood?',
+    options: ['A hand returning exactly where it stopped', 'A whispered promise of what happens next', 'Starting again from the first touch, slower than before', 'A dare to be back where we were within a minute'],
   },
   // ---- fantasy-vs-reality (2) ----
   {
@@ -91,30 +91,27 @@ export const SPICY_B01 = [
     options: SCALE,
   },
   {
-    id: 'spi-044', category: 'spicy_18', topic: 'spi.stranded-strangers', family: 'roleplay', format: 'scenario', shuffle: true,
-    title: 'Stranded Strangers',
-    description: 'You play two strangers stranded by a cancelled flight in a city neither of you knows. New names, new jobs, a long wait in the terminal, and a shared taxi that ends up outside one hotel.',
-    question: 'Who would I want to be in the terminal?',
-    options: ['The confident traveller who makes the first move', 'The reserved one who takes a while to warm up', 'The local who knows the city and takes charge', 'The one who is off the clock and a little reckless'],
-    starter: 'Give me your character\'s name and job.',
+    id: 'spi-044', category: 'spicy_18', topic: 'spi.warm-bunk', family: 'roleplay', format: 'choice', shuffle: true,
+    question: 'Aboard the ship, with one bunk shared across opposite shifts, what would I do on climbing into sheets still warm from my partner?',
+    options: ['Breathe it in and take my time settling', 'Leave a note on the pillow for the end of their shift', 'Set an alarm to wake at the exact moment they climb in', 'Stay awake so I am there when they come off shift'],
   },
   {
     id: 'spi-045', category: 'spicy_18', topic: 'spi.first-night-replay', family: 'roleplay', format: 'scenario', shuffle: true,
     title: 'First Night, Replayed',
-    description: 'Re-enact the night you first slept together, or invent one that never happened: the same nervous start, the lines you rehearsed, and the moment someone finally says yes. You already know how it ends, which changes what you do with the beginning.',
-    question: 'Which version of a first night would I want to replay?',
-    options: ['The way it really happened, mistakes included', 'The way I wish it had gone', 'A completely invented one, with new names', 'I would rather not replay one'],
+    description: 'Play out a first night with someone, either one that really happened or one you have only imagined: the nerves, the lines you rehearsed, the moment someone finally says yes. Everyone knows how it ends, which changes what you do with the beginning.',
+    question: 'Which first night would I most want to play out?',
+    options: ['One I really had, mistakes included', 'The way I wish one of mine had gone', 'An invented one, with new names', 'I would rather not replay one'],
   },
   // ---- communication (3) ----
   {
     id: 'spi-046', category: 'spicy_18', topic: 'spi.where-we-talk', family: 'communication', format: 'choice', shuffle: true,
-    question: 'Where do I find it easiest to talk honestly about sex?',
-    options: ['Lying in bed in the dark', 'Side by side, in a car or on a walk', 'Over text, where I can choose my words', 'Across a table, over a meal'],
+    question: 'Where would I finally say what I really want in bed?',
+    options: ['Whispered into the dark, in the middle of being touched', 'In a message sent while we are apart', 'On a note left where only they would find it', 'Out loud over dinner, holding eye contact'],
   },
   {
     id: 'spi-047', category: 'spicy_18', topic: 'spi.feedback-style', family: 'communication', format: 'choice', shuffle: true,
-    question: 'What kind of feedback about sex do I like best from a partner?',
-    options: ['A specific thing they loved', 'A specific thing they would like more of', 'A question about what I want next time', 'Nothing in words, just their reaction'],
+    question: 'Which kind of feedback in bed would turn me on most?',
+    options: ['A detailed account of what they loved, right afterwards', 'A low request for more of one particular thing', 'Being told, in the moment, exactly what to do next', 'No words at all, only how their body answers'],
   },
   {
     id: 'spi-048', category: 'spicy_18', topic: 'spi.said-it-by-text', family: 'communication', format: 'nhie', shuffle: false,
@@ -169,8 +166,8 @@ export const SPICY_B01 = [
   // ---- chemistry (2) ----
   {
     id: 'spi-055', category: 'spicy_18', topic: 'spi.sign-they-want-me', family: 'chemistry', format: 'hold_breath', shuffle: true, timerSeconds: 15,
-    question: 'Which sign tells me someone wants to sleep with me?',
-    options: ['Eye contact that drops to my mouth', 'A touch that lingers', 'Questions that turn personal', 'An excuse to stay when the evening should be ending'],
+    question: 'Which move from someone would get a yes out of me tonight?',
+    options: ['A fingertip along my jaw before a word is said', 'Their mouth at my ear, low, saying what they have in mind', 'A hand at the small of my back, steering me out of the room', 'The words come with me, and nothing else'],
   },
   {
     id: 'spi-056', category: 'spicy_18', topic: 'spi.where-the-charge-peaks', family: 'chemistry', format: 'choice', shuffle: true,
@@ -192,19 +189,19 @@ export const SPICY_B01 = [
   },
   {
     id: 'spi-059', category: 'spicy_18', topic: 'spi.most-memorable-night', family: 'experiences', format: 'choice', shuffle: true,
-    question: 'What set my most memorable night apart?',
-    options: ['A setting I never expected', 'The amount of time we took', 'Someone I had wanted for a long time', 'Something I had never tried before'],
+    question: 'What made my most memorable night impossible to forget?',
+    options: ['Being wanted so badly that nothing else existed', 'Saying yes to something I had never said yes to', 'Someone I had wanted for years finally happening', 'Hours that vanished until the sun came up'],
   },
   // ---- novelty (2) ----
   {
     id: 'spi-060', category: 'spicy_18', topic: 'spi.breaking-a-routine', family: 'novelty', format: 'choice', shuffle: true,
-    question: 'When a routine in bed needs breaking, how do I want it done?',
-    options: ['A direct suggestion from my partner', 'A change my partner makes without announcing it', 'A new place or setting', 'A planned experiment with an idea we agree on'],
+    question: 'Which routine in bed would I secretly love to see broken?',
+    options: ['Who always makes the first move', 'The same few positions in the same order', 'Always the same room', 'Stopping the moment one of us finishes'],
   },
   {
-    id: 'spi-061', category: 'spicy_18', topic: 'spi.only-fine-second-go', family: 'novelty', format: 'choice', shuffle: true,
-    question: 'If something new turns out to be only fine, what do I do next?',
-    options: ['Try it again before deciding', 'Drop it and move on', 'Change one detail and give it another go', 'Talk through what was missing'],
+    id: 'spi-061', category: 'spicy_18', topic: 'spi.dream-recreated', family: 'novelty', format: 'nhie', shuffle: false,
+    question: 'Never Have I Ever: woken from a sex dream so vivid that I tried to recreate it.',
+    options: ['I have.', "I haven't."],
   },
   // ---- confidence (2) ----
   {
@@ -215,9 +212,9 @@ export const SPICY_B01 = [
   {
     id: 'spi-063', category: 'spicy_18', topic: 'spi.after-a-long-gap', family: 'confidence', format: 'scenario', shuffle: true,
     title: 'After a Long Gap',
-    description: 'A long gap since the last time, after a break-up, a demanding year or a relationship that went quiet. The first night back brings its own nerves about what has changed, what to say and who goes first.',
-    question: 'After a long gap, how would I handle the first time?',
-    options: ['Saying I am out of practice and laughing about it', 'Taking the lead to settle my own nerves', 'Asking my partner to lead', 'Keeping it simple and unambitious'],
+    description: 'Imagine a long gap since the last time: months, maybe years, with the wanting building the whole way. Now the door is closed, the nerves and the hunger arrive together, and someone has to be first to touch.',
+    question: 'After a long gap, what would I do first?',
+    options: ['Say out loud how long I have been wanting this', 'Take the lead and stop thinking', 'Hand over control and let myself be taken', 'Start slowly, then lose all patience'],
   },
   // ---- change-over-time (2) ----
   {
@@ -234,9 +231,9 @@ export const SPICY_B01 = [
   {
     id: 'spi-066', category: 'spicy_18', topic: 'spi.ordinary-sight', family: 'turn-ons', format: 'scenario', shuffle: true,
     title: 'An Ordinary Sight',
-    description: 'Nothing sexual is happening: a partner in the middle of a job, a drive or a chore, hands busy and attention somewhere else. And yet the thought arrives, unasked and entirely inconvenient.',
-    question: 'Which ordinary sight is most likely to turn me on?',
-    options: ['Someone completely absorbed in their work', 'A partner getting dressed or undressed', 'Someone driving with total confidence', 'A partner lifting or fixing something'],
+    description: 'Nothing sexual is happening. Someone is driving, cooking or lifting something heavy, hands busy, attention elsewhere and entirely unaware of the effect they are having. And yet the thought arrives, unasked and entirely inconvenient.',
+    question: 'Which ordinary sight makes me want to drag someone to bed?',
+    options: ['Sleeves pushed up and forearms working', 'Wet hair, bare shoulders and a towel', 'Hands steady on a steering wheel, in no hurry', 'Someone bending down to pick something up'],
   },
   {
     id: 'spi-067', category: 'spicy_18', topic: 'spi.sound-that-works', family: 'turn-ons', format: 'choice', shuffle: true,
@@ -245,14 +242,14 @@ export const SPICY_B01 = [
   },
   // ---- compatibility (2) ----
   {
-    id: 'spi-068', category: 'spicy_18', topic: 'spi.appetite-gap', family: 'compatibility', format: 'choice', shuffle: true,
-    question: 'When one of us wants sex more often, how do I want it handled?',
-    options: ['A rhythm we agree and plan around', 'A rule that whoever wants more starts things, and the other can say not tonight', 'Solo time for the one who wants more, on the nights we do not match', "A trade, my preference one night and my partner's the next"],
+    id: 'spi-068', category: 'spicy_18', topic: 'spi.admission-that-lands', family: 'compatibility', format: 'choice', shuffle: true,
+    question: 'Which admission from my partner would turn me on most?',
+    options: ['That there is a fantasy they have never told anyone', 'That they think about me when they are alone', 'That they have been planning something for weeks', 'That there is one thing they are desperate for me to try'],
   },
   {
     id: 'spi-069', category: 'spicy_18', topic: 'spi.comparing-lists', family: 'compatibility', format: 'choice', shuffle: true,
-    question: 'How would I want to compare sexual interests with a partner?',
-    options: ['A shared list we each tick in private', 'A game where we only learn the matches', 'A conversation, one topic at a time', 'Letting it come up on its own'],
+    question: 'If my partner and I each filled in a yes, no, maybe list, which section would I fill in first?',
+    options: ['The yes column, starting with the boldest thing', 'The maybe column, where the interesting ones hide', 'The no column, to get the limits out of the way', 'A fourth column for things I have never dared to say'],
   },
   // ---- masturbation (1) ----
   {
@@ -292,15 +289,15 @@ export const SPICY_B01 = [
     description: 'A bed offers one height and one surface. A chair, a desk or the edge of a sofa brings height and leverage that make a different set of positions possible, and a few new ways for things to go wrong.',
     question: 'Which piece of furniture would I most want to use?',
     options: ['A sturdy desk or table', 'An armchair', 'The edge of the sofa', 'The floor, with cushions'],
-    starter: 'Which one have we already tried?',
+    starter: 'Which one would you pick for us first?',
   },
   // ---- sex-toys (1) ----
   {
     id: 'spi-075', category: 'spicy_18', topic: 'spi.choosing-a-toy', family: 'sex-toys', format: 'scenario', shuffle: true,
-    title: 'Choosing a Toy',
-    description: 'Browsing together, online or in a shop, with a basket that fills up as you each point at something. The choosing can be as much of the evening as the using, and it shows what each of you has been quietly curious about.',
-    question: 'How would I want to choose a toy with my partner?',
-    options: ['Browsing together and choosing jointly', 'Each picking one in secret, then revealing both', 'My partner choosing one as a surprise', 'Me choosing, with a veto for my partner'],
+    title: 'The Toy Pick',
+    description: 'Forget who holds it and think only about the object. One kind teases quietly for an hour. Another takes over the whole evening within minutes. A third is built for two. The one you reach for first says plenty.',
+    question: 'Which kind of toy would I most want brought into the room?',
+    options: ['A small, quiet vibrator for slow teasing', 'A powerful wand that takes over everything', 'A blindfold and soft cuffs', 'Something designed for two to use at once'],
   },
   // ---- edging (1) ----
   {
@@ -357,15 +354,15 @@ export const SPICY_B01 = [
   // ---- timing (1) ----
   {
     id: 'spi-083', category: 'spicy_18', topic: 'spi.time-of-day', family: 'timing', format: 'choice', shuffle: true,
-    question: 'When in the day do I most want sex?',
-    options: ['First thing in the morning', 'Around midday', 'Early evening', 'Late at night'],
-    starter: 'Is that the time you actually get, or just the time you want?',
+    question: 'If I could claim one hour of the day for sex, every day, which would it be?',
+    options: ['Dawn, before the world is up', 'Lunchtime, while everyone else is working', 'The hour after work, before anything else gets a look in', 'After midnight, when nothing else matters'],
+    starter: 'Is that the hour you actually get, or just the one you want?',
   },
   // ---- afterwards (1) ----
   {
     id: 'spi-084', category: 'spicy_18', topic: 'spi.after-sex', family: 'afterwards', format: 'choice', shuffle: true,
-    question: 'What do I want in the ten minutes after sex?',
-    options: ['A shower', 'Something to eat', 'A frank debrief of what worked', 'Sleep, immediately'],
+    question: 'What do I most want in the ten minutes after sex?',
+    options: ['To hear which part was their favourite', 'To replay the best moments out loud, one by one', 'To hear what they want to do next time', 'Nothing said until my pulse settles'],
   },
   // ---- clothing (1) ----
   {
