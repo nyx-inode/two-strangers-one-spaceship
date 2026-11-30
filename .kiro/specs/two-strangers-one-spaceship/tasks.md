@@ -478,6 +478,10 @@ Rules:
     - Ending gameplay balance verification is deferred. Production SQL/application checks, other browsers and devices, and any unperformed checks remain Not Tested or pending as recorded in `docs/PROJECT_RECORD.md`.
     - Status: complete; SD-14 is closed with production application pending and gameplay balance verification deferred.
 
+- [x] 14. Reconcile treasure regression fixtures with approved ending balance
+  - Regression reconciliation after ending-balance commit 5caa47b (no change to ending logic, SQL, mission content, Elysium or the frozen AIRLOCK bank). Test fixtures in `tests/unit/treasure_collection.test.js` now place special collectible codes on revealed mission rows, matching the approved model; the seven expected ending results are preserved. The two SHA-256 pins are updated to the bytes of `js/content/endings.js` and `sql/04_compute_ending.sql` at 5caa47b, and the hash integrity test is kept under an approved-balance name. Storytelling notes that describe the old inventory-based calculation or claim that no JS/SQL parity test exists are corrected. Root causes and resolution are recorded in `docs/PROJECT_RECORD.md`.
+  - Acceptance: affected treasure and ending unit tests pass; artwork baseline, syntax and `git diff --check` pass; the full regression suite and live parity tests are not run in this task and remain for integrated acceptance; anything not run is labelled Not Tested
+
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped. All P1 work lives in section 7 and is optional, gated by 7.1, and ordered so the last item is the first to drop: journal export, Easter eggs, secret messages, Inside_Joke callbacks and discovery, alien creator.
@@ -554,7 +558,8 @@ Rules:
     { "id": 60, "tasks": ["13.1"] },
     { "id": 61, "tasks": ["13.2"] },
     { "id": 62, "tasks": ["13.3"] },
-    { "id": 63, "tasks": ["13.4"] }
+    { "id": 63, "tasks": ["13.4"] },
+    { "id": 64, "tasks": ["14"] }
   ]
 }
 ```

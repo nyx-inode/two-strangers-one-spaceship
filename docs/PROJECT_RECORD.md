@@ -2484,3 +2484,13 @@ Browser verification is **Not Tested** by automated smoke in this pass because n
   - The export scripts were re-run. Their output matched the committed working-tree files byte for byte.
 - **Not run in this step.** The full regression suite. Live database tests. Browser checks. Any AIRLOCK two-player run with real players. These are **Not Tested** for this acceptance.
 - **Editorial limits.** The tier labels are editorial classification outside the bank schema. The text is an author's self-assessment, and the tier mix is 4 short of the W target and 7 short of the B target. The review document lists the known limits.
+
+## Ending regression reconciliation (task 14, treasure fixtures vs approved ending balance)
+
+**Status:** Test and documentation reconciliation only. No ending logic, SQL, AIRLOCK, artwork or Elysium code changed. Commits: `5caa47b` holds the approved ending balance; the commit that carries this entry holds the test reconciliation. Nothing was pushed, merged or deployed.
+
+- **Root cause 1 (fixture model).** The `computeEnding` table in `tests/unit/treasure_collection.test.js` placed special codes only in the `collectibles` inventory, which is the pre-balance model. The approved balance counts special collectible moments on revealed mission rows (`js/content/endings.js`, `sql/04_compute_ending.sql`). Resolution: the builder now sets `collectibleCode` on each revealed mission row. The expected seven endings are unchanged, and `collectibles` is kept.
+- **Root cause 2 (pinned hashes).** The two SHA-256 pins in the same file matched the pre-balance bytes at `7521efd`. `5caa47b` changed both files on purpose, and the pins were not updated. Resolution: the pins now equal the `5caa47b` bytes. `js/content/endings.js` `aff3de6444af155484ef83dff7070273557c65075e779c7f9570ba0b4a88a2bf`; `sql/04_compute_ending.sql` `326d394fd64e34f541a03585bf067c5335c12736bfb30bbae815cc07fdfe9cce`. The hash test is kept and now pins the approved bytes.
+- **Renamed tests.** The ending table test now describes the approved ending-balance table. The hash test now describes pinning the `5caa47b` bytes.
+- **Documentation corrected.** `.kiro/steering/storytelling.md` ending rule now counts special collectible moments on revealed mission rows, and it points to `tests/sql/ending_parity.test.js` as the live parity test.
+- **Not run in this checkpoint.** The full `node --test` suite and the live parity test `tests/sql/ending_parity.test.js` were not run here. Both are **Not Tested** in this checkpoint and remain for integrated acceptance.

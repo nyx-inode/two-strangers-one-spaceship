@@ -414,9 +414,9 @@ const ENDING_TABLE = [
   [['harmony', 'harmony', 'harmony', 'chaos', 'chaos'], ['emergency_chocolate', 'golden_ticket'], 'starlight_synchrony'],
   [['blunder', 'mischief', 'standoff'], ['useless_compass'], 'questionable_success'],
 ];
-test('computeEnding results match the pre-change fixture table, with or without any treasure data around', () => {
+test('computeEnding matches the approved ending-balance table (special moments counted on revealed mission rows), with or without treasure data around', () => {
   for (const [cats, codes, expected] of ENDING_TABLE) {
-    const input = { missions: cats.map((c, i) => ({ missionNumber: i + 1, revealed: true, outcomeCategory: c })), collectibles: codes.map((code) => ({ code })) };
+    const input = { missions: cats.map((c, i) => ({ missionNumber: i + 1, revealed: true, outcomeCategory: c, collectibleCode: codes[i] ?? null })), collectibles: codes.map((code) => ({ code })) };
     assert.equal(computeEnding(input), expected);
     assert.equal(computeEnding({ ...input, treasures: SORTED_TREASURE_IDS, entitlements: [{ status: 'redeemed' }], rewards: ['31'] }), expected);
   }
@@ -425,10 +425,10 @@ test('computeEnding results match the pre-change fixture table, with or without 
     return computeEnding(input) === computeEnding({ ...input, extra: { entitlements: ['x'] } });
   }), { numRuns: 100 });
 });
-test('endings.js and sql/04_compute_ending.sql are byte-for-byte unchanged (hash recorded before step 3)', () => {
+test('endings.js and sql/04_compute_ending.sql pin the approved ending-balance bytes from commit 5caa47b', () => {
   const sha = (f) => createHash('sha256').update(readFileSync(new URL(`../../${f}`, import.meta.url))).digest('hex');
-  assert.equal(sha('js/content/endings.js'), 'a9b511afd0f37dd0880f47bc0b1ff52cc3f3bfbd0572b872067910b2687f220e');
-  assert.equal(sha('sql/04_compute_ending.sql'), 'b0beba1b3d89e500d97b9a80b2812239f6e6c37fc6ebe1cb9d6309df6718a54c');
+  assert.equal(sha('js/content/endings.js'), 'aff3de6444af155484ef83dff7070273557c65075e779c7f9570ba0b4a88a2bf');
+  assert.equal(sha('sql/04_compute_ending.sql'), '326d394fd64e34f541a03585bf067c5335c12736bfb30bbae815cc07fdfe9cce');
 });
 test('js/elysium never imports endings or collectibles and never names the mission RPCs', () => {
   for (const f of readdirSync(new URL('../../js/elysium', import.meta.url))) {

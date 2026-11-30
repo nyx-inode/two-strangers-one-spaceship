@@ -21,9 +21,9 @@ Each has 4 options, shown on cards with short labels (`cards.js`) while the full
 `emergency_chocolate` (Emergency Chocolate Supply), `useless_compass` (World's Most Useless Compass), `broken_navigation` (Broken Navigation System), `last_brain_cell` (The Last Remaining Brain Cell), `alien_souvenir` (Suspicious Alien Souvenir), `golden_ticket` (Golden Ticket to Somewhere).
 
 ## Endings (4) and precedence
-Evaluated in order, first match wins (intended to mirror `sql/04_compute_ending.sql`; equivalence is unverified, no test compares SQL with JS):
+Evaluated in order, first match wins. `js/content/endings.js` and `sql/04_compute_ending.sql` implement the same rule. The live JS/SQL parity test is `tests/sql/ending_parity.test.js` (not run in the treasure-regression reconciliation checkpoint).
 1. Starlight Synchrony: 3 or more harmony missions.
-2. Glorious Detour: at least 2 collectibles among `emergency_chocolate` and `golden_ticket`.
+2. Glorious Detour: at least 2 special collectible moments, meaning revealed mission rows whose outcome grants `emergency_chocolate` or `golden_ticket`. Repeat outcomes count separately; the collectibles inventory stores each code once.
 3. Beautifully Unqualified: 3 or more chaos missions.
 4. Questionable Success: fallback.
 Only revealed missions count.

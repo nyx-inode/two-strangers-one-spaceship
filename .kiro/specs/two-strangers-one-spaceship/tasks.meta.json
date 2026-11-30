@@ -851,6 +851,23 @@
         "executionId": "a43859ce-2c63-485a-a826-cc1764846a20",
         "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
         "timestamp": 1796010570670
+      },
+      {
+        "executionId": "406952c6-2ed1-4081-bf8b-384349b696ae",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796017680317
+      }
+    ],
+    "14. Reconcile treasure regression fixtures with approved ending balance": [
+      {
+        "executionId": "406952c6-2ed1-4081-bf8b-384349b696ae",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796017680402
+      },
+      {
+        "executionId": "406952c6-2ed1-4081-bf8b-384349b696ae",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796017876133
       }
     ]
   }
