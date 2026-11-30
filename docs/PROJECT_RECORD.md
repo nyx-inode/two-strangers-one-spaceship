@@ -17,7 +17,7 @@
 - Chronological entries (history, unchanged): Milestone 1 checkpoint, SD-02, SD-03, Milestone 2, Milestone 3, SD-04, Milestone 4 (tasks 4.0-4.15), SD-05, SD-06, SD-06 Phases A-B, SD-07, SD-08, SD-09, SD-10, SD-11
 
 ## Current status summary
-Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass automated tests. SD-14 treasure rewards, Treasure Chest collection sharing and the read-only public snapshot surface are complete and closed. SQL/07 is applied and verified on the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production remains pending. The accepted prior regression and user-performed browser evidence are recorded below. Ending balance is implemented and exhaustively simulated; live SQL application and browser playback remain Not Tested. Specs: [requirements](../.kiro/specs/two-strangers-one-spaceship/requirements.md), [design](../.kiro/specs/two-strangers-one-spaceship/design.md), [tasks](../.kiro/specs/two-strangers-one-spaceship/tasks.md). Rules: `.kiro/steering/`. Setup and tests: [SETUP](SETUP.md), [TESTING](TESTING.md).
+Gameplay, backend SQL and the Phase A-B visual redesign are implemented and pass automated tests. SD-14 treasure rewards, Treasure Chest collection sharing and the read-only public snapshot surface are complete and closed. SQL/07 is applied and verified on the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production remains pending. Ending balance live parity is now verified through the public Mission 5 completion path against that same throwaway target; browser playback and production checks remain Not Tested. The accepted prior regression and user-performed browser evidence are recorded below. Specs: [requirements](../.kiro/specs/two-strangers-one-spaceship/requirements.md), [design](../.kiro/specs/two-strangers-one-spaceship/design.md), [tasks](../.kiro/specs/two-strangers-one-spaceship/tasks.md). Rules: `.kiro/steering/`. Setup and tests: [SETUP](SETUP.md), [TESTING](TESTING.md).
 
 ### Milestone table
 | Milestone | Status | Evidence |
@@ -65,11 +65,11 @@ Full `node --test` (Phase B step 4): 100 tests, 99 pass, 0 fail, 1 skipped (SQL 
 
 ### Ending balance task (separate from SD-14)
 
-**Status:** Implemented in the working tree; no commit, merge, push or deploy. Existing ending IDs, titles, narratives, destinations, completed-room codes and precedence are preserved.
+**Status:** Implemented and live-parity verified on the approved throwaway target; no commit, merge, push or deploy. Existing ending IDs, titles, narratives, destinations, completed-room codes and precedence are preserved.
 
 **Before:** `harmony >= 3` → `starlight_synchrony`; otherwise two distinct inventory codes among `emergency_chocolate` and `golden_ticket` → `glorious_detour`; otherwise `chaos >= 3` → `beautifully_unqualified`; otherwise `questionable_success`.
 
-**Revised:** the thresholds and precedence are unchanged. The Golden route now counts **special collectible moments** in revealed mission rows, so two separate chocolate/ticket outcomes qualify even when the inventory has one distinct code because inventory rows are unique. `sql/04_compute_ending.sql` and `js/content/endings.js` use the same metric. `sql/03_rpc.sql` already calls `compute_ending` and needed no edit. The SQL file has not been applied automatically; a live database remains on the old rule until the user applies it.
+**Revised:** the thresholds and precedence are unchanged. The Golden route now counts **special collectible moments** in revealed mission rows, so two separate chocolate/ticket outcomes qualify even when the inventory has one distinct code because inventory rows are unique. `sql/04_compute_ending.sql` and `js/content/endings.js` use the same metric. `sql/03_rpc.sql` already calls `compute_ending` and needed no edit. The revised SQL was applied by the user to the approved throwaway target `dqzzmdwimuwdtpfpwhcp.supabase.co`; production application remains pending.
 
 **Simulation:** exhaustive `16^5 = 1,048,576` valid histories, uniform independent Captain/Co-Pilot choice pairs, all five mission outcome rows revealed. Before: Starlight 60,264 (5.747%), Golden 357,662 (34.109%), Unqualified 49,212 (4.693%), Questionable 581,438 (55.450%). Revised: Starlight 60,264 (5.747%), Golden 576,634 (54.992%), Unqualified 39,648 (3.781%), Questionable 372,030 (35.480%). The simulation is `tests/unit/ending-simulation.test.js`.
 
@@ -81,9 +81,29 @@ Full `node --test` (Phase B step 4): 100 tests, 99 pass, 0 fail, 1 skipped (SQL 
 
 **Animation mappings:** `starlight_synchrony` → `assets/Ending Animations/Starlight Synchrony.mp4` → `ending_starlight_synchrony.webp`; `glorious_detour` → `Glorious Detour.mp4` → `ending_glorious_detour.webp`; `beautifully_unqualified` → `Beautifully Unqualified.mp4` → `ending_beautifully_unqualified.webp`; `questionable_success` → `Questionable Success.mp4` → `ending_questionable_success.webp`. Manifest and file-existence tests cover all four.
 
-**Verification:** focused ending/preview/simulation/mission/manifest run: 37 passed; `node --check` and `git diff --check` passed; artwork baseline tests passed (17); required security grep found only existing comments and `explore_ui.js` CSS-variable `style.setProperty` lines, with no new violations.
+**Live parity:** hostname confirmed as `dqzzmdwimuwdtpfpwhcp.supabase.co`; no credential values were printed. The test used 15 disposable completed rooms through the public `create_room`, `join_room`, `submit_decision`, `advance_mission` and ELYSIUM reward RPCs. The Mission 5 public RPC response and persisted `rooms.ending_code` matched JS `computeEnding` in all 15 cases, covering 75 revealed mission resolutions. `compute_ending` remains revoked from client roles, so parity was verified through the public completion transaction that invokes it.
 
-**Preview:** localhost only at `/?preview=endings#/preview/endings`, gated by hostname and query parameter. It uses production ending copy and manifest mappings, provides play/replay buttons, and performs no room or database writes. Browser playback, live SQL parity and real-device checks are **Not Tested**.
+| Fixture | Expected / actual ending |
+| --- | --- |
+| Four established combinations: Starlight, Glorious, Beautifully Unqualified, Questionable Success | `starlight_synchrony`, `glorious_detour`, `beautifully_unqualified`, `questionable_success` / same in each case |
+| Harmony boundary: 2, then 3 | `questionable_success`, then `starlight_synchrony` / same |
+| Chaos boundary: 2, then 3 | `questionable_success`, then `beautifully_unqualified` / same |
+| Special moments: 0, then 1 | `questionable_success`, `questionable_success` / same |
+| Two repeated Golden Ticket moments | `glorious_detour` / same; two mission moments, one unique inventory row |
+| Two repeated Emergency Chocolate moments | `glorious_detour` / same; two mission moments, one unique inventory row |
+| Harmony threshold plus special threshold | `starlight_synchrony` / same; harmony wins |
+| Chaos threshold plus special threshold | `glorious_detour` / same; special wins |
+| Treasure fixture with discovery, reward request, acceptance and redemption | `questionable_success` / same; reward status was `redeemed` |
+
+The incomplete fixture had one submitted but unrevealed mission row and no future mission rows; its `ending_code` stayed null, and the JS score ignored that row. Each completed fixture had exactly one row for each mission number. A public duplicate mission insert was rejected and left five rows. A completed room’s ending code was unchanged on readback by both players.
+
+**Function-definition access:** The revised `compute_ending` function was applied by the user to the approved throwaway project. Its definition was not directly introspected with privileged SQL because `compute_ending` is revoked from client roles; parity is established by the 15 disposable public Mission 5 completion fixtures and persisted `ending_code` results, not by claiming direct function-definition inspection.
+
+**Pending deployment compatibility check:** The deployed `submit_decision` repeat-submit behavior may differ from the repository’s current SQL/RPC contract, especially the legacy `already_locked` response/error path. It must be checked on the throwaway deployment before production migration.
+
+**Focused verification:** ending/controller/preview/simulation/manifest/mission tests: 80 passed; live parity test: 2 passed; `node --check tests/sql/ending_parity.test.js`, `git diff --check` and the required security grep passed. The grep found only existing explanatory comments and `explore_ui.js` CSS-variable `style.setProperty` lines. The existing exhaustive JS simulation remains 1,048,576 cases; no equivalent live exhaustive run was attempted. Browser playback, production, other-browser/device checks, and the full regression suite are **Not Tested**. No commit, push or deploy was performed.
+
+**Preview:** localhost only at `/?preview=endings#/preview/endings`, gated by hostname and query parameter. It uses production ending copy and manifest mappings, provides play/replay buttons, and performs no room or database writes. Browser playback and real-device checks are **Not Tested**.
 
 ### Credit status
 - Planning tolerance: about 350 credits (SD-08), not a strict hard cap. Remaining to tolerance: 168.12 (Estimate/Allowance, 350.00 - 181.88; not Actual).
@@ -103,7 +123,7 @@ Full `node --test` (Phase B step 4): 100 tests, 99 pass, 0 fail, 1 skipped (SQL 
 - Presence ("partner offline after 30 s") is evaluated only when a render happens.
 - `mount()` matches id-less siblings by position, which may rewrite text rather than move nodes.
 - Invite regeneration and refresh behaviour are untested live.
-- No live SQL-versus-JS execution test compares `compute_ending` with `computeEnding`; focused static parity and example tests cover the revised contract. `tests/unit/outcomes.test.js` compares the JS outcome table with `sql/seed_outcomes.sql`.
+- Live SQL-versus-JS ending parity is verified through the public Mission 5 completion path on the approved throwaway target; direct client execution of `compute_ending` remains intentionally revoked. Exhaustive live coverage, browser playback and production checks remain Not Tested.
 - `docs/TESTING.md` speaks of a generic throwaway project, while `tests/sql/basic.test.js` hard-codes one approved hosted hostname plus local hosts. Which project that is has not been confirmed in this record.
 - Older entries mention trailing whitespace; the markdown hard-break spaces were removed from this file.
 
