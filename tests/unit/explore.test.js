@@ -87,6 +87,9 @@ test('nudge appears when the mission phase changes while open; never when closed
   assert.equal(X.needsNudge(open, 'choosing'), false);
   assert.equal(X.needsNudge(open, 'revealed'), true);
   assert.equal(X.needsNudge(X.initialExplore(), 'revealed'), false);
+  // Revisit route: the pane is not tied to a mission phase, so no cockpit "news" line may appear.
+  const revisit = X.openExplore(X.initialExplore(), 'route');
+  assert.equal(X.needsNudge(revisit, 'revisit'), false, 'revisit never shows the cockpit news nudge');
 });
 test('pan maths: range, centred start and clamped drag', () => {
   assert.equal(X.panRange(1440, 810), 383);

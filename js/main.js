@@ -955,10 +955,10 @@ function mountRevisit(state, route = parseRoute(window.location.hash)) {
       return;
     }
     if (!revisitExplore.isOpen() || revisitExplore.mission() !== route.mission) revisitExplore.openQuiet('route', route.mission);
-    const screen = el('section', undefined, { id: 'elysium-explore-screen', class: 'screen glass-panel', 'aria-labelledby': 'elysium-explore-title', 'data-mission': String(route.mission) });
-    const back = el('button', 'Back to the worlds', { type: 'button', id: 'explore-list-back', class: 'treasure-button' });
-    on(back, 'click', () => { window.location.hash = elysiumHash; });
-    screen.append(el('p', 'ELYSIUM // REVISIT', { class: 'eyebrow' }), el('h1', 'Explore Elysium', { id: 'elysium-explore-title' }), back);
+    // The explore pane fills the viewport (css/discovery.css .revisit-explore), the same full-stage layout as the mission Look Around.
+    // Its own return control ("Back to the worlds") leaves; no duplicate heading or back button sits beneath the pane.
+    const screen = el('section', undefined, { id: 'elysium-explore-screen', class: 'revisit-explore', 'aria-label': 'Explore Elysium, optional', 'data-mission': String(route.mission) });
+    coverScene(true);
     screen.append(...buildExplore(document, revisitExplore.context(route.mission, 'revisit', {
       ...discoveryContext(partnerRoleOf(state)),
       returnLabel: 'Back to the worlds',
@@ -970,6 +970,7 @@ function mountRevisit(state, route = parseRoute(window.location.hash)) {
     return;
   }
   revisitExplore.closeQuiet();
+  coverScene(false); // the list is not a staged screen, so the live backdrop shows as it does everywhere outside a mission
   if (!revisitAvailable(state)) {
     mount(app, errorScreen('Not quite yet', 'The explored worlds open once the voyage is finished.', 'Back to the ship', () => { window.location.hash = roomHash; }));
     return;

@@ -30,7 +30,8 @@ export const closeExplore = (s) => (s.open || s.line ? { ...s, open: false, open
 export const markCentred = (s) => (s.centred ? s : { ...s, centred: true });
 export const clearLine = (s) => (s.line ? { ...s, line: null } : s);
 /** The mission moved on (answered, revealed...) since Explore Mode opened: show a gentle nudge, never force a close. */
-export const needsNudge = (s, phase) => s.open && s.openPhase !== null && phase !== s.openPhase;
+// A pane opened from the revisit route ('route') is not tied to a mission phase, so it never shows the cockpit "news" nudge.
+export const needsNudge = (s, phase) => s.open && s.openPhase !== null && s.openPhase !== 'route' && phase !== s.openPhase;
 /**
  * Discovering a hotspot. Herrings give the next of their lines (never the same line twice in a row). The genuine spot gives the
  * found line once, then an acknowledgement. Neither awards anything. Unknown ids and closed mode change nothing.
