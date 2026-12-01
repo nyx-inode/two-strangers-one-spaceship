@@ -788,6 +788,16 @@
         "executionId": "475102e9-ae4b-49fc-9f6c-a24d405e81de",
         "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
         "timestamp": 1795840723371
+      },
+      {
+        "executionId": "8b08c1bf-5d67-4e58-93e8-0e9151181d1c",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796018495049
+      },
+      {
+        "executionId": "3f5133c9-982f-45cf-bafe-d95e7fcf6bc9",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796020981691
       }
     ],
     "13.1 Phase 1: audit and reward foundation": [
@@ -856,6 +866,26 @@
         "executionId": "406952c6-2ed1-4081-bf8b-384349b696ae",
         "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
         "timestamp": 1796017680317
+      },
+      {
+        "executionId": "8b08c1bf-5d67-4e58-93e8-0e9151181d1c",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796018494967
+      },
+      {
+        "executionId": "464201d9-9e36-4645-a56e-ceaf9b6e633a",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796020079949
+      },
+      {
+        "executionId": "3f5133c9-982f-45cf-bafe-d95e7fcf6bc9",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796021694275
+      },
+      {
+        "executionId": "b0dda671-b754-4040-bb02-24b00b8c6bc9",
+        "chatSessionId": "sess_452d589e-4117-4b21-8aed-2f8e721258cb",
+        "timestamp": 1796024392323
       }
     ],
     "14. Reconcile treasure regression fixtures with approved ending balance": [

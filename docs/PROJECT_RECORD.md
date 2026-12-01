@@ -938,7 +938,7 @@ All are H.264 video with AAC audio (transitions: AAC stereo for 01->02). Total a
 **Game design summary (AIRLOCK):**
 - Pressure cycles: Transmission (prompt), Seal own answer plus a prediction of the partner's, Depressurise (simultaneous reveal), Match raises pressure within the agreed level, Miss = Breach follow-up built from the revealed answer.
 - Wildcards: Manual Override (player-written question, sent only after author review), Black Box (anonymous confession), Hold Breath (timed round).
-- Consent: both confirm 18+ and opt in; effective intensity is the lower of the two picks; either player can lower or end at any time; raising needs both; "Seal the hatch" skips with no penalty.
+- Consent: both confirm 18+ and opt in; **SUPERSEDED by strict agreement (see "Current AIRLOCK rule" below):** effective intensity was the lower of the two picks; either player can lower or end at any time; raising needs both; "Seal the hatch" skips with no penalty.
 - Levels: Slow Burn, Rising Heat, Dangerously Close, Uncharted Territory.
 - Visual direction: dim cabin, burgundy/violet/warm amber, elegant restrained typography, fogged-porthole reveal; no neon, no hearts.
 **Constraints:** no change to the five missions, endings, `compute_ending`, existing tables' behaviour or the CSP (unless strictly necessary, then recorded); no new dependencies.
@@ -951,7 +951,7 @@ All are H.264 video with AAC audio (transitions: AAC stereo for 01->02). Total a
 
 **Live command:** `node --test tests/sql/after_hours.test.js`
 
-**Live result:** 1 pass, 0 fail, 1 skipped. The passing test created fresh Captain, Co-Pilot and Outsider anonymous sessions and a new completed five-mission room. It verified the pre-consent lock, adult opt-in and lower effective level, partner-answer privacy through filtered and unfiltered direct queries, outsider denial, all four new-table direct writes rejected, standard reveal, Black Box reveal without authorship, skip deletion, end-session deletion of answers and rounds, persistence of fingerprints only, stale/open-session behaviour, and new-session creation after ending. The skip is the intentional unconfigured-target guard branch.
+**Live result:** 1 pass, 0 fail, 1 skipped. The passing test created fresh Captain, Co-Pilot and Outsider anonymous sessions and a new completed five-mission room. It verified the pre-consent lock, adult opt-in and lower effective level (historical sql/05 behaviour, SUPERSEDED by strict agreement, see "Current AIRLOCK rule" below), partner-answer privacy through filtered and unfiltered direct queries, outsider denial, all four new-table direct writes rejected, standard reveal, Black Box reveal without authorship, skip deletion, end-session deletion of answers and rounds, persistence of fingerprints only, stale/open-session behaviour, and new-session creation after ending. The skip is the intentional unconfigured-target guard branch.
 
 **Generator replay stress:** 100 session seeds, 200 primary rounds per session, and 100 identical-input replays (20,000 primary rounds plus 20,000 replay rounds). Replay mismatches: 0. Exact fingerprint duplicate events: 0. Recent semantic-key duplicates within the six-round dedupe window: 0. Whole-history semantic-key repeats: 1,366; this broader statistic uses `frame:theme:setting` and does not mean identical prompt text. Fallback/exhaustion events (`:z` fingerprints): 0. Mean all-pair prompt-token Jaccard per session: 0.040900; maximum session mean: 0.046761.
 
@@ -1767,7 +1767,7 @@ The 11.4 ambient engine is reused. Every effect is low alpha, and none of them w
 ## Task 12.1: After Hours AIRLOCK SQL schema, RLS and RPCs (SD-12)
 **Status:** SQL, static review and guarded live test written; static tests pass. **Live verification pending user SQL application** (Not Tested against any database). No client code, generator or UI (12.2+ not started).
 **Files:** new `sql/05_after_hours.sql`, `tests/sql/after_hours.test.js` (Layer A), `tests/unit/after_hours_sql.test.js` (static, 5 tests); `docs/SETUP.md`, `docs/TESTING.md`, `tasks.md` (12.1 marked done). Existing SQL, tables, RPCs, `compute_ending`, Realtime publication and CSP unchanged.
-**Schema:** `after_hours_sessions` (status consent/active/ended, server seed bigint, per-role consent and level, generated `effective_level` = least of both, pressure 0..10, round_number; partial unique index gives one non-ended session per room), `after_hours_rounds` (fingerprint, kind, level snapshot, sealed/revealed/skipped, override text and author only for Manual Override), `after_hours_answers` (choice, text 1..500, prediction choice, text 1..280; unique per round and user), `after_hours_fingerprints` (room history, no answers). Text caps at most 1 KB per field.
+**Schema:** `after_hours_sessions` (status consent/active/ended, server seed bigint, per-role consent and level, generated `effective_level` = least of both (compatibility only, not an authorisation input since strict agreement, see "Current AIRLOCK rule" below), pressure 0..10, round_number; partial unique index gives one non-ended session per room), `after_hours_rounds` (fingerprint, kind, level snapshot, sealed/revealed/skipped, override text and author only for Manual Override), `after_hours_answers` (choice, text 1..500, prediction choice, text 1..280; unique per round and user), `after_hours_fingerprints` (room history, no answers). Text caps at most 1 KB per field.
 **Privacy model:** SELECT only for `authenticated` on all four tables, RLS on, no client write grants. Answers policy mirrors `decisions_select`: own row always; partner row only once the round is revealed, not skipped, not black_box, and only for room members; rows of ended or older-than-24 h sessions are hidden. Fingerprints are readable by members directly (the 12.2 generator needs the full room history for deduplication; a fingerprint holds only the signature of a prompt both players saw).
 **Black Box:** partner rows are never selectable from the table. Texts come from `after_hours_reveal(p_round)` only after both sealed, with no user ids or roles, ordered by a hash of the text. Honest limit: with two players each knows their own text, so the other is the partner's by elimination; the API never links a text to a user.
 **RPCs (all SECURITY DEFINER, `search_path = public, pg_temp`, owner postgres, revoked from public/anon, granted to authenticated):** `start_after_hours` (room must be completed; purges; returns or creates the open session), `set_after_hours_consent`, `set_after_hours_level`, `open_round` (idempotent on expected round; `duplicate_prompt` on a used fingerprint; override text trimmed 1..280), `seal_answer` (first seal wins with `already_locked`; atomic reveal under session and round locks; pressure +1 when both predictions match, cap 10), `after_hours_reveal`, `skip_round` (deletes answers, no penalty), `end_after_hours` (deletes rounds and answers, keeps fingerprints). Errors: not_member, room_not_completed, no_consent, bad_level, bad_input, wrong_round, duplicate_prompt, session_ended. Lowering a level takes effect at once; raising needs both players because effective = least.
@@ -1896,7 +1896,7 @@ The 11.4 ambient engine is reused. Every effect is low alpha, and none of them w
 ## Task 12.3 (AIRLOCK 2.0 integration): category generator in the client (SD-12)
 **Status:** Implemented on automated checks. Browser harness, real two-player run and the SQL 2.0 compat step on the throwaway project are **Not Tested** (see below). Credits: no reading supplied; no estimate.
 **Files:** `js/after_hours/airlock_view.js` (CATEGORY_NAMES/CATEGORY_IDS, `categorySubtitle`, `decoratePrompt`, no prediction fields, `sealPayload` needs only the own answer, neutral `revealView`, Spicy gate and Read More state, `canSwap`), `airlock_ui.js` (category picker, Spicy 18+ inline adult step, scenario card with Read more/less, optional conversation starter, Swap button in the sealing row, no guess panels or match/miss text), `airlock_controller.js` (seal sends answer only, `swapQuestion`, `confirmSpicyAdult`, `toggleDescription`), `airlock_prompt.js` (prediction data dropped from the follow-up context), new `preview_ui.js`, `js/main.js` (gated preview branch only; `route.js` and navigation untouched); tests `after_hours_airlock.test.js` (28), new `after_hours_preview.test.js` (2), `after_hours_quarters.test.js` (two 12.4 tests moved from prediction/level wording to category wording). `tasks.md` 12.3 marked done (12.2 was already done).
-**Decision (category as level):** the session keeps the SQL `level` fields. Level 1-4 means romantic, deep, funny, spicy_18, which the generator already accepts as aliases. Effective category is still the lower of the two picks. No SQL change. `js/api.js` still sends the legacy null `p_prediction_*` arguments so the deployed 5-argument `seal_answer` keeps resolving.
+**Decision (category as level):** the session keeps the SQL `level` fields. Level 1-4 means romantic, deep, funny, spicy_18, which the generator already accepts as aliases. Effective category was the lower of the two picks (**SUPERSEDED by strict agreement, see "12.3 targeted fix" and "Current AIRLOCK rule" below**). No SQL change. `js/api.js` still sends the legacy null `p_prediction_*` arguments so the deployed 5-argument `seal_answer` keeps resolving.
 **Prediction removal evidence:** `grep -n redict js/after_hours/airlock_*.js` shows only comments; `sealPayload` returns `{answerChoice}` or `{answerText}`; the fake-API check asserts `prediction_choice`/`prediction_text` stay null; reveal object has no `pressureUp`, `followUpHint`, match or miss; screen text test finds no guess/miss/Breach wording.
 **Swap:** reuses `skip_round` (server deletes draft answers) then `open_round` for the next round with the current fingerprint in history, so the swapped question is not repeated; same session and category.
 **Finding (not changed, generator is 12.2):** the generator shuffles Black Box options, so the output's `mutualReveal.yesIndex: 0` is not reliable. The client is unaffected because it sends the option text. The old test assumed index 0 was Yes and now picks by label.
@@ -1910,9 +1910,396 @@ The 11.4 ambient engine is reused. Every effect is low alpha, and none of them w
 - **Diagnosis.** The four category buttons were present in the DOM and switched categories in a fake-DOM probe and in headless Chrome. The earlier build had two real defects: the selected state was styled only under `.quarters` (the preview panel is outside it), so no tab looked selected, and after Generate the page grew tall with the tabs scrolling out of view. Together this reads as "only Romantic". The user's own browser was not observed; a stale cached `css/after_hours.css` or module is also possible (headless Chrome with a warm profile showed unstyled sticky/tabs until the cache was cleared).
 - **Fix.** `js/after_hours/preview_ui.js`: sticky `role=tablist` with four `role=tab` buttons (`aria-selected`, arrow-key navigation, 44 px, highlighted), shared module-level state (survives re-render and re-mount), per-category history and round counters (switching never leaks history; "Reset question history" clears all), Generate next / 10 / 50, batch cards with category, format, topic family, full description (Read more/less), choices, copy as plain text, local in-memory 18+ confirmation before any Spicy content. CSS in `css/after_hours.css`.
 - **Gate.** New `js/after_hours/preview_gate.js` `isPreviewAllowed({hostname, search})`: host must be localhost, 127.0.0.1 or [::1] AND `preview=airlock`. `js/main.js` uses it. The preview module has no api/supabase/session/sync/storage access (tested).
-- **Production selector.** `airlock_ui.js` `categoryPicker` offers all four categories at consent with no level gating; Spicy keeps its adult confirmation. Server `effective_level = least(captain, copilot)` (`sql/05_after_hours.sql`) silently downgraded a mismatch (e.g. Funny vs Deep to Deep). Minimal client-only fix (no SQL change): `levelsView` reports `mismatch`; the UI shows both picks and asks players to choose the same category; the next transmission and "Write your own" stay disabled until they match. The server value is unchanged; a strict server-side agreement rule would need an SQL change and was not made.
+- **Production selector (lower-pick part SUPERSEDED by strict agreement, see "Current AIRLOCK rule" below).** `airlock_ui.js` `categoryPicker` offers all four categories at consent with no level gating; Spicy keeps its adult confirmation. Server `effective_level = least(captain, copilot)` (`sql/05_after_hours.sql`) silently downgraded a mismatch (e.g. Funny vs Deep to Deep). Minimal client-only fix (no SQL change): `levelsView` reports `mismatch`; the UI shows both picks and asks players to choose the same category; the next transmission and "Write your own" stay disabled until they match. The server value is unchanged; a strict server-side agreement rule would need an SQL change and was not made.
 - **Tests.** `tests/unit/after_hours_preview.test.js` rewritten (9 tests); `consentBoth` default in `after_hours_airlock.test.js` changed from 3/2 to 2/2 (same effective level 2) because mismatched picks now block opening. Full run: 363 tests, 361 pass, 2 skipped.
 - **Browser.** Headless Chrome (CDP) against `http://localhost:8000/?preview=airlock#/preview/airlock`: all tabs visible, each switches content, Spicy gate, 50-item list, Read more/less, sticky tabs verified by screenshot. Production mismatch UI with a live room, other browsers and real devices: Not Tested.
+- **Semantic change: strict category agreement at every step (user decision, final).** A session starts, and a round opens, only while both players hold the same category. This supersedes the lower-pick rule in this 12.3 entry (the "effective intensity is the lower pick" and "lower of the two picks" wording above). A pick change that makes the two differ does not end the session. It blocks new rounds until the partner matches. Seal and skip on a round that is already open are not blocked. Server draft: `sql/08_after_hours_category_agreement.sql`, which replaces `set_after_hours_consent` and `open_round` only. (This description is out of date. `sql/08` also replaces `set_after_hours_level`, `seal_answer` and `after_hours_reveal` and adds the Spicy flags; see "Current AIRLOCK rule" below.) It is **not applied** yet; the user applies it to the throwaway project after `sql/05_after_hours.sql`. Live checks that depend on it stay **Blocked-on-apply**. `sql/05` is unchanged.
+
+### Current AIRLOCK rule: category agreement and Spicy consent (SD-12, task 12.3 and 12.5)
+
+**Status:** This is the current rule. It supersedes the lower-pick rule wherever that rule appears above (marked SUPERSEDED in place). The client code is in the working tree and covered by automated checks only. The database change is one atomic draft and **not applied**: `sql/08_after_hours_category_agreement.sql` (legacy cleanup, schema, guards and RPCs in one transaction). `sql/09` is retired. Nothing here was run against a database or in a browser. Live and browser checks are **Not Tested**. See the correction record below.
+
+**Category agreement**
+- Each player keeps an independent category pick. The session does not use the lower of the two picks.
+- Activating a session and opening a round need both general consents and matching picks.
+- A mismatch keeps the session active but blocks new rounds. A round that is already open is not blocked.
+- Either player resolves a mismatch by changing their own pick.
+
+**Spicy consent**
+- Separate per player: `captain_spicy_consent` and `copilot_spicy_consent`. General consent is a different flag and is not changed by Spicy.
+- Two separate confirmations: general 18+ (`p_confirm_adult`) and Spicy 18+ (`p_confirm_spicy`). Level 4 needs `p_confirm_spicy = true`. General confirmation never grants Spicy. There is no auto-confirm.
+- Leaving Spicy by either player clears BOTH Spicy confirmations and voids the session's unrevealed level-4 rounds permanently (deleting their sealed answers). Before another Spicy round opens, both players reconfirm with `p_confirm_spicy = true`. General consent and the session status are unchanged, and an agreed non-Spicy category continues without a restart.
+- Returning to Spicy needs fresh explicit confirmation. An interrupted round is not restored.
+- Spicy answers revealed before a withdrawal keep their existing visibility. Nothing is hidden retrospectively.
+- `effective_level` (`least(captain_level, copilot_level)`) is kept for compatibility only. It is not an authorisation input.
+
+**Where it lives**
+- Apply order: `sql/01` to `04`, `seed_outcomes`, then `sql/05_after_hours.sql` once (it refuses to run again after sql/08), then `sql/08_after_hours_category_agreement.sql`. A read-only check is `sql/08_after_hours_category_agreement_preview.sql`.
+- Draft SQL: `sql/08_after_hours_category_agreement.sql` (one transaction: lock, state check, legacy cleanup on a fresh migration only, Spicy columns, guard triggers, private helper `airlock_void_interrupted_spicy`, RPC replacements, marker).
+- Client: `js/after_hours/airlock_view.js` (view model, mismatch state, Spicy gate), `airlock_ui.js` (category picker, adult step), `airlock_controller.js` (consent and Spicy confirmation actions), `js/api.js` (RPC wrappers).
+
+**Not Tested:** applying sql/08 to the throwaway project, the live two-player checks, and the browser checks for the mismatch and Spicy flows.
+
+#### Correction pass after the independent review (not applied, not committed)
+- Single atomic migration: sql/09 retired; no timestamp to copy; repeat application skips legacy cleanup by a v2 marker; a partial state stops before any change.
+- Guard triggers: a new level-4 round needs both Spicy flags; a Spicy flag may only be true while its pick is 4, and a flag that turns false voids unrevealed level-4 rounds. These close stale pre-migration writers.
+- Separate confirmations `p_confirm_adult` and `p_confirm_spicy` (SQL, wrappers, controller, fake API, tests). Older argument forms still work below level 4 and are refused at level 4.
+- Voided rounds keep the authored question text; sealed answers are deleted.
+- Pressure gauge removed from the screen; no prediction, matching or Breach scoring. Fields kept for compatibility.
+- Stale controller race fixed (`js/after_hours/airlock_launch.js`); Seal is off for a Spicy round without mutual Spicy consent; swap follows `view.canSwap`.
+- Acceptance: NOT RUN and Blocked fail the run when `AIRLOCK_LIVE_ACCEPTANCE=1`; a skip is never a pass. The Section 12 editorial evidence survives regeneration.
+- Live status: unchanged. Task 12.5 stays in progress. B13 stays Blocked until a positive control is received.
+
+#### Final checkpoint before disposable migration (no database touched in this checkpoint)
+- Prerequisite probes run first, with an anonymous client, no sign-in and no write (`tests/sql/airlock_live_prereq.js`). Rooms and anonymous users are created only when `AIRLOCK_LIVE_ACCEPTANCE=1` and both probes pass. Verified with a localhost mock (`tests/unit/after_hours_live_exit.test.js`), which checks exit codes and request order.
+- Fresh mutual Spicy reconfirmation: a withdrawal by either player clears both confirmations and voids unrevealed Spicy rounds. Verified from both roles (`tests/unit/after_hours_reconfirm.test.js`).
+- Guard triggers G1 to G5 (`sql/08` section 5): category agreement and activation for new rounds, activation and no return to consent for sessions, answers only into open rounds, closed rounds never reopen. Ordinary category disagreement still lets an open non-Spicy round be answered, revealed or skipped.
+- Parser validation: pglast 8.3 in an isolated venv outside the repository. Parser only, not PostgreSQL execution (see the handoff for the result).
+- Live suites updated for the approved rule. Not executed in this checkpoint.
+
+#### Task 12.5 live database acceptance (approved disposable project, after the owner applied sql/08)
+- **Target:** the configured live target is exactly `dqzzmdwimuwdtpfpwhcp.supabase.co` (checked by host; no credentials printed). PostgreSQL 17.12 (owner evidence).
+- **Migration (owner-reported structural verification):** marker "AIRLOCK category agreement v2"; 2 Spicy columns; 4 guard triggers; 2 updated RPCs; 0 open Spicy rounds. The pre-migration impact preview was not captured before application. **Runtime verification of legacy cleanup, the guarded sql/05 replay and stale-writer behaviour is outstanding** (no local PostgreSQL is installed; nothing was reapplied remotely).
+- **Required acceptance run** (`AIRLOCK_LIVE_ACCEPTANCE=1 node --test tests/sql/after_hours.test.js tests/sql/after_hours_acceptance.test.js`): exit 0. Layer A passed in full. Acceptance matrix: 27 checks Pass, 0 Fail, 0 Blocked, 0 NOT RUN; NT-1, NT-2, NT-3 Not Tested by design.
+- **B13 (Realtime):** passed. The earlier Blocked result was a test-design defect: the four unpublished AIRLOCK negative bindings sat on the same channel as the positive control, and the server refuses the channel's bindings for those tables. The corrected test uses a separate positive channel (players, this room) and one negative channel per AIRLOCK table. Each refusal names its table as not subscribable. The publication was not changed.
+- **Diagnostics (outside the repository, four runs):** the captain's own players UPDATE and the copilot's arrived on a clean channel, so the JWT context, the heartbeat throttle and the filter were all sound. The same-channel run reproduced the failure with the server message "Unable to subscribe ... table: after_hours_fingerprints".
+- **Concurrency evidence:** B7, B17 and B18 send parallel RPCs through PostgREST. They show that concurrent requests end in one consistent state. They do not show lock interleaving. The row locks in the RPCs make a serial outcome likely, but no test observed a lock wait. B18's three rounds always ran the seal before the withdrawal; the reverse order is covered sequentially by B16 (withdrawal, then seal and reveal give wrong_round).
+- **Added coverage (minimal):** B21 (strict agreement at all four categories), B22 (captain withdrawal clears both Spicy confirmations), B23 (revealed Spicy answers stay visible after withdrawal, and both players continue on an agreed non-Spicy category without restart).
+- **Browser acceptance:** Google Chrome is installed, but no automation driver is present. Two-profile multiplayer verification is **Not Tested** in this checkpoint.
+- **Task 12.5 status:** remains in progress. Verdict recorded in the handoff: BLOCKED, required verification outstanding (two-profile browser checks; migration replay and stale-writer runtime checks).
+
+#### Task 12.5 closure checkpoint (owner review pending; task stays in progress)
+**Verdict (recommended):** PASSED — READY TO CLOSE TASK 12.5 WITH DOCUMENTED LIMITATIONS. The owner closes the task. No commit, push, merge, deploy, migration application, remote reset, publication change or full regression run was part of this checkpoint. Task statuses in `tasks.md` are unchanged here. This block supersedes the BLOCKED verdict above.
+
+**Owner acceptances (recorded):**
+- Stale-writer residual: the exact case where a pre-migration invocation loads its old function body before commit and resumes after commit is accepted as a **documented residual verification limitation**. It is **not** marked as passed. Other concurrency, guard, replay and partial-state evidence is accepted.
+- Migration operational prerequisite for production (not implemented here, no deployment): quiesce AIRLOCK traffic, prevent new AIRLOCK requests, allow outstanding requests to drain, and coordinate the migration with the client deployment. No maintenance infrastructure was built.
+- Quarters 18+ gate: after refresh or navigation, a player returns through the 18+ gate. Accepted for this release. Session and round restoration are preserved. Routing and consent UX were not redesigned.
+
+**Results accepted for this checkpoint (approved disposable project; PostgreSQL 17.12 for local runs):**
+- Live database acceptance: 27/27 pass, exit 0 (`AIRLOCK_LIVE_ACCEPTANCE=1`), with B13 Pass (see the earlier block for the test-design correction).
+- Migration runtime, isolated: 17/17, exit 0.
+- Concurrency, isolated: 12/12, exit 0, with observed `Lock` waits (`pg_blocking_pids`). This replaces the earlier "no lock wait observed" caveat.
+- Purge / expiry (NT-1), isolated: 3/3, exit 0.
+- Two-profile browser acceptance, headless Chrome 158.0.8127.88: 39 pass, 1 **Not Tested** (E2, swap needs an open round; the closed-round path was exercised as open-next), exit 0, 0 page errors.
+- Read More (deterministic live fixture, `tests/browser/formats_acceptance.mjs`): RM1–RM7 pass. Both players see the same question. The stored fingerprint equals the prediction. Expanding the card leaves the question and round unchanged. Six answer controls; smallest side 48 px. The round completes.
+- Black Box (same fixture): BB1–BB8 pass. Black Box was found after 13 session starts. Both players see two answer controls ("Your answer: Yes" / "Your answer: No"). The partner's answer is private before the seal. Both players see the same "The black box stays sealed." text. Individual answers are not disclosed. Continuation opens the next round.
+- Formats harness final run: 19/19 pass, exit 0, 0 page errors.
+- Focused AIRLOCK unit tests (`node --test tests/unit/after_hours*.test.js`): 185/185, exit 0 (no product code changed in this checkpoint, so no broader regression run).
+- Parser check (pglast, PG17 grammar) on the three AIRLOCK SQL files: exit 0. This scratch check is not preserved in the repo.
+- Bank strict and final strict: exit 0, 0 flags. Artwork verify: exit 0, 44 files and 17 SVG builders match the baseline JSON.
+
+**Responsive review (existing screenshots, not recreated):** 320, 390, 768 and 1440 px, Captain round at the seal step.
+- 320 px (accepted earlier): clear layout, readable options, disabled seal visible.
+- 390 px: no clipping or overlap. The four options wrap cleanly. The seal, swap and hatch controls stack full width and are readable. The lower controls sit below the 800 px capture fold and are reached by scrolling.
+- 768 px: no clipping. Options and the three action buttons sit on one row. The shared-category line is at the capture edge and is reached by scrolling.
+- 1440 px: a centred column with no overlap. Controls and the selected option state are clear.
+- Numeric checks (earlier): no horizontal overflow and no button under 44 px at any of the four widths.
+- No real layout defect found. No CSS or markup change.
+
+**Tooling preserved in the repository (dev-only, env-driven paths, no production dependency):**
+- `tests/local-db/` (`README.md`, `env.mjs`, `lib.mjs`, `setup.mjs`, `make_base.mjs`, `migration_test.mjs`, `conc_test.mjs`, `purge_test.mjs`). Environment: `AIRLOCK_TOOLS_DIR`, `AIRLOCK_PG_BIN`, `AIRLOCK_PG_DATA`, `AIRLOCK_EVIDENCE_DIR`, `AIRLOCK_LOCAL_PG_PORT` (default 54329). Connects only to `127.0.0.1`.
+- `tests/browser/` (`README.md`, `browser_env.mjs`, `browser_acceptance.mjs`, `formats_acceptance.mjs`). Environment: `AIRLOCK_TOOLS_DIR`, `AIRLOCK_APP_URL` (default `http://127.0.0.1:8787/`), `AIRLOCK_EVIDENCE_DIR`. `approvedPublicConfig()` refuses any host other than the approved disposable project and never prints values.
+- Pinned versions: `embedded-postgres` 17.12.0-beta.19 (PostgreSQL 17.12, arm64), `pg` 8.23.1, `playwright-core` 1.65.1, Chrome 158.0.8127.88 (existing install, `channel: 'chrome'`, no browser download). Repository `supabase-js` devDependency resolves to 2.119.2 for Node tooling; the browser uses 2.45.4 from the CDN import map.
+- Excluded from the repo: `node_modules`, PostgreSQL binaries and data, browser profiles and auth storage, `config.js`, keys and JWTs, private answer contents, and temporary files. The pglast parser script is not preserved.
+- Syntax: `node --check` passed for every preserved `.mjs` file.
+
+**Fixtures and cleanup (approved project; disposable):**
+- Each harness run created its own room and two anonymous users. Earlier runs created roughly 10 rooms and 29 users (live), roughly 15 rooms and 16 users (browser), and 4 rooms (earlier checkpoint). This checkpoint's formats runs created three or four rooms (including one failed first attempt) and about 128 session start/end pairs in total. These are estimates from run logs, not counted from the database.
+- Sessions were ended through the normal `end_after_hours` RPC after evidence capture, including the new `finally` cleanup.
+- **Open session:** formats run 1 (room `f77eb0d8`) crashed before cleanup and left one AIRLOCK session open. Its two identities existed only inside that process, so the session cannot be ended through its original authorised context. It expires after 24 hours. RPCs return `session_ended` and RLS hides its answers.
+- Earlier browser-created sessions cannot be identified through their original contexts.
+- No bulk cleanup was run. Broader cleanup needs owner approval.
+
+**Repository changes in this checkpoint:** new `tests/local-db/` and `tests/browser/` tooling files listed above. No product code, SQL, migration or publication change.
+
+**Accepted limitations (documented, not passed):**
+- Stale-writer in-flight case (above).
+- Browser coverage is headless Chrome only. Safari, Firefox, real touch devices, real GPU rendering and audible audio are **Not Tested**.
+- Browser E2 is **Not Tested** (1 of 40).
+- Production migration requires the traffic quiescence prerequisite above. It is a release requirement, not a completed control.
+
+#### Task 12.5 owner acceptance (closed)
+- **Status:** Task 12.5 is marked `[x]` in `tasks.md`. The owner accepted the closure handoff above with documented limitations. Tasks 12.2 and 14 remain `[x]`.
+- **Browser E2 (historical):** the 39-pass browser run recorded E2 as Not Tested, because the swap check needed an open round at that time. That historical result is preserved as recorded. The subsequent live Read More (RM1–RM7) and Black Box (BB1–BB8) verification in `tests/browser/formats_acceptance.mjs` satisfies that outstanding criterion.
+- **Accepted limitations (carried forward, not passed):**
+  - Exact in-flight pre-migration writer execution (an invocation that loads its old function body before commit and resumes after commit) remains Not Tested.
+  - Production migration requires AIRLOCK traffic quiescence: block new AIRLOCK requests, drain outstanding requests, and coordinate the migration with the client deployment. No production maintenance infrastructure was built.
+  - The Quarters 18+ gate, after refresh or navigation, is accepted as release behaviour.
+  - Physical devices, real GPU rendering and audible audio remain manual release checks.
+- **Scope:** no AIRLOCK implementation, editorial work or consent design was reopened.
+
+#### Task 13.4 integrated acceptance: checkpoint (task stays `[-]` until owner review)
+**Verdict: FAILED — APPLICATION CORRECTIONS REQUIRED.** A live compatibility defect in the deployed `submit_decision` was reproduced. The wider integrated acceptance (browser flows, four endings in the browser, cross-feature navigation, responsive and cross-browser) was not performed in this pass and remains outstanding.
+
+**Acceptance matrix**
+
+| Area | Status | Evidence or note |
+| --- | --- | --- |
+| Nine physical treasures, reward assignments, five-name mapping | Previously verified, reused | Task 13.1 audit, 13.2 renderer and corrections, `docs/ELYSIUM_TREASURE_REWARDS.md` |
+| Discovery, auto-deposit, independent entitlements, Golden Ticket | Previously verified, reused | 13.3 live checks A–J (two Chrome profiles, real application) |
+| Expiry (both cases) and PNG export | Previously verified, reused | Four live SQL expiry tests (fresh 900-second fixture); user Firefox Treasure Chest acceptance |
+| Story and Feed voucher exports, optional names off, no private identifiers | Previously verified, reused (static and export review) | 13.2 exports in `docs/screenshots/vouchers/` |
+| Legacy cockpit Collectibles and Keepsakes presentation removed | Previously verified, reused | 13.3 SD-14 final cleanup |
+| Four ending answer combinations, selection, parity | Previously verified, reused | `ending_parity.test.js` live: 15 disposable rooms, 75 mission resolutions, JS and `ending_code` agree |
+| Ending playback, destination transitions, cinematic replay after refresh | Outstanding | Not run in a browser in this pass. Playback Not Tested |
+| Repeat-submit compatibility (`submit_decision`) | **Defect confirmed (live)** | See below |
+| Focused Elysium and ending unit tests | Passed, run now | 170/170, exit 0, 17 files |
+| Treasure discovery, chest, redemption request/accept/decline/defer/cancel/fulfil in browser | Outstanding | Not run. The live browser harness (`browser_acceptance.mjs`) covers AIRLOCK and the main room flow, not the Elysium chest |
+| Refresh, back, forward, reconnect restoration (Elysium and AIRLOCK) | Outstanding | Not run in this pass |
+| Cross-feature navigation and isolation | Outstanding | Not run in this pass |
+| Responsive 320, 390, 768, 1440 for treasure cards, chest filters, dialogs, notices, voucher previews, ending destinations | Outstanding | Not run in this pass. Existing AIRLOCK screenshots reviewed earlier do not cover treasure screens |
+| Cross-browser smoke (Firefox, Safari) | Not Tested | Firefox and Safari are installed. No Playwright Firefox or WebKit build is installed. Firefox Treasure Chest acceptance was user evidence (13.3) |
+| Physical touch devices, real GPU rendering, audible audio | Manual release checks | Not automatable here |
+
+**Demonstrated defect: deployed `submit_decision` repeat-submit after completion**
+- Check: `tests/sql/live_submit_repeat_check.mjs` (gated by `LIVE_SUBMIT_CHECK=1`). It runs on the approved disposable project only. It creates one room and two anonymous users, completes five missions, and records result shapes and error codes. It never logs invite tokens.
+- Run: exit 1. Result: S0 pass, S1 fail, S2 fail, S3 pass.
+- Missions 1–4: repeat submits before and after reveal return `already_locked: true`, with no error and the original choice kept. This matches the repository contract.
+- Mission 5 after completion: a repeat submit by either player returns `room_not_active`. The repository `sql/03_rpc.sql` checks for a stored decision and returns `already_locked` before the room-status check, and its comment says repeats stay idempotent after Mission 5 completes. The deployed function therefore differs from the repository contract.
+- Classification: **actual compatibility defect**, not the expected rejection. The expected rejection is S3, a submit for a new mission number after completion, which returned `wrong_mission` as designed.
+- Client impact: `js/api.js` maps `room_not_active` to "This mission is not underway yet.", which is misleading for a stale repeat after the ending. The impact is limited to a stale tab after completion.
+- Correction options (owner decision needed): (a) re-apply the repository `sql/03_rpc.sql` `submit_decision` to the deployed project. This is a database change and needs owner approval. (b) Map `room_not_active` on a completed room to a read-only completed state in the client. This is a client change and does not fix the database contract. No correction was applied in this pass.
+- Completed-room existing state: not modified. The new fixture room is completed and disposable.
+
+**Fixtures created in this pass (approved project)**
+- One room (prefix `c6aa6e64`), two anonymous users. Completed through the public RPCs. No AIRLOCK sessions created. No bulk cleanup. The room is kept as evidence and can be removed by the owner if wanted.
+
+**Tooling checks in this pass**
+- Relocated local DB harness, `tests/local-db/purge_test.mjs`, run from its environment-driven path (`AIRLOCK_TOOLS_DIR`, `AIRLOCK_LOCAL_PG_PORT=54329`): 3/3 pass, exit 0. Without `AIRLOCK_TOOLS_DIR` it exits 1 with a clear message, so it does not fall back to a hardcoded path.
+- Browser harness module resolution from `AIRLOCK_TOOLS_DIR`: `playwright-core` resolves and exposes `chromium.launch`. Full browser run not repeated.
+- Existing isolated Postgres (PID 51714, port 54329) is still running. A `pg_ctl start` attempt correctly reported that the server was already running. The static app server on 8787 is still running. The unrelated Python process on 8765 was left alone.
+
+**Static and regression checks in this pass**
+- `node --check` for the new live check: ok. Syntax for `tests/local-db/*.mjs` and `tests/browser/*.mjs` (from the previous pass): ok.
+- Focused Elysium and ending unit tests (17 files): 170/170, exit 0.
+- Bank strict and final strict: exit 0 each.
+- Artwork verify: exit 0, 44 files and 17 SVG builders.
+- `git diff --check`: exit 0.
+- Security grep for `innerHTML`, `insertAdjacentHTML`, `service_role` in `js/` and `index.html`: only explanatory comments, no code use.
+- No product code, SQL, migration, Realtime publication or reward content was changed.
+
+**Outstanding before 13.4 can close:** the repeat-submit defect correction (or owner decision on it), browser runs for Elysium discovery, chest and redemption, the four ending playbacks, refresh/back/forward/reconnect, cross-feature isolation, the four-width responsive set, and a cross-browser smoke. These are Not Tested in this checkpoint.
+
+#### Task 13.4 checkpoint 2: submit_decision correction (sql/09) and ending cinematics (task stays `[-]`)
+**Owner decision:** targeted database correction approved. Tasks 12.2, 12.5 and 14 stay `[x]`. Task 13.4 stays `[-]`. Nothing was applied remotely, committed, pushed or deployed.
+
+**Migration readiness: READY, pending owner application.** `sql/09_submit_decision_idempotency.sql` (number 09 was free).
+- Replaces only `public.submit_decision(uuid, integer, integer)` with the approved body copied verbatim from `sql/03_rpc.sql` lines 117–239. The embedded body was byte-compared with the source (identical). `sql/03` is not reapplied.
+- Signature, return contract, `SECURITY DEFINER`, `search_path = public, pg_temp`, owner `postgres`, `revoke` from public/anon, and `grant execute` to authenticated are unchanged. Mission decisions, reveal, outcomes, `compute_ending` and all other objects are untouched.
+- Replay safe: `create or replace` plus restated owner and grants. Wrapped in `begin`/`commit` with `lock_timeout 5s` and a self-check.
+- Rollback: the repository never held the deployed body. Save it before applying (see below).
+
+**Isolated verification (local PostgreSQL 17.12, `tests/local-db/submit_idempotency_test.mjs`): 16/16, exit 0.**
+- Reproduction (R0–R1): a reconstructed pre-correction body (sql/03 with the status check moved ahead of the stored-decision lookup) reproduces `room_not_active` on repeats after Mission 5 completion. This is an approximation; the deployed body was not available to the repository.
+- Migration replay (M1): applied twice, identical definition hash.
+- Metadata and grants (G1–G2): SECURITY DEFINER, fixed search_path, owner postgres; authenticated may execute; anon and public may not.
+- Completed-room preservation (C1–C2): rooms, missions, decisions, collectibles and log rows unchanged by the correction; repeats after completion return `already_locked` for both players.
+- Repeats (K1–K2): stored decision returned before reveal and after reveal for all five missions; after Mission 5 completion for both players.
+- Completion and ending parity (K3–K4): completion still sets `ending_code`; same choices give the same ending before and after.
+- Unauthorized (U1–U2): non-member gets `not_member`; anon gets `permission denied`.
+- Invalid new submissions (I1–I3): mission 6 gives `wrong_mission`; choice 7 gives `bad_choice`; rejected calls leave the completed room unchanged.
+
+**Apply (owner, after approval):**
+1. Before applying, save the deployed definition outside the repository. In the approved project's SQL Editor run `select pg_get_functiondef('public.submit_decision(uuid,integer,integer)'::regprocedure);` and keep the output as the rollback.
+2. Confirm the target is `dqzzmdwimuwdtpfpwhcp.supabase.co`, then run the full contents of `sql/09_submit_decision_idempotency.sql` in the SQL Editor. Do not run `sql/03` again.
+3. Confirm the file reports success and the self-check passes.
+
+**Post-application live verification:** `LIVE_SUBMIT_CHECK=1 node tests/sql/live_submit_repeat_check.mjs`. Expected: S0 pass, S1 pass, S2 pass, S3 pass, exit 0. It creates one room and two anonymous users. Before the correction the live run gave S1 and S2 failures (exit 1).
+
+**Live result before the correction (for comparison):** the same script exited 1 with S1 and S2 failing. The room `c6aa6e64` is kept as evidence.
+
+**Ending cinematics (browser, headless Chrome 158, `tests/browser/ending_acceptance.mjs`): 32/32 pass, exit 0.**
+- Method: four rooms, each completed to Mission 4 through the RPCs. The captain's browser waited on Mission 5, then the copilot submitted Mission 5 through the RPC. The cinematic must start from that live reveal. The first attempt loaded completed rooms cold, and no cinematic ran. That is the designed behaviour (`js/main.js` `renderReveal` sets the ending input), so the test was changed, not the app.
+- Per ending: database `ending_code` matched; cinematic reached `loading`/`playing` and then `resting`; the approved title and destination were shown; the Adventure Journal offer was present; a reload did not replay the cinematic; no page errors.
+
+| Ending | Title | Destination | Phases observed |
+| --- | --- | --- | --- |
+| Starlight Synchrony | STARLIGHT SYNCHRONY | The Lantern Reach | idle > hud-out > cockpit-out > loading > playing > resting |
+| Glorious Detour | GLORIOUS DETOUR | The Golden Side Route | idle > hud-out > cockpit-out > playing > resting |
+| Beautifully Unqualified | BEAUTIFULLY UNQUALIFIED | Somewhere Technically Navigable | idle > hud-out > cockpit-out > playing > resting |
+| Questionable Success | QUESTIONABLE SUCCESS | The Place Marked "Probably Fine" | idle > hud-out > cockpit-out > playing > resting |
+
+- Observation (not changed): on the Questionable Success resting frame at 1440 px, the title is faint over the bright tarmac. Layout is otherwise clear. This is artwork and cinematic content, so it was not altered.
+- Not Tested here: the Revisit and treasure-revisit paths, the copilot's own browser playback, and treasure discovery during these runs.
+
+**Still outstanding for 13.4 (not done in this checkpoint):**
+- Elysium chest, treasure detail and redemption browser flows (the 13.3 live A–J evidence and the user's Firefox Treasure Chest acceptance are reused).
+- Navigation and isolation across Cockpit, Ship's Log, Chest, Quarters and AIRLOCK, with refresh, back/forward and reconnect. Only the reload-without-replay case was exercised.
+- Responsive 320, 390, 768 and 1440 px for treasure screens. Only the 1440 px ending frame was inspected.
+- Cross-browser smoke: Not Tested. Safari WebDriver needs `safaridriver --enable` (a system approval the owner must give). No geckodriver is installed, and no Playwright Firefox or WebKit build is installed. Firefox and Safari are installed as applications. A manual checklist is needed if no driver is approved.
+
+**Fixtures (approved project, disposable):** the live submit check room `c6aa6e64`; four ending rooms from the first aborted ending run (two rooms, completed to Mission 5 and left) plus four from the passing run; each room has two anonymous users. Total: about 7 rooms and 14 anonymous users. No AIRLOCK sessions were created. No bulk cleanup was done.
+
+**Local resources:** the local database `submit_fix_test` is a scratch copy on the isolated cluster and can be dropped. The cluster (PID 51714, port 54329) and static server (port 8787) are still running. The unrelated process on 8765 was left alone.
+
+**Checks run this checkpoint:** focused Elysium and ending unit suites (170/170, exit 0, earlier in this checkpoint); bank strict and final strict (exit 0 each); artwork verify (exit 0); `git diff --check` (exit 0); syntax checks on new scripts (exit 0).
+
+#### Task 13.4 correction: revisit Look Around layout and cockpit-news carryover (cross-browser defect, task stays `[-]`)
+**Reported:** the revisit "Explore Elysium" view renders as a narrow strip with clipped copy, the live scene shows behind it, and the pane has the wrong size. It reproduces in Firefox and in Safari on macOS. The revisit view also shows "The ship has news. Return to the cockpit when you are ready."
+
+**Root cause (shared implementation, not browser-specific):**
+- `css/discovery.css` already defines `.revisit-explore { position: fixed; inset: 0; z-index: 20; background: #070a24 }`. The revisit route (`js/main.js` `mountRevisit`) never applied that class. It rendered the pane inside a plain `section.screen.glass-panel` with no height. `.explore` is `position: absolute; inset: 0; container-type: size`, so its size came from a zero-height parent. That gave the strip. Nothing covered the page, so the live Three.js backdrop showed (spaceship and planet).
+- The in-mission Look Around is correct because it lives in `.mission-stage`, which has a defined height, and `syncScene` covers the scene while the stage is staged. The revisit route did neither.
+- The cockpit-news line comes from `needsNudge(s, phase)`: it is true whenever the phase differs from the phase that opened the pane. The revisit pane opens with `openPhase = 'route'`, and its context passes `'revisit'`. The cockpit message therefore always appeared. It is carry-over logic from the mission Look Around and is wrong for the revisit route.
+
+**Changes (minimal, shared layout and rule):**
+- `js/main.js` `mountRevisit`: the explore screen uses the existing `.revisit-explore` class (fixed full viewport) and has an `aria-label`. The duplicate heading and "Back to the worlds" button under the pane are removed; the pane's own return control does that job. `coverScene(true)` runs while exploring, and `coverScene(false)` runs on the list.
+- `js/explore.js` `needsNudge`: a pane opened from the route (`openPhase === 'route'`) never shows the cockpit nudge. Mission behaviour is unchanged.
+- `tests/unit/explore.test.js`: adds the route case to the nudge test.
+
+**Verification:**
+- Focused explore, discovery, revisit and Elysium unit suites (12 files): 142/142, exit 0.
+- `node --check` on `js/explore.js` and `js/main.js`: exit 0.
+- `tests/browser/revisit_explore_check.mjs` (headless Chrome, one completed fixture room, 1440 and 390 px): 6/6 pass, exit 0. The pane fills the viewport, no news line appears, and no page errors occur. Screenshot: `explore-1440.png` shows the full-viewport Twin Falls view with the hotspots and controls in place.
+- Fixture: one room `0c1b7827` and two anonymous users (this check only). No AIRLOCK sessions.
+
+**Not verified in this pass:**
+- Worlds 1, 3, 4 and 5 in the browser. They use the same container and the same `.revisit-explore` path, but only world 2 was opened in a browser.
+- Safari. The Safari run was user evidence and has not been repeated here. The owner should re-check both Firefox and Safari on the new build.
+- Mission state, treasure hotspots, discovery state, artwork and ending outcomes were not changed. The unit suites cover the hotspot data and the discovery logic.
+
+#### Lightweight release-readiness checkpoint (verdict: BLOCKED — SPECIFIC RELEASE PREREQUISITE OUTSTANDING)
+**1. Automated regression (`npm test` = `node --test`, run once, branch `feature/ending-balance`, HEAD `e896d43`).** Total 627, pass 621, fail 0, skipped 6, exit 0. The 6 skips are the opt-in guard tests that run without credentials or an approved target (none counted as passed). The first run failed with exit 1 (2 failures, 631 total). Root cause: Node's default pattern matches `*_test.mjs`, so three local-cluster harnesses (`conc_test`, `purge_test`, and the submit harness) ran as unit tests. `conc_test` and `purge_test` need the `legacy_fresh` template that `migration_test` creates, and the parallel run started them first (`template database "legacy_fresh" does not exist`). Fix: harness files renamed to `*_check.mjs` (`migration_check`, `concurrency_check`, `purge_check`, `submit_idempotency_check`); README updated to state they run outside `npm test`. No assertion was weakened and no product behaviour changed. Total fell from 631 to 627 because the four harness files are no longer counted as tests.
+
+**2. Security (release-focused, reusing accepted evidence).**
+- No credential or key files are tracked. `config.js`, `.env.test` are git-ignored. `git grep` found no JWT, `service_role` value, secret key, private key or password literal in tracked files. The only `service_role` mentions are negative assertions in tests.
+- Publicly shipped configuration is the anon key only (client-side, public by design).
+- No private answers or sensitive evidence in the repo. Browser and live evidence lives under the OS temp directory (`AIRLOCK_EVIDENCE_DIR`).
+- Preview gates (`js/ending_preview_gate.js`, `js/after_hours/preview_gate.js`) allow only local hosts.
+- Realtime publication (`sql/02_rls.sql`) is exactly `rooms, players, missions, ships_log_entries, collectibles`. Decisions and AIRLOCK tables are excluded.
+- RLS, grants and RPC permissions: no changes in this checkpoint. `sql/09` restates the approved `submit_decision` grants (revoke from public and anon, grant to authenticated). Earlier AIRLOCK privacy, RLS and live evidence is reused.
+- `package.json` and `package-lock.json` are unchanged. The browser and local-DB tools use isolated tool directories through env vars and add no production dependency.
+
+**3. Content and artwork.** `bank_check --strict`: exit 0. `bank_check --final --strict`: exit 0, 0 flags. Totals: Romantic 250, Deep 250, Funny 300, Spicy 18+ 250 (1,050). `artwork_baseline --verify`: exit 0 (44 files, 17 SVG builders). Syntax (`node --check`) on all `js/*.js`, `js/*/*.js`, changed tests, scripts and SQL-adjacent `.mjs`: pass. `git diff --check`: exit 0.
+
+**4. Git inventory.**
+- Branch `feature/ending-balance` at `e896d43`, 10 commits ahead of `main`, 0 behind.
+- `feature/elysium-treasure-overhaul` (`01efb40`) is an ancestor of HEAD, so it needs no merge.
+- 22 modified tracked files (about 1,026 insertions, 174 deletions), including `sql/05_after_hours.sql` and the AIRLOCK, explore, main and test files.
+- Untracked work to commit: `sql/08_*` (two files; the `_preview` file is read-only and should be committed as documentation only), `sql/09_submit_decision_idempotency.sql`, `js/after_hours/airlock_launch.js`, `tests/browser/`, `tests/local-db/`, `tests/sql/after_hours_acceptance.test.js`, `tests/sql/airlock_live_prereq.js`, `tests/sql/live_submit_repeat_check.mjs`, and the new unit tests under `tests/unit/after_hours_*.test.js`.
+- Not for commit: evidence and logs (all under `/tmp` and `AIRLOCK_EVIDENCE_DIR`), `node_modules`, `config.js`, `.env.test`, screenshots of private play, and the isolated PostgreSQL data directory.
+- Proposed reconciliation (no action taken): commit in logical groups on `feature/ending-balance`: (a) AIRLOCK SQL and client (`sql/05`, `sql/08`, `sql/09`, `js/after_hours`, `js/api.js`, `js/main.js`); (b) Elysium explore and revisit correction (`js/explore.js`, `js/main.js`, `tests/unit/explore.test.js`); (c) test infrastructure (`tests/local-db`, `tests/browser`, `tests/sql`, `tests/unit`); (d) docs and specs (`tasks.md`, `tasks.meta.json`, `docs/PROJECT_RECORD.md`, `design.md`, AIRLOCK docs). Then merge `feature/ending-balance` into `main` after owner approval. The Elysium branch can be deleted after merge.
+
+**5. Production migration sequence (proposed; production state unknown from the repository).**
+Dependencies from the files: `01` schema; `02` RLS, policies and publication (replay-safe: `drop policy if exists`, publication set to the five tables); `03` RPCs (`create or replace`, **not replay-safe after `09`**: it restores the pre-correction `submit_decision`); `04` `compute_ending` (`create or replace`; changes future endings only, stored `ending_code` is kept); `seed_outcomes` (`on conflict`); `05` AIRLOCK tables and RPCs (refused by its own guard once `08` is installed); `06` Elysium tables and RPCs (`if not exists`, policies dropped and recreated); `07` public snapshots (`if not exists`); `08` AIRLOCK category agreement (requires `05`; single transaction; `lock_timeout 5s`; `access exclusive` locks; drops old overloads and triggers; voids unrevealed Spicy rounds, so it changes data); `09` `submit_decision` idempotency (requires `03`).
+
+Sequence by preflight result:
+- If AIRLOCK is absent: `01`, `02`, `03`, `04`, `seed_outcomes` if not present, `05`, `08`, then `09` (`09` after `03` and any `03` replay). Elysium `06`, `07` as needed.
+- If AIRLOCK `05` present and `08` marker absent: pause traffic, back up, apply `08`, then `09`. Do not reapply `05`.
+- If `08` marker present: do not apply `05` or `08`. Apply only `09` if its check fails and `04` if the ending check fails.
+- Never replay `03` after `09`. If `03` is needed, follow it with `09`.
+- `06` and `07` are required by the current Elysium client; check whether they are applied before deploying the client.
+
+**6. Read-only preflight (run in the production SQL Editor inside `begin read only; ... rollback;`).**
+```sql
+-- Q1 schema markers
+select to_regclass('public.elysium_entitlements') is not null as elysium_06,
+       to_regclass('public.elysium_public_snapshots') is not null as elysium_07,
+       to_regclass('public.after_hours_sessions') is not null as airlock_05,
+       obj_description('public.after_hours_sessions'::regclass, 'pg_class') = 'AIRLOCK category agreement v2' as airlock_08_marker,
+       exists (select 1 from information_schema.columns where table_schema='public' and table_name='after_hours_sessions' and column_name='captain_spicy_consent') as spicy_columns;
+-- Q2 function state: submit_decision idempotency order (true = sql/09 or equivalent), and compute_ending text for review
+select p.proname, pg_get_function_identity_arguments(p.oid) as args,
+       case when p.proname = 'submit_decision' then
+         strpos(pg_get_functiondef(p.oid), 'select choice into v_stored_choice') < strpos(pg_get_functiondef(p.oid), 'room_not_active')
+       end as idempotent_first
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public' and p.proname in ('submit_decision', 'compute_ending', 'set_after_hours_consent', 'set_after_hours_level', 'open_round', 'seal_answer', 'after_hours_reveal', 'airlock_void_interrupted_spicy');
+-- Q3 Realtime publication: expect exactly these five tables
+select coalesce(array_agg(tablename order by tablename), '{}') as realtime_tables
+from pg_publication_tables where pubname = 'supabase_realtime';
+-- Q4 grants: expect compute_ending false/false; submit_decision anon false, authenticated true
+select has_function_privilege('anon', 'public.compute_ending(uuid)', 'execute') as anon_compute,
+       has_function_privilege('authenticated', 'public.compute_ending(uuid)', 'execute') as auth_compute,
+       has_function_privilege('anon', 'public.submit_decision(uuid,integer,integer)', 'execute') as anon_submit,
+       has_function_privilege('authenticated', 'public.submit_decision(uuid,integer,integer)', 'execute') as auth_submit;
+-- Q5 AIRLOCK traffic before quiescence: open sessions and open Spicy rounds
+select status, count(*) from public.after_hours_sessions group by status;
+select count(*) as open_spicy_rounds from public.after_hours_rounds r
+  join public.after_hours_sessions s on s.id = r.session_id
+ where s.status = 'active' and r.level = 4 and not r.revealed and not r.skipped;
+-- Q6 backup baseline counts (record them before any change)
+select (select count(*) from public.rooms) as rooms, (select count(*) from public.after_hours_sessions) as airlock_sessions,
+       (select count(*) from public.elysium_entitlements) as entitlements;
+```
+Only Q2 fields are compared with the repository; Q2 `compute_ending` text must be reviewed against `sql/04`.
+
+**7. Deployment prerequisites.**
+- Backup or recovery point confirmed before `08`: dashboard backup or point-in-time recovery, plus a `pg_dump` of the AIRLOCK and submit-related objects if available. Save the current definitions of `submit_decision` and `compute_ending` (`pg_get_functiondef`) outside the repository.
+- AIRLOCK quiescence (owner's accepted prerequisite): block new AIRLOCK requests at the client or the edge, wait for outstanding requests to drain (Q5 count and `pg_stat_activity`), then apply `08`. The `08` lock wait is 5 s; a failed attempt changes nothing.
+- Coordinated deployment: the new client calls the `08` RPC signatures and Spicy consent. Deploy the database and client together while AIRLOCK traffic is paused. Re-enable AIRLOCK only after the smoke checks pass.
+- Post-deployment smoke (manual, no test harness targets production under the target guard): create a room, complete a mission pair, see a revealed result; open AIRLOCK consent and confirm the Spicy confirmation step; Realtime updates for rooms and log; Q1–Q4 results match the expected values.
+
+**8. Recovery.**
+- `09` and `04`: re-run the saved function definitions (`submit_decision` pre-correction body; `compute_ending` previous body).
+- `08`: no automatic rollback. Restore from the backup, or re-create the saved definitions. The voided Spicy rounds cannot be restored from the database alone.
+- If the client was deployed with the database and fails, roll back the client first, then the database if needed, keeping AIRLOCK paused.
+
+**9. Remaining manual release checks (not automated, not claimed as passed):** physical touch devices, audible audio, real GPU rendering. Also owner decisions: `sql/09` production application (owner status: applied to the approved disposable project only), and production state for `04`–`09`.
+
+**Verdict:** BLOCKED — SPECIFIC RELEASE PREREQUISITE OUTSTANDING. Required before release preparation: the owner's Q1–Q6 preflight results for production, the owner's approval of the commit groups and merge plan, and the owner's decision on the backup and AIRLOCK quiescence window. No migration was applied, no commit, push, merge or deploy was made, and no historical fixture was cleaned up.
+
+#### Task 13.4 closure (owner accepted; task marked `[x]`)
+**Final live verification: SQL/09 `submit_decision` idempotency (approved disposable project `dqzzmdwimuwdtpfpwhcp.supabase.co`, host confirmed).** Owner applied `sql/09_submit_decision_idempotency.sql`. Command `LIVE_SUBMIT_CHECK=1 node tests/sql/live_submit_repeat_check.mjs`: S0 pass (fixture room and two anonymous players joined), S1 pass (repeat submits return `already_locked` without error for every mission, before and after reveal), S2 pass (repeat for revealed Mission 5 after completion returns `already_locked`, not `room_not_active`), S3 pass (out-of-range new mission rejected with `wrong_mission`). 4/4 pass, exit 0. Fixture: room `aec8d713` and two anonymous users. The earlier pre-correction run (exit 1, S1 and S2 failing) is preserved above as the reproduction.
+
+**Owner acceptance.** The owner accepted the final integrated browser acceptance (36/36, exit 0), the Revisit Explored Worlds correction, and SQL/09 application. Task 13.4 is complete.
+
+**Integrated acceptance results (preserved):** the Revisit Explored Worlds layout and news-message correction (142/142 focused unit tests, 6/6 Chrome checks, owner visual acceptance); SQL/09 isolated verification (16/16, exit 0) and live verification (4/4, exit 0); integrated treasure run (36/36, exit 0; incoming request banner, accept and server state, refresh, back and forward, detail routes, navigation to the cockpit, Elysium revisit, journal and Captain's Quarters, room-switching isolation, non-member refusal, ending state unchanged, responsive overflow and 44 px checks at 320, 390, 768 and 1440 px).
+
+**Accepted limitations (owner accepted; not recorded as passed):**
+- Voucher preview at every responsive width.
+- Redemption dialogs at every responsive width.
+- Stale-controller stress testing.
+- Integrated network reconnect.
+- Firefox and Safari automation. Firefox and Safari evidence is owner manual verification only.
+- Worlds other than the one checked in the automated exploration run. Owner visual review covers the corrected build.
+
+**Remaining manual release checks:** physical touch devices, audible audio, and real GPU rendering.
+
+**Changed files in this closure:** `.kiro/specs/two-strangers-one-spaceship/tasks.md` (13.4 `[x]`), `docs/PROJECT_RECORD.md`. Working-tree additions from earlier in this checkpoint: `sql/09_submit_decision_idempotency.sql`, `tests/local-db/submit_idempotency_test.mjs`, `tests/browser/ending_acceptance.mjs`, `tests/browser/revisit_explore_check.mjs`, `tests/browser/integrated_acceptance.mjs`, `tests/sql/live_submit_repeat_check.mjs`, plus the exploration correction in `js/main.js`, `js/explore.js` and `tests/unit/explore.test.js`.
+
+**Task status:** 12.2, 12.5, 13.4 and 14 are `[x]`.
+
+#### Task 13.4 closure checkpoint: exploration acceptance and integrated treasure run (historical record)
+**Owner acceptance: revisit Explored Worlds rendering defect (accepted).** The owner inspected the corrected build manually and accepted it. Evidence preserved from the correction:
+- Shared layout root cause identified: the revisit explore pane rendered inside a plain glass section without a defined height, so `.explore` collapsed to a strip, and the live scene showed behind it.
+- The existing full-viewport explore class (`.revisit-explore`, `css/discovery.css`) is applied to the revisit explore pane.
+- The underlying spaceship scene is covered while exploring (`coverScene`) and restored on the worlds list.
+- The incorrect cockpit news message is removed for route-opened panes (`needsNudge`).
+- 142/142 focused unit tests passed (12 files, exit 0).
+- 6/6 headless Chrome checks passed (`tests/browser/revisit_explore_check.mjs`, exit 0). Those checks covered one completed room at 1440 and 390 px, the Twin Falls view, and the absence of the news line. No other viewport and no other world was checked in a browser.
+- Owner visual acceptance received. Worlds other than the one checked, and Safari, are covered only by the owner's manual review, not by any recorded automated run.
+
+**SQL/09 status (`submit_decision` idempotency): pending owner confirmation.** The owner has not confirmed that `sql/09_submit_decision_idempotency.sql` was applied to `dqzzmdwimuwdtpfpwhcp.supabase.co`. The live check was not run, because running it before confirmation could not show whether the correction is in place. Post-application command when confirmed: `LIVE_SUBMIT_CHECK=1 node tests/sql/live_submit_repeat_check.mjs`, expecting S0–S3 pass and exit 0. The local isolated verification (16/16, exit 0) stands.
+
+**Integrated treasure run (`tests/browser/integrated_acceptance.mjs`, headless Chrome): 36/36 pass, exit 0 on the final run.** Setup through RPCs: a completed room, one discovery (`whispering_seed`), and one request from the captain. The browser checks are assertions on visible text, routes and server state, not on internal sequencing.
+- Incoming requests: the banner shows on the cockpit for the partner (N1). Opening it reaches the incoming treasure in the chest (N2). The accept action is offered (N3). The server records the captain entitlement as accepted (N4). After refresh the request is no longer incoming (N5). Back and forward keep the chest route (N6). No page errors (N7).
+- Captain status and navigation: the accepted status shows on the card (C1). Detail renders with its return control (C2). Detail survives refresh (C3). Back returns to the list (C4). Forward returns to detail (C5). The cockpit, Elysium revisit, journal and Captain's Quarters routes each load without error (X-checks).
+- Cross-feature isolation: ending code and room status are unchanged by treasure actions and navigation (I1).
+- Room switching: room B shows no room A card or banner (R1, R2). A non-member is refused room A content (R3).
+- Responsive at 320, 390, 768 and 1440 px: no horizontal overflow on the chest list or detail (P-checks). Chest controls are at least 44 px (numeric check). No page errors. Screenshots: `chest-320.png` read and checked. It shows the Ship's Log chest with the filter pills wrapping and no clipped text.
+- Defect in the first run, fixed in the test: N1 sampled the banner before the async incoming list loaded (a test-timing defect, not an app defect). The script now waits for the banner. The first run was 35/36 with that single failure; the final run is 36/36.
+
+**Not covered by this run (not repeated, or not in the required scope):**
+- Redemption request-to-fulfilment lifecycle and its status changes beyond accept: accepted in 13.3 (live checks A–J).
+- Voucher preview and redemption dialog layouts at four widths: not checked in this run. The earlier 13.2 voucher exports remain the reference.
+- Stale-controller stress and network reconnect: not exercised by this run. Only refresh and history navigation were tested.
+- AIRLOCK isolation: the ending-state check covers treasure and navigation effects. The full AIRLOCK suite is not repeated.
+
+**Fixtures created in this checkpoint (approved project, disposable):** two runs, each creating a completed room (A), an outsider's room (B), and three anonymous users. Four rooms and six anonymous users in total. The first run aborted after creating its fixtures. No AIRLOCK sessions were created. No bulk cleanup was done.
+
+**Changed files in this checkpoint:**
+- New: `tests/browser/integrated_acceptance.mjs`.
+- Earlier correction (already recorded): `js/main.js`, `js/explore.js`, `tests/unit/explore.test.js`, `tests/browser/revisit_explore_check.mjs`.
+- `docs/PROJECT_RECORD.md`: this checkpoint.
+- No product code, artwork, question content, rewards, mission content, ending balance, cinematics or database objects were changed in this checkpoint.
+
+**Checks run in this checkpoint:** integrated browser run, final: 36/36, exit 0. `node --check` on the new script: exit 0. Bank strict: exit 0 (earlier in this checkpoint). Artwork verify: exit 0 (earlier). `git diff --check`: exit 0 (earlier).
+
+**Cross-browser:** no new Firefox or Safari automation was installed. Firefox and Safari evidence is the owner's manual verification (exploration and Treasure Chest). Physical touch devices, audible audio and real GPU rendering remain manual release checks. Safari and Firefox were not automated in this checkpoint.
+
+**Task 13.4 closure recommendation:** BLOCKED — SPECIFIC REQUIRED VERIFICATION OUTSTANDING. The blocker is the owner's confirmation of `sql/09` application and, after that, the post-application live `submit_decision` check (expected S0–S3 pass, exit 0). The remaining items above are optional limitations unless the owner wants them tested before release.
 
 ## Task 12.2 content revision, stage 1 of 4: authored question bank (architecture only; task 12.2 stays OPEN)
 

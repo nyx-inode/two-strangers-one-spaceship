@@ -20,12 +20,12 @@ Snapshot of what exists. Evidence and history: [docs/PROJECT_RECORD.md](../../..
 - `join_room` rechecks the invite hash after locking the room, so a token invalidated by a concurrent `regenerate_invite` cannot claim the seat (`sql/03_rpc.sql`, `join_room`).
 - A repeat `submit_decision` returns the stored choice with `already_locked` even after the room is `completed`; new writes still need an `active` room (`sql/03_rpc.sql`, `submit_decision`).
 - The "Budget position" table in the Credit Plan section is the SD-01 baseline and is historical. Current credit position and the SD-06/SD-07 cap question are in the project record.
-- `js/content/endings.js` mirrors `compute_ending`, but no test compares the SQL function with the JS one. Property 2 compares only the JS outcome table with `sql/seed_outcomes.sql`.
+- `js/content/endings.js` mirrors `sql/04_compute_ending.sql` for the approved ending balance (commit 5caa47b). `tests/unit/treasure_collection.test.js` checks the JS table and pins the approved file bytes. `tests/sql/ending_parity.test.js` is the live JS/SQL parity test against the throwaway project (not run in this step). Property 2 compares only the JS outcome table with `sql/seed_outcomes.sql`.
 
 ### Documentation gaps
 - No Layer B test plan (`tests/db/` cases are listed only in tasks.md 5.1).
 - No acceptance criteria for collectible illustrations beyond tasks.md 8.2.3.
-- No SQL-versus-JS test plan for `compute_ending`.
+- `compute_ending` SQL-versus-JS parity is covered by `tests/sql/ending_parity.test.js`, the live parity test. It is not run in this checkpoint.
 - No written spec for the visual redesign phases other than steering and tasks.md.
 
 ## Overview
