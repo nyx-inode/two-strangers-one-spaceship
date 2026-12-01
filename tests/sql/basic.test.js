@@ -165,7 +165,7 @@ test('target guard accepts only local hosts and the approved hosted project', ()
     'http://[::1]:54321',
   ];
   const rejected = [
-    'https://vfoqlvkxtevjcgjszpes.supabase.co',
+    'https://fictitious-example-project.supabase.co',
     'https://other-project.supabase.co',
     'https://supabase.co',
     'http://dqzzmdwimuwdtpfpwhcp.supabase.co',
