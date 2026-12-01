@@ -28,6 +28,7 @@ import {
   readPublicSnapshot,
 } from './api.js';
 import { createAirlockController } from './after_hours/airlock_controller.js';
+import { openCurrentAirlock } from './after_hours/airlock_launch.js';
 import { buildAirlockScreen, focusStageHeading } from './after_hours/airlock_ui.js';
 import {
   bindQuartersPause, buildQuartersEntry, buildQuartersGate, buildQuartersHub,
@@ -1047,21 +1048,29 @@ async function playAirlock(route, generation) {
   if (generation !== routeGeneration) return;
   mount(app, loadingScreen());
   try {
-    currentSession = currentSession || await startSession();
     const roomHash = `#/room/${encodeURIComponent(route.param)}`;
     let lastStage = null;
-    const controller = createAirlockController({
-      roomId: route.param,
-      userId: currentSession.user.id,
-      api: airlockApi,
-      reducedMotion: () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches),
-      onChange: (view) => {
-        if (generation !== routeGeneration) return;
-        mount(app, buildAirlockScreen(view, controller, { onBack: () => { window.location.hash = roomHash; } }));
-        const stage = `${view.phase}:${view.round?.number ?? 0}`;
-        if (stage !== lastStage) { lastStage = stage; focusStageHeading(document, app); }
+    // A route change while the session is created leaves no controller behind (see airlock_launch.js).
+    const controller = await openCurrentAirlock({
+      isCurrent: () => generation === routeGeneration,
+      ensureSession: async () => {
+        currentSession = currentSession || await startSession();
+        return currentSession;
       },
+      createController: (session) => createAirlockController({
+        roomId: route.param,
+        userId: session.user.id,
+        api: airlockApi,
+        reducedMotion: () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches),
+        onChange: (view) => {
+          if (generation !== routeGeneration) return;
+          mount(app, buildAirlockScreen(view, controller, { onBack: () => { window.location.hash = roomHash; } }));
+          const stage = `${view.phase}:${view.round?.number ?? 0}`;
+          if (stage !== lastStage) { lastStage = stage; focusStageHeading(document, app); }
+        },
+      }),
     });
+    if (!controller) return;
     activeAirlock = controller;
     await controller.start();
   } catch (error) {

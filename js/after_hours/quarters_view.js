@@ -4,7 +4,7 @@
 export const QUARTERS_TITLE = "Captain's Quarters \u2014 After Hours";
 export const QUARTERS_LINE = 'The crew is offline. The lights are low. One channel is still open.';
 export const ADULT_NOTICE = 'This area is for adults only (18 or older). The questions are suggestive and playful, never graphic. Both of you must opt in, and either of you can lower the heat or end it at any time.';
-export const AIRLOCK_BLURB = 'Seal an answer, guess your partner\u2019s, then depressurise together. Every match raises the pressure.';
+export const AIRLOCK_BLURB = 'Seal your own answer. When you both have sealed, the two answers appear together, then the ship depressurises.';
 
 /** One line per level, shown next to the level name. Index 0 is level 1. */
 export const LEVEL_BLURBS = [
@@ -63,8 +63,6 @@ export function phaseHeading(view) {
 }
 
 const REVEAL_LINE = {
-  match: 'A match. The pressure rises.',
-  miss: 'A miss.',
   open: 'The black box opens.',
   sealed: 'The black box stays sealed.',
   pending: 'Opening the black box.',

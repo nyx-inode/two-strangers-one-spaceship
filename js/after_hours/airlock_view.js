@@ -41,7 +41,8 @@ export const initialLocal = () => ({
   ended: false, // this client ended the session
   adult: false, // consent form draft (the server decides)
   pickLevel: 1,
-  spicyAdultConfirmed: false, // local flag for the Spicy 18+ inline confirmation step
+  spicyAdultConfirmed: false, // local flag for the Spicy 18+ inline confirmation step (consent form)
+  spicyPending: false, // in-session: the player asked to switch to Spicy 18+ and must press the confirm control
   expanded: {}, // roundId -> true when the scenario description is expanded (local only, never synced)
   followUps: false, // per-session preference, in memory only
   draft: emptyDraft(),
@@ -61,6 +62,9 @@ export const patchLocal = (local, patch) => ({ ...local, ...patch });
 export const setAdult = (local, adult) => ({ ...local, adult: Boolean(adult), error: null });
 export const setPickLevel = (local, level) => (validChoice(level - 1, 4) ? { ...local, pickLevel: level, spicyAdultConfirmed: false } : local);
 export const setSpicyAdultConfirmed = (local, value) => ({ ...local, spicyAdultConfirmed: Boolean(value) });
+/** Opens the explicit Spicy 18+ confirmation. Only local state changes; the server is not called until confirmSpicy. */
+export const requestSpicy = (local) => ({ ...local, spicyPending: true, error: null });
+export const cancelSpicy = (local) => ({ ...local, spicyPending: false });
 export const toggleExpanded = (local, roundId) => ({ ...local, expanded: { ...local.expanded, [roundId]: !local.expanded[roundId] } });
 export const setFollowUps = (local, value) => ({ ...local, followUps: Boolean(value) });
 export const setBusy = (local, busy) => ({ ...local, busy, error: busy ? null : local.error });
@@ -103,6 +107,7 @@ export function clearPrivate(local) {
     beatDone: {},
     confirmEnd: false,
     spicyAdultConfirmed: false,
+    spicyPending: false,
   };
 }
 
@@ -218,22 +223,39 @@ export function pickSession(server, local) {
   return open || null;
 }
 
-function levelsView(session, role) {
+/**
+ * The category both players have picked, or null while the picks differ or one is missing. This is the only level the
+ * client uses to choose a round. The stored effective_level column is never read by the client.
+ */
+export function agreedLevel(session) {
+  const captain = session?.captain_level;
+  const copilot = session?.copilot_level;
+  return Number.isInteger(captain) && captain === copilot ? captain : null;
+}
+
+function levelsView(session, role, local) {
   const mine = role === 'captain' ? session.captain_level : session.copilot_level;
   const partner = role === 'captain' ? session.copilot_level : session.captain_level;
-  const effective = Number.isInteger(session.effective_level) ? session.effective_level : null;
+  const myPick = Number.isInteger(mine) ? mine : null;
+  const partnerPick = Number.isInteger(partner) ? partner : null;
+  const shared = agreedLevel(session);
+  // Spicy 18+ is playable only when both players hold level 4 with their own confirmation (the server's rule, mirrored).
+  const spicyReady = shared !== 4 || (session.captain_spicy_consent === true && session.copilot_spicy_consent === true);
   return {
-    my: Number.isInteger(mine) ? mine : null,
-    effective,
-    effectiveName: effective ? CATEGORY_NAMES[effective - 1] : null,
-    canLower: Number.isInteger(mine) && mine > 1,
-    canRaise: Number.isInteger(mine) && mine < 4,
-    // Raising only lifts the shared level while this player is below the partner; the server takes the least of both.
-    raiseLiftsShared: Number.isInteger(mine) && (!Number.isInteger(partner) || mine < partner),
-    // The server still stores the least of both numbers, but the categories are not an intensity scale, so a difference is
-    // a disagreement to resolve, not a silent downgrade. The next transmission waits until both pick the same category.
-    partner: Number.isInteger(partner) ? partner : null,
-    mismatch: Number.isInteger(mine) && Number.isInteger(partner) && mine !== partner,
+    my: myPick,
+    partner: partnerPick,
+    shared,
+    sharedName: shared ? CATEGORY_NAMES[shared - 1] : null,
+    canLower: myPick !== null && myPick > 1,
+    canRaise: myPick !== null && myPick < 4,
+    // A difference is a disagreement to resolve. The next round waits until both pick the same category.
+    mismatch: myPick !== null && partnerPick !== null && myPick !== partnerPick,
+    spicy: {
+      pending: Boolean(local.spicyPending),
+      confirmed: (role === 'captain' ? session.captain_spicy_consent : session.copilot_spicy_consent) === true,
+      partnerConfirmed: (role === 'captain' ? session.copilot_spicy_consent : session.captain_spicy_consent) === true,
+      ready: spicyReady,
+    },
   };
 }
 
@@ -279,7 +301,7 @@ export function buildAirlockView(server, local, { userId = null, prompts = {}, n
   const withSession = {
     ...view,
     session: { id: session.id, status: session.status, pressure: session.pressure, roundNumber: session.round_number },
-    levels: levelsView(session, role),
+    levels: levelsView(session, role, local),
     consent: {
       adult: local.adult, level: local.pickLevel, myConfirmed, partnerConfirmed,
       spicySelected,
@@ -298,13 +320,18 @@ export function buildAirlockView(server, local, { userId = null, prompts = {}, n
     length: length(local.override.text),
     messages: local.override.mode === 'compose' && local.override.text.trim().length > 0 ? checkOverride(local.override.text).messages : [],
   };
-  const agreed = !withSession.levels.mismatch;
+  // New rounds are paused while the picks differ, or while Spicy 18+ lacks both confirmations. Answering, sealing,
+  // revealing and skipping an open round are never paused.
+  const shared = withSession.levels.shared;
+  let pausedReason = null;
+  if (shared === null) pausedReason = 'mismatch';
+  else if (!withSession.levels.spicy.ready) pausedReason = 'spicy';
   // Honest exhaustion: every question of the shared category was already used in this room, so nothing more can be opened.
-  const effectiveLevel = withSession.levels.effective;
-  const exhausted = agreed && Number.isInteger(effectiveLevel) && categoryExhausted(effectiveLevel, server.fingerprints || []);
+  const exhausted = pausedReason === null && categoryExhausted(shared, server.fingerprints || []);
+  const canStartNew = pausedReason === null && !exhausted;
   const active = {
-    ...withSession, override, exhausted: exhausted ? EXHAUSTED_TEXT : null,
-    canOpenNext: betweenRounds && idle && agreed && !exhausted, canOverride: betweenRounds && idle && agreed,
+    ...withSession, override, exhausted: exhausted ? EXHAUSTED_TEXT : null, pausedReason,
+    canOpenNext: betweenRounds && idle && canStartNew, canOverride: betweenRounds && idle && pausedReason === null,
   };
 
   if (!round) return { ...active, phase: 'transmission' };
@@ -324,6 +351,7 @@ export function buildAirlockView(server, local, { userId = null, prompts = {}, n
   const roundView = {
     id: round.id,
     number: round.round_number,
+    level: Number.isInteger(round.level) ? round.level : null,
     kind: round.kind,
     skipped: Boolean(round.skipped),
     sealed,
@@ -343,12 +371,18 @@ export function buildAirlockView(server, local, { userId = null, prompts = {}, n
   const draft = draftOf(local, round.id);
   const payload = prompt ? sealPayload(prompt, draft) : { ok: false, reason: 'no_prompt' };
   const remaining = prompt?.kind === 'hold_breath' ? holdBreathRemaining(local.holdDeadlines[round.id], now) : null;
+  // A Spicy round takes a seal only while both players hold their own Spicy confirmation (the sql/08 rule, mirrored here).
+  // This keeps the Seal control off for a legacy or withdrawn round; the server enforces the same rule.
+  const spicyWaiting = round.level === 4
+    && !(session.captain_spicy_consent === true && session.copilot_spicy_consent === true);
   return {
     ...withRound,
     phase: 'sealing',
     draft,
-    canSeal: payload.ok && idle,
-    canSwap: idle && Boolean(prompt) && prompt.kind !== 'override' && round.kind !== 'override' && !exhausted,
+    spicyWaiting,
+    canSeal: payload.ok && idle && !spicyWaiting,
+    // Swap skips this round and opens a new one, so it is paused like any new round.
+    canSwap: idle && Boolean(prompt) && prompt.kind !== 'override' && round.kind !== 'override' && canStartNew,
     sealHint: payload.ok ? null : payload.reason,
     holdBreath: remaining === null ? null : { total: prompt.timerSeconds, remaining },
     answerMax: ANSWER_MAX,

@@ -6,7 +6,7 @@
 // by regenerating until the fingerprint matches the stored one.
 import { generate } from './generator.js';
 import { hashString } from './prng.js';
-import { roleOf } from './airlock_view.js';
+import { agreedLevel, roleOf } from './airlock_view.js';
 
 export const MAX_ATTEMPTS = 8; // sub-seeds tried after duplicate_prompt (and while resolving)
 const PRESSURE_LOOKBACK = 3; // pressure may have risen since the round was opened
@@ -61,13 +61,18 @@ export function buildPreviousReveal({ round, prompt, answers, players, consentTo
   };
 }
 
-/** Prompt for the round that is about to open. `attempt` > 0 uses the next sub-seed after duplicate_prompt. */
+/**
+ * Prompt for the round that is about to open. `attempt` > 0 uses the next sub-seed after duplicate_prompt.
+ * Returns null while the two players have not picked the same category: no round is chosen or opened then.
+ */
 export function planNext({ session, fingerprints, previousReveal = null, attempt = 0 }) {
+  const level = agreedLevel(session);
+  if (level === null) return null;
   const next = session.round_number + 1;
   return generate(
     seedOf(session),
     next,
-    session.effective_level,
+    level,
     session.pressure,
     (fingerprints || []).filter((item) => typeof item === 'string'),
     previousReveal,
@@ -83,7 +88,8 @@ export function resolveRoundPrompt({ session, round, fingerprints, previousRevea
   if (round.kind === 'override') return round.override_text ? overridePrompt(round) : null;
   const follow = typeof round.fingerprint === 'string' && round.fingerprint.startsWith('fu:');
   if (follow && !previousReveal) return null;
-  const level = round.level ?? session.effective_level;
+  // The round row keeps the category it was opened with. Fall back to the shared pick only, never to effective_level.
+  const level = Number.isInteger(round.level) ? round.level : agreedLevel(session);
   if (!Number.isInteger(level)) return null;
   const history = historyBefore(fingerprints, round.fingerprint);
   const seed = seedOf(session);

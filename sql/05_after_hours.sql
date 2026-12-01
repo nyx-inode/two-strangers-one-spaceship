@@ -1,7 +1,11 @@
 -- TWO STRANGERS, ONE SPACESHIP: After Hours AIRLOCK (SD-12, task 12.1)
--- Run after 01_schema.sql, 02_rls.sql, 03_rpc.sql, 04_compute_ending.sql and seed_outcomes.sql,
--- as the database owner. It only ADDS objects and replaces AIRLOCK functions in place. It does not
--- change existing tables, RPCs, compute_ending, grants on existing tables or the Realtime publication.
+-- APPLY ONCE, before sql/08_after_hours_category_agreement.sql. Run after 01_schema.sql, 02_rls.sql, 03_rpc.sql,
+-- 04_compute_ending.sql and seed_outcomes.sql, as the database owner. It only ADDS objects and replaces AIRLOCK functions
+-- in place. It does not change existing tables, RPCs, compute_ending, grants on existing tables or the Realtime publication.
+-- REPLAY GUARD: the first statement below refuses to run once sql/08 is installed (Spicy columns or the v2 marker exist).
+-- It raises before any change, so a refused replay leaves the database exactly as it was. The whole file is one transaction.
+-- Functions defined here (set_after_hours_consent with three arguments, set_after_hours_level with two, open_round and
+-- seal_answer without the Spicy gate) are obsolete after sql/08. Never restore them on a migrated database.
 --
 -- AIRLOCK 2.0 compatibility: prediction columns and the optional prediction RPC parameters are
 -- retained as a non-destructive legacy read/call surface, but new seals do not write or evaluate
@@ -59,6 +63,21 @@
 --   duplicate_prompt, session_ended. seal_answer returns already_locked = true on a repeat.
 --
 -- Text caps: at most 500 characters per answer, 280 per legacy prediction/override, and 1 KB per field.
+
+begin;
+
+-- Replay guard. Runs before any DDL in this file.
+do $$
+begin
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'after_hours_sessions'
+                and column_name in ('captain_spicy_consent', 'copilot_spicy_consent'))
+     or coalesce(obj_description((to_regclass('public.after_hours_sessions'))::oid, 'pg_class')
+                   = 'AIRLOCK category agreement v2', false)
+  then
+    raise exception 'sql/05 must not be re-applied after sql/08 (AIRLOCK v2 is installed). Nothing was changed.';
+  end if;
+end $$;
 
 create table if not exists public.after_hours_sessions (
   id uuid primary key default gen_random_uuid(),
@@ -601,3 +620,5 @@ $$;
 alter function public.end_after_hours(uuid) owner to postgres;
 revoke all on function public.end_after_hours(uuid) from public, anon;
 grant execute on function public.end_after_hours(uuid) to authenticated;
+
+commit;

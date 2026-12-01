@@ -19,7 +19,8 @@ export const ERROR_MESSAGES = {
   already_locked: 'Decision already locked.',
   // After Hours (SD-12)
   room_not_completed: 'The Quarters stay locked until the voyage is finished. Complete the mission first.',
-  no_consent: 'Both of you have to say yes first. No yes, no airlock.',
+  no_consent: 'Both of you need to say yes, and Spicy 18+ needs its own separate confirmation.',
+  category_mismatch: 'You two picked different categories. Choose the same one to keep going.',
   bad_level: 'That is not a heat setting this ship has.',
   bad_input: 'The ship could not read that. Check the text and try again.',
   wrong_round: 'The ship has moved on to another round. Refreshing the view.',
@@ -217,10 +218,20 @@ export async function subscribeRoom(roomId, onEvent, onStatus) {
 // Writes go through SECURITY DEFINER RPCs only. Reads are RLS-filtered: an own answer is readable by its author, the partner's
 // only after reveal (and never for a black_box round). Answers are never logged or stored by this module.
 export const startAfterHours = (roomId) => rpc('start_after_hours', { p_room_id: roomId });
-export const setConsent = (sessionId, confirmAdult, level) =>
-  rpc('set_after_hours_consent', { p_session: sessionId, p_confirm_adult: confirmAdult, p_level: level });
-export const setLevel = (sessionId, level) =>
-  rpc('set_after_hours_level', { p_session: sessionId, p_level: level });
+// Two separate confirmations (sql/08). confirmAdult is the general 18+ confirmation. confirmSpicy is the separate Spicy 18+
+// confirmation, required (true) when the category is 4. Neither is ever defaulted to true. A general confirmation never
+// stands in for the Spicy one, and the server refuses level 4 without confirmSpicy = true.
+export const setConsent = (sessionId, confirmAdult, level, confirmSpicy = null) =>
+  rpc('set_after_hours_consent', {
+    p_session: sessionId,
+    p_confirm_adult: confirmAdult ?? null,
+    p_level: level,
+    p_confirm_spicy: confirmSpicy ?? null,
+  });
+// Changes only this player's own category. Leaving Spicy 18+ (4 to 1..3) passes no confirmation: none is needed. Moving
+// to 4 needs confirmSpicy = true, sent only from the explicit Spicy step.
+export const setLevel = (sessionId, level, confirmSpicy = null) =>
+  rpc('set_after_hours_level', { p_session: sessionId, p_level: level, p_confirm_spicy: confirmSpicy ?? null });
 export const openRound = (sessionId, expectedRound, fingerprint, kind, overrideText = null) =>
   rpc('open_round', {
     p_session: sessionId,

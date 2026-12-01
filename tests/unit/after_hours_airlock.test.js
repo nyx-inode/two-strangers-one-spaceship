@@ -75,7 +75,7 @@ async function playRound(g, capPick, copPick) {
   await g.cap.controller.refresh();
 }
 
-test('consent: each role sees its own step, effective level is the least of both picks', async () => {
+test('consent: each role sees its own pick; a mismatch keeps the session in consent until either player resolves it', async () => {
   const g = game();
   await g.cap.controller.refresh();
   assert.equal(phase(g.cap), 'start');
@@ -91,11 +91,32 @@ test('consent: each role sees its own step, effective level is the least of both
   g.cop.controller.setAdult(true); g.cop.controller.setPickLevel(2);
   await g.cop.controller.submitConsent();
   await g.cap.controller.refresh();
-  for (const p of [g.cap, g.cop]) {
-    const view = p.controller.getView();
-    assert.equal(view.phase, 'transmission');
-    assert.equal(view.levels.effective, 2);
-  }
+  await g.cop.controller.refresh();
+  // Each player keeps their own pick. A mismatch is stored, and it does not activate the session.
+  const session = g.fake.db.sessions[0];
+  assert.equal(session.captain_level, 3);
+  assert.equal(session.copilot_level, 2);
+  assert.equal(session.captain_consent && session.copilot_consent, true, 'both general consents stand');
+  assert.equal(session.status, 'consent', 'a mismatch does not activate the session');
+  assert.equal(g.cap.controller.getView().levels.my, 3);
+  assert.equal(g.cap.controller.getView().levels.partner, 2);
+  assert.equal(g.cop.controller.getView().levels.my, 2);
+  assert.equal(g.cop.controller.getView().levels.partner, 3);
+  assert.equal(g.cap.controller.getView().levels.shared, null);
+  assert.equal(g.cap.controller.getView().levels.mismatch, true);
+  assert.equal(phase(g.cap), 'consent_waiting');
+  assert.equal(phase(g.cop), 'consent_waiting');
+  // A second consent call cannot change a standing pick. Only set_after_hours_level can.
+  await assert.rejects(g.fake.apiFor(g.fake.users.copilot).setConsent(session.id, true, 1), (e) => e.code === 'bad_input');
+  assert.equal(session.copilot_level, 2, 'the rejected call changed nothing');
+  const consentsBefore = g.fake.calls.filter((c) => c.name === 'consent').length;
+  // Either player resolves it: the copilot raises to 3. No new consent is asked for, and the session activates.
+  await g.cop.controller.changeLevel(1);
+  await g.cap.controller.refresh();
+  assert.equal(session.status, 'active');
+  for (const p of [g.cap, g.cop]) assert.equal(phase(p), 'transmission');
+  assert.equal(g.cap.controller.getView().levels.shared, 3);
+  assert.equal(g.fake.calls.filter((c) => c.name === 'consent').length, consentsBefore, 'resolving sent no new consent');
 });
 
 test('the Quarters stay locked unless the room is completed', async () => {
@@ -313,24 +334,174 @@ test('depressurise beat: shown for a round seen unrevealed, shorter with reduced
   quick.dispose();
 });
 
-test('lowering is immediate; raising needs both players', async () => {
+test('a mismatch in an active session blocks new rounds; either player resolves it without re-consent', async () => {
   const g = game();
-  await consentBoth(g, 3, 3);
-  assert.equal(g.cap.controller.getView().levels.effective, 3);
-  await g.cop.controller.changeLevel(-1);
+  await consentBoth(g, 2, 2);
+  const session = g.fake.db.sessions[0];
+  assert.equal(session.status, 'active');
+  const consentsBefore = g.fake.calls.filter((c) => c.name === 'consent').length;
+  await g.cop.controller.changeLevel(-1); // copilot 2 -> 1: the picks differ now
   await g.cap.controller.refresh();
-  assert.equal(g.cap.controller.getView().levels.effective, 2, 'lowered at once, seen by the partner');
-  await g.cap.controller.changeLevel(-1); // either player can lower (3 -> 2 changes nothing yet)
+  let view = g.cap.controller.getView();
+  assert.equal(session.status, 'active', 'an ordinary mismatch keeps the session active');
+  assert.equal(session.captain_consent && session.copilot_consent, true, 'general consent is kept');
+  assert.equal(view.levels.mismatch, true);
+  assert.equal(view.pausedReason, 'mismatch');
+  assert.equal(view.canOpenNext, false);
+  assert.equal(await g.cap.controller.openNext(), false, 'no new round while the picks differ');
+  assert.equal(g.fake.db.rounds.length, 0);
+  // The captain resolves it by stepping down to 1. No new consent is asked for.
   await g.cap.controller.changeLevel(-1);
-  assert.equal(g.cap.controller.getView().levels.effective, 1);
-  await g.cop.controller.changeLevel(1);
   await g.cop.controller.refresh();
-  assert.equal(g.cop.controller.getView().levels.effective, 1, 'one raise alone changes nothing');
-  assert.equal(g.cop.controller.getView().levels.raiseLiftsShared, false);
-  assert.equal(g.cap.controller.getView().levels.raiseLiftsShared, true);
+  view = g.cop.controller.getView();
+  assert.equal(view.levels.mismatch, false);
+  assert.equal(view.canOpenNext, true);
+  // The copilot moves away again, and the captain's raise resolves it this time.
+  await g.cop.controller.changeLevel(1);
   await g.cap.controller.changeLevel(1);
+  await g.cop.controller.refresh();
+  assert.equal(g.cop.controller.getView().levels.mismatch, false);
+  assert.equal(await g.cop.controller.openNext(), true);
+  assert.equal(g.fake.db.rounds.length, 1);
+  assert.equal(g.fake.db.rounds[0].level, 2, 'the round uses the agreed category');
+  assert.equal(g.fake.calls.filter((c) => c.name === 'consent').length, consentsBefore, 'no re-consent after any resolution');
+});
+
+test('Spicy 18+ needs an explicit confirmation; cancelling sends nothing and leaves the server state unchanged', async () => {
+  const g = game();
+  await consentBoth(g, 2, 2);
+  const cap = g.cap.controller;
+  const session = g.fake.db.sessions[0];
+  const pick = () => ({
+    captain_level: session.captain_level,
+    captain_spicy_consent: session.captain_spicy_consent,
+    captain_consent: session.captain_consent,
+    status: session.status,
+  });
+  await cap.changeLevel(1); // 2 -> 3 is an ordinary change and needs no confirmation
+  assert.equal(session.captain_level, 3);
+  const snapshot = pick();
+  const calls = g.fake.calls.length;
+  await cap.changeLevel(1); // 3 -> 4 opens the Spicy step and sends nothing
+  assert.equal(cap.getView().levels.spicy.pending, true);
+  assert.equal(g.fake.calls.length, calls, 'raising to Spicy sends nothing before the confirmation');
+  cap.cancelSpicy();
+  assert.equal(cap.getView().levels.spicy.pending, false);
+  assert.equal(g.fake.calls.length, calls, 'cancelling sends nothing');
+  assert.deepEqual(pick(), snapshot, 'cancelling leaves the server state unchanged');
+  assert.equal(cap.getView().levels.my, 3);
+  // The copilot cannot reach Spicy without the explicit confirmation either.
+  const copilotApi = g.fake.apiFor(g.fake.users.copilot);
+  await assert.rejects(copilotApi.setLevel(session.id, 4, null), (e) => e.code === 'no_consent');
+  await assert.rejects(copilotApi.setLevel(session.id, 4, false), (e) => e.code === 'no_consent');
+  assert.equal(session.copilot_level, 2);
+  // With the explicit confirmation, only the captain's Spicy flag is set. The mismatch 4 against 2 keeps the session active.
+  await cap.changeLevel(1);
+  await cap.confirmSpicy();
+  assert.equal(session.captain_level, 4);
+  assert.equal(session.captain_spicy_consent, true);
+  assert.equal(session.copilot_spicy_consent, false);
+  assert.equal(session.status, 'active');
+});
+
+test('leaving Spicy 18+ clears both Spicy confirmations (fresh mutual reconfirmation); general consent and status stay', async () => {
+  const g = game();
+  await consentBoth(g, 4, 4);
+  const session = g.fake.db.sessions[0];
+  assert.equal(session.status, 'active');
+  assert.equal(session.captain_spicy_consent && session.copilot_spicy_consent, true);
+  await g.cop.controller.changeLevel(-1); // copilot 4 -> 3 is a withdrawal and needs no confirmation
+  assert.equal(session.copilot_level, 3);
+  assert.equal(session.copilot_spicy_consent, false);
+  assert.equal(session.captain_spicy_consent, false, 'the partner confirmation is cleared as well');
+  assert.equal(session.copilot_consent, true, 'general consent is kept');
+  assert.equal(session.captain_consent, true, 'general consent is kept');
+  assert.equal(session.captain_level, 4, 'partner pick untouched');
+  assert.equal(session.status, 'active', 'the status is kept');
+  // The copilot returns to Spicy with a fresh explicit confirmation. One confirmation is not enough to open a round.
+  await g.cop.controller.changeLevel(1);
+  assert.equal(g.cop.controller.getView().levels.spicy.pending, true);
+  await g.cop.controller.confirmSpicy();
+  assert.equal(session.copilot_spicy_consent, true);
+  assert.equal(session.captain_spicy_consent, false, 'the captain has not reconfirmed');
   await g.cap.controller.refresh();
-  assert.equal(g.cap.controller.getView().levels.effective, 2, 'raised once both raised');
+  assert.equal(await g.cap.controller.openNext(), false, 'no Spicy round opens with one confirmation');
+  // The captain reconfirms explicitly. Now both confirmations stand.
+  g.cap.controller.requestSpicy();
+  await g.cap.controller.confirmSpicy();
+  assert.equal(session.captain_spicy_consent, true);
+  assert.equal(session.status, 'active');
+});
+
+test('a Spicy round interrupted by a withdrawal is closed and cannot be revealed after re-consent', async () => {
+  const g = game();
+  await consentBoth(g, 4, 4);
+  await g.cap.controller.openNext();
+  await g.cop.controller.refresh();
+  const round = g.fake.db.rounds[0];
+  assert.equal(round.level, 4);
+  answer(g.cap, { choice: 0 });
+  await g.cap.controller.seal();
+  assert.equal(g.fake.db.answers.length, 1);
+  await g.cop.controller.changeLevel(-1); // copilot leaves Spicy: the open Spicy round is voided
+  assert.equal(round.skipped, true);
+  assert.equal(round.revealed, true);
+  assert.equal(g.fake.db.answers.length, 0, 'the sealed answer is deleted');
+  await g.cap.controller.refresh();
+  const closed = g.cap.controller.getView();
+  assert.equal(closed.phase, 'reveal');
+  assert.equal(closed.reveal.outcome, 'skipped');
+  // Back to Spicy with a fresh confirmation. The voided round stays closed.
+  await g.cop.controller.changeLevel(1);
+  await g.cop.controller.confirmSpicy();
+  assert.equal(g.fake.db.sessions[0].status, 'active');
+  const captainApi = g.fake.apiFor(g.fake.users.captain);
+  const copilotApi = g.fake.apiFor(g.fake.users.copilot);
+  await assert.rejects(captainApi.sealAnswer(round.id, { answerChoice: 1 }), (e) => e.code === 'wrong_round');
+  await assert.rejects(copilotApi.sealAnswer(round.id, { answerChoice: 1 }), (e) => e.code === 'wrong_round');
+  await assert.rejects(copilotApi.revealBlackBox(round.id), (e) => e.code === 'wrong_round');
+  assert.equal(g.fake.db.answers.length, 0);
+  assert.equal(round.skipped && round.revealed, true);
+  // The session goes on with a new round at Spicy, once the captain has reconfirmed too (the withdrawal cleared both).
+  await g.cap.controller.refresh();
+  assert.equal(await g.cap.controller.openNext(), false, 'the captain must reconfirm first');
+  g.cap.controller.requestSpicy();
+  await g.cap.controller.confirmSpicy();
+  await g.cap.controller.refresh();
+  assert.equal(await g.cap.controller.openNext(), true);
+  assert.equal(g.fake.db.rounds.length, 2);
+  assert.equal(g.fake.db.rounds[1].level, 4);
+});
+
+test('a non-Spicy round survives a mismatch: it can still be sealed and revealed, and the next round waits for agreement', async () => {
+  const g = game();
+  await consentBoth(g, 2, 2);
+  await g.cap.controller.openNext();
+  await g.cop.controller.refresh();
+  const options = g.cap.controller.getView().prompt.options;
+  answer(g.cap, { choice: 0 });
+  await g.cap.controller.seal();
+  await g.cop.controller.changeLevel(-1); // copilot 2 -> 1 in the middle of the round
+  answer(g.cop, { choice: 1 });
+  let view = g.cop.controller.getView();
+  assert.equal(view.phase, 'sealing');
+  assert.equal(view.pausedReason, 'mismatch');
+  assert.equal(view.canSeal, true, 'the open round can still be answered');
+  await g.cop.controller.seal();
+  assert.equal(g.fake.db.rounds[0].revealed, true);
+  await g.cap.controller.refresh();
+  view = g.cap.controller.getView();
+  assert.equal(view.reveal.partner.answer, options[1], 'the reveal still works during the mismatch');
+  // The next round waits until the picks agree again.
+  assert.equal(view.canOpenNext, false);
+  assert.equal(await g.cop.controller.openNext(), false);
+  assert.equal(g.fake.db.rounds.length, 1);
+  await g.cap.controller.changeLevel(-1); // captain 2 -> 1: agreement again
+  await g.cop.controller.refresh();
+  assert.equal(g.cop.controller.getView().canOpenNext, true);
+  await g.cop.controller.openNext();
+  assert.equal(g.fake.db.rounds.length, 2);
+  assert.equal(g.fake.db.rounds[1].level, 1);
 });
 
 test('Seal the hatch skips with no penalty and deletes the answers', async () => {
@@ -576,7 +747,7 @@ test('route stability: view state updates and reconnects never change phase or l
 });
 
 test('new error codes map to short in-tone messages', () => {
-  for (const code of ['not_member', 'room_not_completed', 'no_consent', 'bad_level', 'bad_input', 'wrong_round', 'duplicate_prompt', 'session_ended', 'already_locked']) {
+  for (const code of ['not_member', 'room_not_completed', 'no_consent', 'bad_level', 'bad_input', 'wrong_round', 'duplicate_prompt', 'session_ended', 'already_locked', 'category_mismatch']) {
     assert.ok(ERROR_MESSAGES[code] && ERROR_MESSAGES[code].length < 100, code);
     assert.equal(mapError(new Error(code)).code, code);
   }

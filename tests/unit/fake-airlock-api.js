@@ -1,6 +1,14 @@
-// In-memory stand-in for sql/05_after_hours.sql, mirroring its RPC semantics and RLS read paths. Not a test file (no .test suffix).
-// apiFor(userId) returns the same shape the AIRLOCK controller expects (read, RPC wrappers). Errors are thrown as mapped
-// api.js errors ({ code, message, retryable }).
+// In-memory stand-in for sql/05_after_hours.sql as amended by sql/08_after_hours_category_agreement.sql. It mirrors the RPC
+// semantics and the RLS read paths. Not a test file (no .test suffix). apiFor(userId) returns the same shape the AIRLOCK
+// controller expects (read and RPC wrappers). Errors are thrown as mapped api.js errors ({ code, message, retryable }).
+//
+// Category model (sql/08, the server is authoritative). Spicy needs a separate p_confirm_spicy, not the general 18+ confirmation:
+//   - Each player keeps an independent pick. There is no lower-pick rule and no effective level.
+//   - General consent and Spicy consent are separate. Spicy (level 4) needs an explicit confirmation from that player.
+//   - A mismatch is stored. It keeps the session in its current status and blocks only new rounds (category_mismatch).
+//   - Leaving Spicy (4 -> 1..3) clears that player's Spicy flag, voids unrevealed level-4 rounds and keeps general consent.
+// Privacy: the partner's answer is returned only after the round is revealed, is not skipped and is not a black box.
+
 import { ERROR_MESSAGES } from '../../js/api.js';
 
 const FP = /^[a-z0-9:_-]{8,128}$/;
@@ -49,13 +57,46 @@ export function createFakeAirlock({ seed = 4503599627370496 + 12345, roomStatus 
   const fail = (code) => { throw { code, message: ERROR_MESSAGES[code], retryable: false }; }; // eslint-disable-line no-throw-literal
   const roleOf = (user) => db.players.find((p) => p.user_id === user)?.role;
   const member = (user) => { if (!roleOf(user)) fail('not_member'); };
-  const refreshSession = (s) => {
-    s.effective_level = s.captain_level && s.copilot_level ? Math.min(s.captain_level, s.copilot_level) : null;
-    return s;
-  };
   const sessionOf = (id) => db.sessions.find((s) => s.id === id) || fail('not_member');
   const live = (s) => { if (s.status === 'ended') fail('session_ended'); };
   const clone = (value) => structuredClone(value);
+  const bothSpicy = (s) => s.captain_spicy_consent === true && s.copilot_spicy_consent === true;
+  const matched = (s) => Number.isInteger(s.captain_level) && s.captain_level === s.copilot_level;
+
+  // Activation (sql/08): both general consents, matching picks, and both Spicy flags when the shared pick is 4.
+  // Activation only moves 'consent' to 'active'. It never moves 'active' back.
+  const activateIfAgreed = (s) => {
+    if (s.status === 'consent' && s.captain_consent && s.copilot_consent && matched(s)
+      && (s.captain_level !== 4 || bothSpicy(s))) {
+      s.status = 'active';
+    }
+  };
+
+  // Withdrawal (sql/08 airlock_void_interrupted_spicy): every unrevealed level-4 round loses its answers and is closed.
+  // The round keeps its row and its override text (decision: history retained).
+  const voidSpicyRounds = (s) => {
+    for (const round of db.rounds) {
+      if (round.session_id !== s.id || round.level !== 4 || round.revealed || round.skipped) continue;
+      db.answers = db.answers.filter((a) => a.round_id !== round.id);
+      Object.assign(round, { skipped: true, revealed: true, captain_sealed: false, copilot_sealed: false });
+    }
+  };
+  // Mirrors the sql/08 session guard trigger: a Spicy flag is true only while its pick is 4, and a flag that turns false
+  // voids the session unrevealed level-4 rounds, whichever writer changed it.
+  // `was` is the row before the write (the trigger's OLD row), taken by spicySnapshot before any field changes.
+  const spicySnapshot = (s) => ({ captain: s.captain_spicy_consent === true, copilot: s.copilot_spicy_consent === true });
+  const syncSpicy = (s, before) => {
+    // NEW row: a flag survives only while its pick is 4 (G3).
+    s.captain_spicy_consent = s.captain_spicy_consent === true && s.captain_level === 4;
+    s.copilot_spicy_consent = s.copilot_spicy_consent === true && s.copilot_level === 4;
+    // OLD row compared with NEW: a confirmation that turned false is a withdrawal. Fresh mutual reconfirmation: both are
+    // cleared and the unrevealed Spicy rounds close.
+    if ((before.captain && !s.captain_spicy_consent) || (before.copilot && !s.copilot_spicy_consent)) {
+      s.captain_spicy_consent = false;
+      s.copilot_spicy_consent = false;
+      voidSpicyRounds(s);
+    }
+  };
 
   function apiFor(user) {
     const log = (name) => calls.push({ user, name });
@@ -86,35 +127,51 @@ export function createFakeAirlock({ seed = 4503599627370496 + 12345, roomStatus 
         if (db.room.status !== 'completed') fail('room_not_completed');
         let s = db.sessions.find((x) => x.status !== 'ended');
         if (!s) {
-          s = refreshSession({
-            id: `session-${++db.seq}`, room_id: roomId, status: 'consent', seed, captain_level: null, copilot_level: null,
-            captain_consent: false, copilot_consent: false, pressure: 0, round_number: 0, created_at: new Date().toISOString(),
-          });
+          s = {
+            id: `session-${++db.seq}`, room_id: roomId, status: 'consent', seed,
+            captain_level: null, copilot_level: null,
+            captain_consent: false, copilot_consent: false,
+            captain_spicy_consent: false, copilot_spicy_consent: false,
+            pressure: 0, round_number: 0, created_at: new Date().toISOString(),
+          };
           db.sessions.push(s);
         }
         return clone(s);
       },
-      async setConsent(sessionId, adult, level) {
+      // set_after_hours_consent(p_confirm_adult, p_level, p_confirm_spicy). General adult consent never stands in for Spicy.
+      async setConsent(sessionId, adult, level, confirmSpicy = null) {
         log('consent'); member(user);
         const s = sessionOf(sessionId);
         if (adult !== true) fail('no_consent');
         if (!Number.isInteger(level) || level < 1 || level > 4) fail('bad_level');
         live(s);
         const role = roleOf(user);
+        if (s[`${role}_consent`] && s[`${role}_level`] !== level) fail('bad_input');
+        if (level === 4 && confirmSpicy !== true) fail('no_consent');
+        const was = spicySnapshot(s);
         s[`${role}_consent`] = true;
         s[`${role}_level`] = level;
-        if (s.status === 'consent' && s.captain_consent && s.copilot_consent) s.status = 'active';
-        return clone(refreshSession(s));
+        s[`${role}_spicy_consent`] = level === 4 && confirmSpicy === true;
+        syncSpicy(s, was);
+        activateIfAgreed(s);
+        return clone(s);
       },
-      async setLevel(sessionId, level) {
+      // set_after_hours_level(p_level, p_confirm_spicy). Changes only this player's own pick. Leaving 4 is a withdrawal.
+      async setLevel(sessionId, level, confirmSpicy = null) {
         log('level'); member(user);
         const s = sessionOf(sessionId);
         if (!Number.isInteger(level) || level < 1 || level > 4) fail('bad_level');
         live(s);
         const role = roleOf(user);
         if (!s[`${role}_consent`]) fail('no_consent');
+        if (level === 4 && confirmSpicy !== true) fail('no_consent');
+        const withdraw = s[`${role}_level`] === 4 && level !== 4;
+        const was = spicySnapshot(s);
         s[`${role}_level`] = level;
-        return clone(refreshSession(s));
+        s[`${role}_spicy_consent`] = level === 4 && confirmSpicy === true;
+        syncSpicy(s, was);
+        activateIfAgreed(s);
+        return clone(s);
       },
       async openRound(sessionId, expected, fingerprint, kind, overrideText = null) {
         log('open'); member(user);
@@ -125,6 +182,8 @@ export function createFakeAirlock({ seed = 4503599627370496 + 12345, roomStatus 
         if (s.round_number === expected) {
           return clone({ round: db.rounds.find((r) => r.session_id === s.id && r.round_number === expected), already_open: true });
         }
+        if (!matched(s)) fail('category_mismatch');
+        if (s.captain_level === 4 && !bothSpicy(s)) fail('no_consent');
         if (s.round_number + 1 !== expected) fail('wrong_round');
         const prev = db.rounds.find((r) => r.session_id === s.id && r.round_number === s.round_number);
         if (prev && !prev.revealed) fail('wrong_round');
@@ -139,7 +198,7 @@ export function createFakeAirlock({ seed = 4503599627370496 + 12345, roomStatus 
         db.fingerprints.push({ fingerprint });
         const round = {
           id: `round-${++db.seq}`, session_id: s.id, room_id: roomId, round_number: expected, fingerprint, kind,
-          level: s.effective_level, override_author_role: kind === 'override' ? roleOf(user) : null, override_text: override,
+          level: s.captain_level, override_author_role: kind === 'override' ? roleOf(user) : null, override_text: override,
           captain_sealed: false, copilot_sealed: false, revealed: false, skipped: false,
         };
         db.rounds.push(round);
@@ -156,6 +215,7 @@ export function createFakeAirlock({ seed = 4503599627370496 + 12345, roomStatus 
         const locked = Boolean(mine);
         if (!locked) {
           if (round.revealed) fail('wrong_round');
+          if (round.level === 4 && !bothSpicy(s)) fail('no_consent');
           const ans = answerText === null ? null : String(answerText).trim();
           const pred = predictionText === null ? null : String(predictionText).trim();
           if (answerChoice !== null && !(answerChoice >= 0 && answerChoice <= 3)) fail('bad_input');

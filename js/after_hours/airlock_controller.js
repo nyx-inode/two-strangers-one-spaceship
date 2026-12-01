@@ -5,7 +5,7 @@ import { ERROR_MESSAGES } from '../api.js';
 import {
   BEAT_MS, BEAT_REDUCED_MS, askEnd, beginOverride, buildAirlockView, cancelEnd, cancelOverride, checkOverride, clearError,
   clearPrivate, currentRound, editOverride, initialLocal, markBeatDone, markSeenOpen, patchLocal, pickSession, recordBlackBox,
-  recordLocked, reviewOverride, roleOf, sealPayload, selectAnswer, setAdult, setAnswerText, setBusy, setError,
+  cancelSpicy, recordLocked, requestSpicy, reviewOverride, roleOf, sealPayload, selectAnswer, setAdult, setAnswerText, setBusy, setError,
   setFollowUps, setHoldDeadline, setOverrideText, setPickLevel, setSpicyAdultConfirmed, toggleExpanded,
 } from './airlock_view.js';
 import { isAffirmative } from './scales.js';
@@ -204,7 +204,8 @@ export function createAirlockController({
       if (disposed) return false;
       const mapped = normalise(error);
       set(setError(local, mapped));
-      if (mapped.code === 'wrong_round' || mapped.code === 'session_ended') refresh({ force: true });
+      // Codes that mean the view is stale: re-read so the screen shows the server's current state.
+      if (['wrong_round', 'session_ended', 'category_mismatch', 'no_consent'].includes(mapped.code)) refresh({ force: true });
       return false;
     }
   }
@@ -214,7 +215,7 @@ export function createAirlockController({
   function tick() {
     const view = getView();
     if (view.phase === 'sealing' && view.holdBreath) {
-      if (view.holdBreath.remaining <= 0) expire();
+      if (view.holdBreath.remaining <= 0 && !view.spicyWaiting) expire();
       else emit();
     } else {
       stopHoldTimer();
@@ -228,7 +229,7 @@ export function createAirlockController({
     stopHoldTimer();
     try {
       const view = getView();
-      if (view.phase !== 'sealing' || !view.prompt) return;
+      if (view.phase !== 'sealing' || !view.prompt || view.spicyWaiting) return;
       const payload = sealPayload(view.prompt, view.draft, { partial: true });
       if (local.busy) return;
       if (payload.ok) await doSeal(payload.args);
@@ -270,7 +271,8 @@ export function createAirlockController({
    */
   async function swapQuestion() {
     const view = getView();
-    if (view.phase !== 'sealing' && view.phase !== 'waiting') return false;
+    // Same rule as the screen: swap is offered only when view.canSwap says so (sealing, idle, a prompt, new rounds allowed).
+    if (!view.canSwap) return false;
     const roundId = view.round?.id;
     if (!roundId) return false;
     return run('swap', async () => {
@@ -283,7 +285,7 @@ export function createAirlockController({
         if (!session) return;
         const next = session.round_number + 1;
         const plan = planNext({ session, fingerprints: server.fingerprints, previousReveal: null, attempt });
-        if (plan.exhausted) break; // nothing left in this category; the view shows the message
+        if (!plan || plan.exhausted) break; // nothing to open (picks differ or the category is used up); the view explains
         try {
           const result = await api.openRound(session.id, next, plan.fingerprint, plan.kind, null);
           if (result?.round?.id && result.round.fingerprint === plan.fingerprint) prompts = { ...prompts, [result.round.id]: plan };
@@ -312,7 +314,7 @@ export function createAirlockController({
         const next = session.round_number + 1;
         const previousReveal = local.followUps ? previousRevealFor(server, session, next, prompts, true) : null;
         const plan = planNext({ session, fingerprints: server.fingerprints, previousReveal, attempt });
-        if (plan.exhausted) break;
+        if (!plan || plan.exhausted) break;
         try {
           const result = await api.openRound(session.id, next, plan.fingerprint, plan.kind, null);
           if (result?.round?.id && result.round.fingerprint === plan.fingerprint) prompts = { ...prompts, [result.round.id]: plan };
@@ -392,24 +394,58 @@ export function createAirlockController({
       const view = getView();
       const session = sessionNow();
       if (!session || !view.consent?.canSubmit) return false;
+      // Two explicit confirmations, each from its own control. Neither is inferred from the other.
+      if (view.consent.adult !== true) return false;
+      const level = view.consent.level;
+      if (level === 4 && view.consent.spicyAdultConfirmed !== true) return false;
+      const confirmSpicy = level === 4 ? true : null;
       return run('consent', async () => {
-        await api.setConsent(session.id, true, local.pickLevel);
+        await api.setConsent(session.id, true, level, confirmSpicy);
         await refresh({ force: true });
       });
     },
 
-    /** Lowering applies at once (the server takes the least of both levels); raising needs the partner to raise too. */
+    /**
+     * Changes this player's own category. Leaving Spicy 18+ and moves between 1 and 3 send no confirmation. Moving to 4
+     * never calls the server here: it opens the explicit Spicy step (requestSpicy), and only confirmSpicy sends level 4.
+     */
     async changeLevel(delta) {
       const view = getView();
       const session = sessionNow();
-      if (!session || !view.levels || !Number.isInteger(view.levels.my)) return false;
+      if (!session || !view.levels || !Number.isInteger(view.levels.my) || view.levels.spicy.pending) return false;
       const level = Math.min(4, Math.max(1, view.levels.my + delta));
       if (level === view.levels.my) return false;
+      if (level === 4) {
+        set(requestSpicy(local));
+        return true;
+      }
       return run('level', async () => {
-        await api.setLevel(session.id, level);
+        await api.setLevel(session.id, level, null);
         await refresh({ force: true });
       });
     },
+
+    /** Opens the Spicy 18+ confirmation for this player (raise to 4, or confirm Spicy again after a reload). No server call. */
+    requestSpicy: () => {
+      const view = getView();
+      if (view.levels?.spicy?.pending || (view.levels?.my === 4 && view.levels.spicy.confirmed)) return;
+      set(requestSpicy(local));
+    },
+
+    /** Explicit adult confirmation for Spicy 18+. The only place that sends p_confirm_adult = true for a level change. */
+    async confirmSpicy() {
+      const view = getView();
+      const session = sessionNow();
+      if (!session || !view.levels?.spicy?.pending || !Number.isInteger(view.levels.my)) return false;
+      return run('level', async () => {
+        await api.setLevel(session.id, 4, true);
+        local = cancelSpicy(local);
+        await refresh({ force: true });
+      });
+    },
+
+    /** Cancels the Spicy step. Local only: the pick, consent and Spicy state stay as they were, and nothing is sent. */
+    cancelSpicy: () => set(cancelSpicy(local)),
 
     async seal() {
       const view = getView();

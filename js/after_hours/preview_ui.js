@@ -97,7 +97,10 @@ export function previewView(state) {
     phase: 'sealing', role: 'captain', roleName: ROLE_NAME.captain, partnerName: ROLE_NAME.copilot, error: null, busy: null,
     followUps: false, confirmEnd: false, connection: 'connected', reducedMotion: false,
     session: { id: 'preview', status: 'active', pressure: 0, roundNumber: round - 1 },
-    levels: { my: index, effective: index, effectiveName: CATEGORY_NAMES[index - 1], canLower: false, canRaise: false, raiseLiftsShared: false },
+    levels: {
+      my: index, partner: index, shared: index, sharedName: CATEGORY_NAMES[index - 1], canLower: false, canRaise: false,
+      mismatch: false, spicy: { pending: false, confirmed: true, ready: true },
+    },
     consent: { adult: true, level: index, myConfirmed: true, partnerConfirmed: true, canSubmit: false },
     round: { id: 'preview', number: round - 1, kind: prompt?.kind || 'standard', skipped: false, sealed: false, revealed: false, author: null },
     prompt, promptBlocked: false, promptMissing: !prompt, draft: state.draft, descriptionExpanded: state.expanded,

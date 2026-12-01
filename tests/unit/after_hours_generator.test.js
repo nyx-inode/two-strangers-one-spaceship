@@ -137,7 +137,7 @@ test('multiplayer compatibility: identical inputs give identical output, and a s
     const b = generate(seed, round, category, 3, [], null, salt);
     assert.deepEqual(a, b);
   }), { numRuns: 80 });
-  const session = { seed: 'room-seed-1', round_number: 0, effective_level: 3, pressure: 0 };
+  const session = { seed: 'room-seed-1', round_number: 0, captain_level: 3, copilot_level: 3, effective_level: 3, pressure: 0 };
   const plan = planNext({ session, fingerprints: [] });
   const resolved = resolveRoundPrompt({ session, round: { round_number: 1, fingerprint: plan.fingerprint, kind: plan.kind, level: 3 }, fingerprints: [plan.fingerprint] });
   assert.deepEqual(resolved, plan);

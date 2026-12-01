@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createClient } from '@supabase/supabase-js';
 import { readFileSync, existsSync } from 'node:fs';
+import { probePrerequisites } from './airlock_live_prereq.js';
 
 // Layer A for After Hours (sql/05_after_hours.sql). The target guard below is a verbatim copy of
 // the one in tests/sql/basic.test.js (that file's tests run on import, so it is duplicated, not
@@ -51,6 +52,14 @@ const hasCredentials = Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY &&
   !env.SUPABASE_URL.includes('your-') && !env.SUPABASE_ANON_KEY.includes('your-'));
 const targetUrl = hasCredentials && isApprovedTarget(env.SUPABASE_URL) ? env.SUPABASE_URL : undefined;
 const configured = Boolean(targetUrl);
+// Acceptance mode. With AIRLOCK_LIVE_ACCEPTANCE=1 a missing target or prerequisite fails the run (NOT RUN). Without it, the
+// same condition is reported as a skip whose name starts with NOT RUN. A skip is never an acceptance pass.
+const REQUIRED = process.env.AIRLOCK_LIVE_ACCEPTANCE === '1';
+const notRun = (t, reason) => {
+  console.log(`AIRLOCK LAYER A: NOT RUN. ${reason}`);
+  if (REQUIRED) assert.fail(`NOT RUN (required): ${reason}`);
+  t.skip(`NOT RUN: ${reason}`);
+};
 
 const options = {
   auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -69,7 +78,19 @@ const isMissingFunction = (error) => Boolean(error) &&
   (error.code === 'PGRST202' || /Could not find the function|does not exist/i.test(error.message || ''));
 
 // **Validates: Requirements 14.2, 14.3, 14.4 (SD-12 privacy model)**
-test('Layer A After Hours: privacy, consent, reveal, black box, skip and end', { skip: !configured }, async (t) => {
+test('Layer A After Hours (category agreement needs sql/08): privacy, consent, reveal, black box, skip and end', { skip: configured || REQUIRED ? false : 'NOT RUN: no approved live target' }, async (t) => {
+  if (!configured) assert.fail('NOT RUN (required): no approved live target is configured');
+  // Prerequisites first. An anonymous probe with no sign-in and no writes decides whether any fixture may exist.
+  const prereq = await probePrerequisites(makeClient());
+  if (!prereq.ok) {
+    notRun(t, prereq.reason);
+    return;
+  }
+  // Prerequisites are present. Anonymous users and rooms are created only in acceptance mode.
+  if (!REQUIRED) {
+    notRun(t, 'prerequisites are present; fixtures are created only when AIRLOCK_LIVE_ACCEPTANCE=1');
+    return;
+  }
   const captain = makeClient();
   const copilot = makeClient();
   const outsider = makeClient();
@@ -85,14 +106,7 @@ test('Layer A After Hours: privacy, consent, reveal, black box, skip and end', {
 
   const room = first(ok(await captain.rpc('create_room'), 'create_room'));
   ok(await copilot.rpc('join_room', { p_token: room.invite_token }), 'join_room');
-
-  // Detect a database where sql/05_after_hours.sql has not been applied yet.
-  const early = await captain.rpc('start_after_hours', { p_room_id: room.room_id });
-  if (isMissingFunction(early.error)) {
-    t.skip('pending user SQL application: sql/05_after_hours.sql is not applied on the target');
-    return;
-  }
-  fails(early, /room_not_completed/, 'start before Mission 5');
+  fails(await captain.rpc('start_after_hours', { p_room_id: room.room_id }), /room_not_completed/, 'start before Mission 5');
 
   for (let m = 1; m <= 5; m += 1) {
     for (const client of [captain, copilot]) {
@@ -113,17 +127,39 @@ test('Layer A After Hours: privacy, consent, reveal, black box, skip and end', {
   fails(await captain.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: false, p_level: 2 }), /no_consent/, 'no adult confirm');
   fails(await captain.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: true, p_level: 5 }), /bad_level/, 'level 5');
   fails(await outsider.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: true, p_level: 2 }), /not_member/, 'outsider consent');
-  let s = ok(await captain.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: true, p_level: 4 }), 'captain consent');
+  let s = ok(await captain.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: true, p_level: 4, p_confirm_spicy: true }), 'captain consent');
   assert.equal(s.status, 'consent');
-  s = ok(await copilot.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: true, p_level: 2 }), 'copilot consent');
+  assert.equal(s.captain_spicy_consent, true, 'the captain confirmed Spicy 18+');
+  // Strict category agreement (sql/08): a mismatched consent is stored, not rejected. Both general consents stand.
+  s = ok(await copilot.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: true, p_level: 2 }), 'copilot consent at another level');
+  assert.equal(s.status, 'consent', 'a mismatch does not activate the session');
+  assert.equal(s.captain_level, 4, 'the captain keeps their own pick');
+  assert.equal(s.copilot_level, 2, 'the copilot keeps their own pick');
+  assert.equal(s.copilot_consent, true, 'general consent is kept');
+  assert.equal(s.copilot_spicy_consent, false);
+  fails(await captain.rpc('open_round', { p_session: sid, p_expected_round: 1, p_fingerprint: 'fp:standard-one', p_kind: 'standard' }), /no_consent/, 'no round before the session is active');
+  // A pick change never goes through a second consent call (bad_input). Level 4 needs an explicit confirmation.
+  fails(await copilot.rpc('set_after_hours_consent', { p_session: sid, p_confirm_adult: true, p_level: 4, p_confirm_spicy: true }), /bad_input/, 'consent cannot change a standing pick');
+  fails(await copilot.rpc('set_after_hours_level', { p_session: sid, p_level: 4 }), /no_consent/, 'Spicy without the confirmation');
+  fails(await copilot.rpc('set_after_hours_level', { p_session: sid, p_level: 4, p_confirm_spicy: false }), /no_consent/, 'Spicy with a false Spicy confirmation');
+  // General adult confirmation alone never grants Spicy (separate p_confirm_spicy), through either RPC.
+  fails(await copilot.rpc('set_after_hours_level', { p_session: sid, p_level: 4, p_confirm_adult: true }), /no_consent/, 'general confirmation does not grant Spicy (level change)');
+  s = ok(await copilot.rpc('set_after_hours_level', { p_session: sid, p_level: 4, p_confirm_spicy: true }), 'copilot Spicy with confirmation');
+  assert.equal(s.status, 'active', 'both picks are 4 and both confirmed Spicy');
+  assert.equal(s.copilot_spicy_consent, true);
+  // Leaving Spicy keeps general consent and the status. An ordinary mismatch does not change the status.
+  s = ok(await copilot.rpc('set_after_hours_level', { p_session: sid, p_level: 3 }), 'copilot leaves Spicy');
+  assert.equal(s.status, 'active', 'an ordinary mismatch keeps the session active');
+  assert.equal(s.copilot_consent, true, 'leaving Spicy keeps general consent');
+  assert.equal(s.copilot_spicy_consent, false, 'the own Spicy confirmation is cleared');
+  assert.equal(s.captain_spicy_consent, false, 'a withdrawal clears the partner confirmation too (fresh mutual reconfirmation)');
+  fails(await captain.rpc('open_round', { p_session: sid, p_expected_round: 1, p_fingerprint: 'fp:standard-one', p_kind: 'standard' }), /category_mismatch/, 'no round while the picks differ');
+  // Either player resolves the mismatch. The captain steps down to 3 as well. No re-consent is needed.
+  s = ok(await captain.rpc('set_after_hours_level', { p_session: sid, p_level: 3 }), 'captain matches the copilot');
   assert.equal(s.status, 'active');
-  assert.equal(s.effective_level, 2);
-  s = ok(await copilot.rpc('set_after_hours_level', { p_session: sid, p_level: 3 }), 'copilot level');
-  assert.equal(s.effective_level, 3, 'effective level is the lower pick');
-  s = ok(await captain.rpc('set_after_hours_level', { p_session: sid, p_level: 1 }), 'captain lowers');
-  assert.equal(s.effective_level, 1, 'lowering takes effect immediately');
-  s = ok(await captain.rpc('set_after_hours_level', { p_session: sid, p_level: 4 }), 'captain raises');
-  assert.equal(s.effective_level, 3, 'raising one side does not raise the effective level');
+  assert.equal(s.captain_level, 3);
+  assert.equal(s.copilot_level, 3);
+  assert.equal(s.captain_spicy_consent, false, 'still cleared: neither player has reconfirmed');
 
   // Round 1 (standard): privacy before reveal
   const r1 = ok(await captain.rpc('open_round', { p_session: sid, p_expected_round: 1, p_fingerprint: 'fp:standard-one', p_kind: 'standard' }), 'open_round 1').round;
@@ -179,13 +215,10 @@ test('Layer A After Hours: privacy, consent, reveal, black box, skip and end', {
   assert.equal(copilotSeal.revealed, true);
   assert.equal(copilotSeal.partner_answer.answer_text, 'captain secret');
   const persisted = ok(await captain.from('after_hours_answers').select('*').eq('round_id', r1.id), 'persisted answers');
-  const legacyStillActive = copilotSeal.pressure !== 0 ||
-    persisted.some((row) => row.prediction_choice !== null || row.prediction_text !== null);
-  if (legacyStillActive) {
-    t.skip('pending user SQL application: AIRLOCK 2.0 seal_answer compatibility is not applied');
-    return;
-  }
+  // Hard assertions, no skip: a regression that stores predictions or moves pressure must fail this run.
   assert.equal(copilotSeal.pressure, 0, 'AIRLOCK 2.0 does not derive pressure from predictions');
+  const storedPressure = ok(await captain.from('after_hours_sessions').select('pressure').eq('id', sid).single(), 'stored pressure');
+  assert.equal(storedPressure.pressure, 0, 'stored pressure stays zero');
   assert.equal(persisted.length, 2);
   assert.ok(persisted.every((row) => row.prediction_choice === null && row.prediction_text === null),
     'new seals leave legacy prediction columns empty');
@@ -227,6 +260,13 @@ test('Layer A After Hours: privacy, consent, reveal, black box, skip and end', {
   const skipped = ok(await captain.from('after_hours_rounds').select('*').eq('id', r3.id).single(), 'skipped round');
   assert.equal(skipped.skipped, true);
   assert.equal(skipped.revealed, true);
+
+  // The private void helper is not callable by a member or by an anonymous client (no client grant).
+  const anon = makeClient();
+  const helperDenied = /permission denied|could not find|does not exist|PGRST202/i;
+  fails(await captain.rpc('airlock_void_interrupted_spicy', { p_session: sid }), helperDenied, 'member calls the private helper');
+  fails(await anon.rpc('airlock_void_interrupted_spicy', { p_session: sid }), helperDenied, 'anonymous client calls the private helper');
+  await anon.auth.signOut();
 
   // End: all answers and rounds go, fingerprints stay
   fails(await outsider.rpc('end_after_hours', { p_session: sid }), /not_member/, 'outsider end');

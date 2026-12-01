@@ -4,7 +4,7 @@
 import { el, on } from '../render.js';
 import { CATEGORY_NAMES, CATEGORY_IDS, categorySubtitle } from './airlock_view.js';
 import {
-  blackBoxCase, breathRing, hatchSigil, pressureGauge, pressureRing,
+  blackBoxCase, breathRing, hatchSigil, pressureRing,
 } from './airlock_art.js';
 import { quartersAmbience } from './quarters_ui.js';
 import {
@@ -179,6 +179,9 @@ function promptBlock(view, { arriving = false, actions = null } = {}) {
 function sealingBlock(view, actions) {
   const out = [...promptBlock(view, { arriving: true, actions })];
   const prompt = view.prompt;
+  if (view.spicyWaiting) {
+    out.push(el('p', 'Spicy 18+ waits until you both have confirmed it. This round cannot be sealed yet.', { id: 'airlock-spicy-waiting', role: 'status', class: 'q-note' }));
+  }
   if (view.holdBreath) {
     const wrap = el('div', undefined, { id: 'airlock-breath', class: 'q-breath-wrap' });
     wrap.append(
@@ -223,7 +226,8 @@ function revealBlock(view, actions) {
   const reveal = view.reveal;
   const out = [];
   if (reveal.skipped) {
-    out.push(el('p', 'The hatch was sealed. Nothing was kept and nobody loses anything.', { id: 'airlock-reveal-result', class: 'q-result' }));
+    // Closed, never revealable. This covers a skipped round and a Spicy round voided when Spicy 18+ was switched off.
+    out.push(el('p', 'This round is closed. Nothing was kept and nobody loses anything.', { id: 'airlock-reveal-result', class: 'q-result' }));
     return out;
   }
   out.push(...promptBlock(view, { actions }));
@@ -253,32 +257,58 @@ function revealBlock(view, actions) {
   return out;
 }
 
-// Calm, always-visible controls: shared category, a quiet pressure gauge (a readout, not a score), lower/raise and follow-up consent.
+// Calm, always-visible controls: shared category, lower/raise and follow-up consent. AIRLOCK 2.0 has no pressure gauge.
+// The shared category is shown only when both picks are equal. A difference is shown as a disagreement, with both picks.
+function pausedText(reason) {
+  const tail = 'A round that is already open can still be answered, revealed or skipped.';
+  return reason === 'spicy'
+    ? `New Spicy 18+ rounds wait until you both confirm Spicy 18+. ${tail}`
+    : `New rounds are paused until you both pick the same category. ${tail}`;
+}
+
+// The explicit Spicy 18+ step for a level change. Nothing is sent until the confirm control is pressed.
+function spicyStep(view, actions) {
+  const box = el('div', undefined, { id: 'airlock-spicy-step', class: 'q-spicy-gate', role: 'alert' });
+  box.append(
+    el('p', 'Spicy 18+ contains adult content. Confirm you are 18 or older to switch to it.', { id: 'airlock-spicy-level-note', class: 'q-note' }),
+    button('I am 18 or older, switch to Spicy 18+', 'airlock-spicy-level-confirm', () => actions.confirmSpicy(), { disabled: Boolean(view.busy), cls: 'q-button-primary' }),
+    button('Cancel', 'airlock-spicy-level-cancel', () => actions.cancelSpicy(), { disabled: Boolean(view.busy), cls: 'q-button-quiet' }),
+  );
+  return box;
+}
+
 function levelsBlock(view, actions) {
   const box = el('section', undefined, { id: 'airlock-controls', class: 'airlock-controls q-controls', 'aria-label': 'Category and pressure' });
   const { levels } = view;
   const heat = el('div', undefined, { class: 'q-heat' });
-  if (levels?.effective && !levels.mismatch) heat.append(el('p', `Shared category: ${CATEGORY_NAMES[levels.effective - 1]}.`, { id: 'airlock-effective', class: 'q-heat-name' }));
+  if (levels?.shared) heat.append(el('p', `Shared category: ${CATEGORY_NAMES[levels.shared - 1]}.`, { id: 'airlock-effective', class: 'q-heat-name' }));
   if (levels?.mismatch) {
     heat.append(el('p', `You picked ${CATEGORY_NAMES[levels.my - 1]}; your partner picked ${CATEGORY_NAMES[levels.partner - 1]}. Choose the same category to continue.`, { id: 'airlock-mismatch', role: 'alert', class: 'q-note' }));
   } else if (levels?.my) {
-    heat.append(el('p', `Your category: ${CATEGORY_NAMES[levels.my - 1]}. You both agree.`, { id: 'airlock-mine', class: 'q-note' }));
+    heat.append(el('p', levels.shared ? `Your category: ${CATEGORY_NAMES[levels.my - 1]}. You both agree.` : `Your category: ${CATEGORY_NAMES[levels.my - 1]}.`, { id: 'airlock-mine', class: 'q-note' }));
   }
-  if (view.session) {
-    const gauge = el('div', undefined, { class: 'q-gauge-wrap' });
-    gauge.append(pressureGauge(view.session.pressure), el('p', `Pressure: ${view.session.pressure} of 10`, { id: 'airlock-pressure', class: 'q-pressure-text' }));
-    box.append(gauge);
-  }
+  if (view.pausedReason) heat.append(el('p', pausedText(view.pausedReason), { id: 'airlock-paused', role: 'status', class: 'q-note' }));
   box.append(heat);
   if (levels?.my) {
+    // Each player changes only their own pick. Raising to 4 opens the Spicy step; nothing is sent before it is confirmed.
+    const stepOpen = levels.spicy.pending;
     const row = el('div', undefined, { class: 'q-actions' });
     row.append(
-      button('Lower the category', 'airlock-lower', () => actions.changeLevel(-1), { disabled: !levels.canLower || Boolean(view.busy), cls: 'q-button-quiet' }),
-      button('Raise the category', 'airlock-raise', () => actions.changeLevel(1), { disabled: !levels.canRaise || Boolean(view.busy), cls: 'q-button-quiet' }),
+      button('Lower the category', 'airlock-lower', () => actions.changeLevel(-1), { disabled: !levels.canLower || Boolean(view.busy) || stepOpen, cls: 'q-button-quiet' }),
+      button('Raise the category', 'airlock-raise', () => actions.changeLevel(1), { disabled: !levels.canRaise || Boolean(view.busy) || stepOpen, cls: 'q-button-quiet' }),
     );
     box.append(row);
-    if (levels.canRaise && !levels.raiseLiftsShared && !levels.mismatch) {
-      box.append(el('p', 'Raising only changes the shared category once your partner raises theirs too.', { id: 'airlock-raise-note', class: 'q-note' }));
+    if (stepOpen) {
+      box.append(spicyStep(view, actions));
+    } else if (levels.my === 4 && !levels.spicy.confirmed) {
+      // Only for a session that reached level 4 before the Spicy confirmation existed.
+      box.append(
+        el('p', levels.spicy.partnerConfirmed
+          ? 'Your partner has confirmed Spicy 18+. Confirm yours to continue.'
+          : 'Spicy 18+ needs both of you to confirm it. Confirm yours to continue.',
+        { id: 'airlock-spicy-reconfirm-note', class: 'q-note' }),
+        button('Confirm Spicy 18+ again', 'airlock-spicy-reconfirm', () => actions.requestSpicy(), { disabled: Boolean(view.busy), cls: 'q-button-quiet' }),
+      );
     }
   }
   box.append(checkbox('airlock-followups', 'Allow conversation starters after a round', view.followUps, (value) => actions.setFollowUps(value)));
@@ -325,7 +355,10 @@ function stageBody(view, actions) {
       button(view.busy === 'consent' ? 'Confirming…' : 'Confirm and wait', 'airlock-consent', () => actions.submitConsent(), { disabled: !view.consent.canSubmit || Boolean(view.busy), cls: 'q-button-primary' }),
     );
   } else if (phase === 'consent_waiting') {
-    out.push(el('p', `You are in. Waiting for your ${view.partnerName} to opt in.`, { id: 'airlock-status', class: 'q-lede' }), levelsBlock(view, actions));
+    const text = view.consent?.partnerConfirmed
+      ? 'You are both in. Choose the same category to start.'
+      : `You are in. Waiting for your ${view.partnerName} to opt in.`;
+    out.push(el('p', text, { id: 'airlock-status', class: 'q-lede' }), levelsBlock(view, actions));
   } else if (phase === 'transmission') {
     out.push(el('p', 'The airlock is ready. Open a transmission, or write a question of your own.', { id: 'airlock-status', class: 'q-lede' }), nextControls(view, actions, 'Open the first transmission'));
   } else if (phase === 'sealing') {
