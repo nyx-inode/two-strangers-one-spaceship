@@ -2182,13 +2182,13 @@ The 11.4 ambient engine is reused. Every effect is low alpha, and none of them w
 - Proposed reconciliation (no action taken): commit in logical groups on `feature/ending-balance`: (a) AIRLOCK SQL and client (`sql/05`, `sql/08`, `sql/09`, `js/after_hours`, `js/api.js`, `js/main.js`); (b) Elysium explore and revisit correction (`js/explore.js`, `js/main.js`, `tests/unit/explore.test.js`); (c) test infrastructure (`tests/local-db`, `tests/browser`, `tests/sql`, `tests/unit`); (d) docs and specs (`tasks.md`, `tasks.meta.json`, `docs/PROJECT_RECORD.md`, `design.md`, AIRLOCK docs). Then merge `feature/ending-balance` into `main` after owner approval. The Elysium branch can be deleted after merge.
 
 **5. Production migration sequence (proposed; production state unknown from the repository).**
-Dependencies from the files: `01` schema; `02` RLS, policies and publication (replay-safe: `drop policy if exists`, publication set to the five tables); `03` RPCs (`create or replace`, **not replay-safe after `09`**: it restores the pre-correction `submit_decision`); `04` `compute_ending` (`create or replace`; changes future endings only, stored `ending_code` is kept); `seed_outcomes` (`on conflict`); `05` AIRLOCK tables and RPCs (refused by its own guard once `08` is installed); `06` Elysium tables and RPCs (`if not exists`, policies dropped and recreated); `07` public snapshots (`if not exists`); `08` AIRLOCK category agreement (requires `05`; single transaction; `lock_timeout 5s`; `access exclusive` locks; drops old overloads and triggers; voids unrevealed Spicy rounds, so it changes data); `09` `submit_decision` idempotency (requires `03`).
+Dependencies from the files: `01` schema; `02` RLS, policies and publication (replay-safe: `drop policy if exists`, publication set to the five tables); `03` RPCs (`create or replace` for seven RPCs; its `submit_decision` body is byte-identical to `09`, so a `03` replay does not revert the fix, but it replaces six unrelated RPCs and should not be replayed unless a listed RPC is missing); `04` `compute_ending` (`create or replace`; changes future endings only, stored `ending_code` is kept); `seed_outcomes` (`on conflict`); `05` AIRLOCK tables and RPCs (refused by its own guard once `08` is installed); `06` Elysium tables and RPCs (`if not exists`, policies dropped and recreated); `07` public snapshots (`if not exists`); `08` AIRLOCK category agreement (requires `05`; single transaction; `lock_timeout 5s`; `access exclusive` locks; drops old overloads and triggers; voids unrevealed Spicy rounds, so it changes data); `09` `submit_decision` idempotency (requires `03`).
 
 Sequence by preflight result:
 - If AIRLOCK is absent: `01`, `02`, `03`, `04`, `seed_outcomes` if not present, `05`, `08`, then `09` (`09` after `03` and any `03` replay). Elysium `06`, `07` as needed.
 - If AIRLOCK `05` present and `08` marker absent: pause traffic, back up, apply `08`, then `09`. Do not reapply `05`.
 - If `08` marker present: do not apply `05` or `08`. Apply only `09` if its check fails and `04` if the ending check fails.
-- Never replay `03` after `09`. If `03` is needed, follow it with `09`.
+- Do not replay `03` unless the preflight shows one of its RPCs missing. `09` is needed only when the production `submit_decision` body differs from the repository body (preflight S6).
 - `06` and `07` are required by the current Elysium client; check whether they are applied before deploying the client.
 
 **6. Read-only preflight (run in the production SQL Editor inside `begin read only; ... rollback;`).**
@@ -2239,6 +2239,42 @@ Only Q2 fields are compared with the repository; Q2 `compute_ending` text must b
 **9. Remaining manual release checks (not automated, not claimed as passed):** physical touch devices, audible audio, real GPU rendering. Also owner decisions: `sql/09` production application (owner status: applied to the approved disposable project only), and production state for `04`–`09`.
 
 **Verdict:** BLOCKED — SPECIFIC RELEASE PREREQUISITE OUTSTANDING. Required before release preparation: the owner's Q1–Q6 preflight results for production, the owner's approval of the commit groups and merge plan, and the owner's decision on the backup and AIRLOCK quiescence window. No migration was applied, no commit, push, merge or deploy was made, and no historical fixture was cleaned up.
+
+#### Production preflight correction (documentation only; supersedes sections 2, 5 and 6 of the release checkpoint above)
+**Scope.** Documentation and read-only preflight only. No application, SQL, grant, publication or production change. The four local feature commits are unchanged. Production was not accessed and no migration was applied.
+
+**`sql/03` versus `sql/09` (resolved from the committed files).** The committed `sql/03_rpc.sql` `submit_decision` body was already in the corrected order (stored-decision lookup before the room-status check) from its first commit (`7521efd`). It has never contained the defective ordering. `sql/09` is byte-identical to it (5,639 bytes of function body and grants). So:
+- Replaying `sql/03` would install the same `submit_decision` body as `sql/09`. It would not revert the fix.
+- `sql/03` still replaces six unrelated RPCs (`create_room`, `join_room`, `regenerate_invite`, `advance_mission`, `add_inside_joke`, `touch_presence`). Do not replay it unless one of them is missing in production.
+- The defective body seen in production was therefore not the repository body. It is detected by preflight S6: `body_equals_repository_sql03_and_sql09` is false there.
+
+**Production preflight (`docs/release/production_preflight.sql`).**
+- Stage 1 is schema-independent. It names no AIRLOCK or Elysium table in a `FROM` clause. It uses catalogue views, `to_regclass` and `to_regprocedure`, which return NULL rather than failing. It was executed successfully against eight isolated databases: an empty schema, the baseline (`sql/01` to `04` and seed), AIRLOCK `05` only, `05` plus `09`, `05` to `08` (legacy), two partial states, and `05` to `07`.
+- Each function is checked for exact body (MD5 of `pg_proc.prosrc` against the body the committed SQL installs, validated on local databases built from the same files), owner, `SECURITY DEFINER`, fixed search path, and grants (`anon`, `authenticated`, `PUBLIC`).
+- `submit_repeat_contract_order` requires both markers (`select choice into v_stored_choice` and `room_not_active`) to be found before their order is compared.
+- `compute_ending` is checked for the exact body and the three rule thresholds plus the special-collectible metric (`collectible_code in ('emergency_chocolate', 'golden_ticket')`). Logic is also verified on data in stage 2 block 2B: the rules are recomputed independently in SQL for every completed room and compared with `compute_ending()` and the stored `ending_code`.
+- Stage 2 blocks are separate. Each runs only when stage 1 row `S8_stage2_to_run` says its tables are present.
+- Markers: `sql/08` is recognised by the table comment marker and the two Spicy columns and four triggers. A single table never counts as evidence of an installed migration.
+
+**Migration requirements, decided per migration.**
+- Core baseline (`01`, `02`, `03`, `04`, seed): stage 1 `core_state` and `S4`. Reapply only a missing or mismatched object, and only after the owner has reviewed it. Do not reapply `02` or reseed to "refresh" a working baseline: `02` resets the publication to the five approved tables, and seed rows are `on conflict` but are not otherwise intended to change.
+- `sql/04`: applies only if `compute_ending` is absent or its body differs. It changes future endings, not stored ones.
+- `sql/05`: never run after `sql/08`. Apply only if AIRLOCK is absent and `08` is intended in the same release.
+- `sql/08`: single-use. Requires `05`. Voids unrevealed Spicy rounds. Apply only when S5 reads "AIRLOCK sql/05 present, sql/08 not installed". Not guarded against replay; do not rely on the replay behaviour.
+- `sql/06` and `sql/07`: apply when S1 or S5 reports Elysium objects missing, and only the missing ones after review.
+- `sql/09`: apply only when S6 reads "sql/09 required". Otherwise the production body already equals the repository body.
+
+**Production identification.** The repository does not contain the production project reference. `config.js` is git-ignored and holds only the public URL and anon key. The disposable testing project is `dqzzmdwimuwdtpfpwhcp`. Do not treat any other project as production by default. To identify production: (1) read the `SUPABASE_URL` host that the deployed frontend uses (the `config.js` served by the production site, or the deployment configuration that writes it; never copy the anon key into notes); (2) in the Supabase dashboard, compare that `<ref>.supabase.co` host with each project's Reference ID under Project Settings. The project whose ref matches the deployed frontend is production.
+
+**AIRLOCK maintenance (two cases).**
+- AIRLOCK absent (S5 "absent"): no AIRLOCK traffic is possible. Nothing to drain. Confirm S5 before applying `05` and `08` as part of the release.
+- AIRLOCK available (`05` present): the frontend pause does not stop existing browser sessions. The enforceable control is database-side grants, which need owner approval. Proposed restriction, not executed: revoke `execute` on the eight AIRLOCK RPCs from `authenticated` and `select` on the four AIRLOCK tables from `authenticated`. The client reads these tables directly in `readAfterHours` (`js/api.js`), so both are required. Grant checks happen per call, so this blocks existing sessions on their next call. Restore with the matching `grant` statements (the same RPC and table list from `sql/05` and `sql/08`). A zero active-backend count (`Q2C`) is a point-in-time observation only: it proves no request is running now, not that none will start. The `lock_timeout 5s` in `sql/08` makes it fail rather than queue behind a straggler.
+
+**Recovery.**
+- A failed `sql/08` run is one transaction: an error before `commit` rolls back everything. Check with stage 1 afterwards. In the SQL Editor, run `rollback;` if the editor leaves the transaction open.
+- A committed `sql/08` cannot be reversed by a script in the repository. Its voided Spicy rounds and deleted answers are not restorable from the database alone. The owner should take a backup first, and the pre-08 definition capture (below) allows the `sql/05` functions to be reinstated.
+- `sql/09` and `sql/04`: reapply the saved definitions of `submit_decision` and `compute_ending` (captured by the preflight output).
+- Client rollback is compatible only with a matching database. After `sql/08`, the old client's `set_after_hours_consent` (three arguments) and `set_after_hours_level` (two arguments) calls fail. Roll back the client and the database together, or keep AIRLOCK paused.
 
 #### Task 13.4 closure (owner accepted; task marked `[x]`)
 **Final live verification: SQL/09 `submit_decision` idempotency (approved disposable project `dqzzmdwimuwdtpfpwhcp.supabase.co`, host confirmed).** Owner applied `sql/09_submit_decision_idempotency.sql`. Command `LIVE_SUBMIT_CHECK=1 node tests/sql/live_submit_repeat_check.mjs`: S0 pass (fixture room and two anonymous players joined), S1 pass (repeat submits return `already_locked` without error for every mission, before and after reveal), S2 pass (repeat for revealed Mission 5 after completion returns `already_locked`, not `room_not_active`), S3 pass (out-of-range new mission rejected with `wrong_mission`). 4/4 pass, exit 0. Fixture: room `aec8d713` and two anonymous users. The earlier pre-correction run (exit 1, S1 and S2 failing) is preserved above as the reproduction.
