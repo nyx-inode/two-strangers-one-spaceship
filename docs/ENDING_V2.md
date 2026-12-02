@@ -1,7 +1,6 @@
 # Ending computation V2 (approved Model E)
 
-Status: implemented locally and validated on the isolated local database. Not committed, not pushed, not deployed.
-Owner approval is required before disposable acceptance and again before production.
+Status: **complete and accepted.** Released to production on 2 December 2026 (deployment commit `1a885d1e1004f6ded6b578a2b5c39edb37bda526`; GitHub Pages run `46914360933`). Production database preflight 41/41, zero historical ending defects. Production smoke acceptance 15/15. Details: `docs/PROJECT_RECORD.md`.
 
 ## Verification status
 
@@ -116,9 +115,9 @@ Never use the production project for these steps. Credentials are not pasted int
    - Block 2B: `matches_neither_defect` 0 and `incomplete_data` 0. `matches_v1_historical` equals the number of rooms completed before V2 (zero on a fresh disposable project).
 9. Pass criteria: steps 4 to 8 succeed with the expected values above. Record actual outputs in `docs/PROJECT_RECORD.md`, labelled as Actual.
 
-## Production release: four steps
+## Production release: four steps (complete)
 
-Status: Steps 1 and 2 complete and verified (migration body `e7efb2f7a57a36e9a44116c7c5c65a7b`, S4 41/41, Q2B 0 defects). See `docs/PROJECT_RECORD.md`.
+Status: all four steps complete and accepted. Steps 1 and 2 complete and verified (migration body `e7efb2f7a57a36e9a44116c7c5c65a7b`, S4 41/41, Q2B 0 defects). See `docs/PROJECT_RECORD.md`.
 
 Disposable validation is closed, with the documented exceptions in `docs/PROJECT_RECORD.md`: the `join_room` body mismatch (conditional on production matching `89e8dc18c72da78a8084105ea3a37aa7`), the six historical compatibility exceptions explained by the pre-revision algorithm at `7521efd`, and the deferred Mission Log check.
 
