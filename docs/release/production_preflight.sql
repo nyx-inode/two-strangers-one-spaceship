@@ -35,7 +35,7 @@ fx(sig, feature, pre_md5, post_md5, secdef, search_path, auth_exp, anon_exp) as 
   ('airlock_guard_round_update()', 'airlock', null, 'c2d29b0f62238268cbec9c60d126303c', true, true, false, false),
   ('airlock_guard_session_spicy()', 'airlock', null, '66ff1e35b0387d6b63ca90484033534c', true, true, false, false),
   ('airlock_void_interrupted_spicy(uuid)', 'airlock', null, '5131ff12a68352e85ed61a3a4b958256', true, true, false, false),
-  ('compute_ending(uuid)', 'core', 'a3fe0903520c9adedcb9a7906cb1c3fe', 'a3fe0903520c9adedcb9a7906cb1c3fe', true, true, false, false),
+  ('compute_ending(uuid)', 'core', 'e7efb2f7a57a36e9a44116c7c5c65a7b', 'e7efb2f7a57a36e9a44116c7c5c65a7b', true, true, false, false),
   ('create_elysium_public_snapshot(uuid)', 'elysium', 'a814f8b1be240f8363678a2526f8fb3f', 'a814f8b1be240f8363678a2526f8fb3f', true, true, true, false),
   ('create_room()', 'core', '0104072eee6459f0ae3bb9fc8a4a88ac', '0104072eee6459f0ae3bb9fc8a4a88ac', true, true, true, false),
   ('elysium_active_until(text, timestamptz)', 'elysium', '693fc47b135e9260f70bb4cb2655da31', '693fc47b135e9260f70bb4cb2655da31', true, true, false, false),
@@ -167,9 +167,9 @@ sd as (
 ),
 ce as (
   select oid, actual_md5 = expected_md5 as body_ok,
-         strpos(pg_get_functiondef(oid), 'v_harmony >= 3') > 0 as harmony_rule_found,
+         strpos(pg_get_functiondef(oid), 'v_harmony >= 2') > 0 as harmony_rule_found,
          strpos(pg_get_functiondef(oid), 'v_special >= 2') > 0 as special_rule_found,
-         strpos(pg_get_functiondef(oid), 'v_chaos >= 3') > 0 as chaos_rule_found,
+         strpos(pg_get_functiondef(oid), 'v_chaos >= 2') > 0 as chaos_rule_found,
          strpos(pg_get_functiondef(oid), 'collectible_code in (''emergency_chocolate'', ''golden_ticket'')') > 0 as special_metric_found
     from fs where sig = 'compute_ending(uuid)' and oid is not null
 )
@@ -242,16 +242,16 @@ select 'S6_submit_decision', jsonb_build_object(
 union all
 select 'S7_compute_ending', jsonb_build_object(
     'installed', (select oid is not null from fs where sig = 'compute_ending(uuid)'),
-    'body_equals_repository_sql04', (select body_ok from ce),
+    'body_equals_repository_sql10_v2', (select body_ok from ce),
     'harmony_rule_found', (select harmony_rule_found from ce),
     'special_rule_found', (select special_rule_found from ce),
     'chaos_rule_found', (select chaos_rule_found from ce),
     'special_collectible_metric_found', (select special_metric_found from ce),
     'owner_security_definer_grants_ok', (select row_status = 'ok' from fs where sig = 'compute_ending(uuid)'),
     'reading', case when not (select oid is not null from fs where sig = 'compute_ending(uuid)')
-        then 'compute_ending absent: sql/04 is required before any Mission 5 completion'
-        when (select body_ok from ce) then 'sql/04 body installed; logic parity is checked by stage 2 block 2B'
-        else 'production compute_ending differs from sql/04: review before any ending change; stored ending_code is unaffected' end)
+        then 'compute_ending absent: sql/10 (V2) is required before any Mission 5 completion'
+        when (select body_ok from ce) then 'sql/10 (V2) body installed; logic parity is checked by stage 2 block 2B'
+        else 'production compute_ending differs from sql/10 (V2): review before any ending change; stored ending_code is unaffected' end)
 union all
 select 'S8_stage2_to_run', jsonb_build_object(
     '2A_core_counts', (select core_01_tables from mk),
@@ -280,13 +280,14 @@ select 'Q2A_core_counts' as check_id, jsonb_build_object(
   'collectibles', (select count(*) from public.collectibles)) as result;
 rollback;
 
--- 2B (run if S8 2B_ending_logic_parity is true): recomputes the revised ending rules independently in SQL for every
--- completed room, then compares with compute_ending() and the stored rooms.ending_code. Read only.
--- Rules (sql/04): harmony >= 3 -> starlight_synchrony; special = revealed missions with emergency_chocolate or
--- golden_ticket, special >= 2 -> glorious_detour; chaos >= 3 -> beautifully_unqualified; otherwise questionable_success.
+-- 2B (run if S8 2B_ending_logic_parity is true): classifies each completed room's STORED ending against the V1 rule (sql/04)
+-- and the V2 rule (sql/10), both recomputed from that room's own revealed missions and decisions. Read only.
+-- Stored endings are never recomputed, changed or backfilled, and compute_ending() is not called here.
+-- A stored V1 ending on a room completed before V2 is legitimate and is reported as matches_v1_historical.
+-- Only matches_neither_defect and incomplete_data must be zero.
 begin read only;
 with rooms_done as (
-  select r.id, r.ending_code from public.rooms r where r.status = 'completed'
+  select r.id, r.ending_code as stored from public.rooms r where r.status = 'completed'
 ),
 counts as (
   select m.room_id,
@@ -297,27 +298,62 @@ counts as (
     from public.missions m join rooms_done d on d.id = m.room_id
    group by m.room_id
 ),
-rules as (
-  select d.id, d.ending_code as stored, c.revealed_missions, c.harmony, c.chaos, c.special,
+points as (
+  select m.room_id, count(*) as decision_rows, coalesce(sum(dc.choice), 0) + 10 as pts
+    from public.decisions dc join public.missions m on m.id = dc.mission_id
+    join rooms_done d on d.id = m.room_id
+   where m.revealed
+   group by m.room_id
+),
+v1 as (
+  select d.id,
          case when c.harmony >= 3 then 'starlight_synchrony'
               when c.special >= 2 then 'glorious_detour'
               when c.chaos >= 3 then 'beautifully_unqualified'
-              else 'questionable_success' end as rules_expected
+              else 'questionable_success' end as v1_result
     from rooms_done d left join counts c on c.room_id = d.id
 ),
-checked as (
-  select r.*, public.compute_ending(r.id) as function_result from rules r
+scored as (
+  select d.id, d.stored, c.revealed_missions, p.decision_rows, p.pts % 4 as pick,
+         c.harmony, c.chaos, c.special,
+         case when c.harmony >= 2 then 112 * c.harmony + case when p.pts % 4 = 0 then 28 else 0 end end as s_sc,
+         case when c.chaos >= 2 then 112 * c.chaos + case when p.pts % 4 = 1 then 28 else 0 end end as b_sc,
+         case when c.special >= 2 then 64 * c.special + case when p.pts % 4 = 2 then 28 else 0 end end as g_sc,
+         112 + case when p.pts % 4 = 3 then 28 else 0 end as q_sc
+    from rooms_done d left join counts c on c.room_id = d.id left join points p on p.room_id = d.id
+),
+best as (
+  select sc.*, greatest(coalesce(s_sc, -1), coalesce(b_sc, -1), coalesce(g_sc, -1), q_sc) as top from scored sc
+),
+v2 as (
+  select b.id, b.stored, b.revealed_missions, b.decision_rows,
+         case when coalesce(s_sc, -1) = top then 'starlight_synchrony'
+              when coalesce(b_sc, -1) = top then 'beautifully_unqualified'
+              when coalesce(g_sc, -1) = top then 'glorious_detour'
+              else 'questionable_success' end as v2_result
+    from best b
+),
+classified as (
+  select v2.id, v2.stored, v1.v1_result, v2.v2_result,
+         case when v2.revealed_missions is distinct from 5 or v2.decision_rows is distinct from 10 then 'incomplete_data'
+              when v2.stored = v2.v2_result and v2.stored = v1.v1_result then 'same_under_v1_and_v2'
+              when v2.stored = v2.v2_result then 'matches_v2_only'
+              when v2.stored = v1.v1_result then 'matches_v1_historical'
+              else 'matches_neither_defect' end as classification
+    from v2 join v1 on v1.id = v2.id
 )
-select 'Q2B_ending_logic_parity' as check_id, jsonb_build_object(
+select 'Q2B_historical_ending_compatibility' as check_id, jsonb_build_object(
   'completed_rooms', count(*),
-  'completed_rooms_with_five_revealed_missions', count(*) filter (where revealed_missions = 5),
-  'rules_vs_compute_ending_mismatches', count(*) filter (where rules_expected <> function_result),
-  'compute_ending_vs_stored_mismatches', count(*) filter (where function_result <> stored),
-  'stored_vs_rules_mismatches', count(*) filter (where stored <> rules_expected),
-  'note', 'stored_vs_rules mismatches are expected only for rooms finished before the revised rule; review them, do not change them',
-  'sample_stored_vs_rules_room_ids', coalesce((select jsonb_agg(id order by id) from (select id from checked
-       where stored <> rules_expected order by id limit 10) s), '[]'::jsonb)) as result
-from checked;
+  'same_under_v1_and_v2', count(*) filter (where classification = 'same_under_v1_and_v2'),
+  'matches_v2_only', count(*) filter (where classification = 'matches_v2_only'),
+  'matches_v1_historical', count(*) filter (where classification = 'matches_v1_historical'),
+  'matches_neither_defect', count(*) filter (where classification = 'matches_neither_defect'),
+  'incomplete_data', count(*) filter (where classification = 'incomplete_data'),
+  'defect_room_ids', coalesce((select jsonb_agg(id order by id) from classified
+       where classification in ('matches_neither_defect', 'incomplete_data')), '[]'::jsonb),
+  'note', 'Stored endings are never recomputed or changed. matches_v1_historical is expected for rooms completed before V2. matches_neither_defect and incomplete_data must be zero.'
+) as result
+from classified;
 rollback;
 
 -- 2C (run if S8 2C_airlock_traffic is true): AIRLOCK traffic and open Spicy rounds, for the quiescence window.

@@ -98,7 +98,7 @@ async function readRoom(captain, roomId) {
 async function resolveRoom(captain, copilot, pairs) {
   const roomId = await newRoom(captain, copilot);
   const expected = expectedMissions(pairs);
-  const expectedCode = computeEnding({ missions: expected });
+  const expectedCode = computeEnding({ missions: expected, choices: pairs });
   let finalSubmit;
 
   for (let mission = 1; mission <= 5; mission += 1) {
@@ -126,22 +126,22 @@ async function resolveRoom(captain, copilot, pairs) {
 }
 
 const established = [
-  { label: 'documented Starlight Synchrony', pairs: [[1, 3], [0, 3], [0, 1], [0, 1], [0, 1]] },
-  { label: 'documented Glorious Detour', pairs: [[0, 1], [0, 1], [0, 1], [0, 1], [0, 1]] },
-  { label: 'documented Beautifully Unqualified', pairs: [[2, 3], [1, 3], [0, 1], [0, 1], [0, 1]] },
-  { label: 'documented Questionable Success', pairs: [[0, 1], [0, 3], [0, 1], [0, 1], [0, 1]] },
+  { label: 'documented Starlight Synchrony (H3 C1 S2 -> Starlight)', pairs: [[1, 3], [0, 3], [0, 1], [0, 1], [0, 1]] },
+  { label: 'documented Glorious Detour (H1 C1 S2 -> Questionable, Glorious bonus loses)', pairs: [[0, 1], [0, 1], [0, 1], [0, 1], [0, 1]] },
+  { label: 'documented Beautifully Unqualified (H1 C3 S1 -> Beautiful)', pairs: [[2, 3], [1, 3], [0, 1], [0, 1], [0, 1]] },
+  { label: 'documented Questionable Success (H2 C1 S1 -> Starlight, V2 harmony minimum)', pairs: [[0, 1], [0, 3], [0, 1], [0, 1], [0, 1]] },
 ];
 
 const boundaries = [
-  { label: 'harmony boundary below', pairs: [[0, 1], [0, 3], [0, 2], [0, 2], [0, 3]] },
-  { label: 'harmony boundary at', pairs: [[0, 1], [0, 3], [0, 2], [0, 1], [0, 3]] },
-  { label: 'chaos boundary below', pairs: [[0, 0], [1, 3], [0, 0], [0, 0], [0, 3]] },
-  { label: 'chaos boundary at', pairs: [[0, 0], [1, 3], [0, 3], [0, 0], [0, 3]] },
+  { label: 'harmony at V2 minimum H2 C1 S0 -> Starlight', pairs: [[0, 1], [0, 3], [0, 2], [0, 2], [0, 3]] },
+  { label: 'harmony above V2 minimum H3 C0 S0 -> Starlight', pairs: [[0, 1], [0, 3], [0, 2], [0, 1], [0, 3]] },
+  { label: 'chaos at V2 minimum H0 C2 S1 -> Beautiful', pairs: [[0, 0], [1, 3], [0, 0], [0, 0], [0, 3]] },
+  { label: 'chaos above V2 minimum H0 C3 S0 -> Beautiful', pairs: [[0, 0], [1, 3], [0, 3], [0, 0], [0, 3]] },
 ];
 
 const specialMoments = [
-  { label: 'zero special moments', pairs: [[0, 1], [0, 0], [1, 3], [0, 0], [0, 3]] },
-  { label: 'one special moment', pairs: [[0, 3], [0, 0], [1, 3], [0, 0], [0, 3]] },
+  { label: 'zero special moments H0 C0 S0 -> Questionable', pairs: [[0, 1], [0, 0], [1, 3], [0, 0], [0, 3]] },
+  { label: 'one special moment (below V2 minimum of 2) H0 C0 S1 -> Questionable', pairs: [[0, 3], [0, 0], [1, 3], [0, 0], [0, 3]] },
   { label: 'two repeated golden-ticket moments', pairs: [[0, 3], [0, 1], [1, 3], [0, 0], [0, 3]] },
   { label: 'two repeated emergency-chocolate moments', pairs: [[0, 1], [0, 2], [0, 0], [0, 0], [0, 3]] },
 ];
@@ -162,7 +162,7 @@ test('live ending parity matches computeEnding across deterministic fixtures', {
     const missions = ok(await captain.from('missions').select('*').eq('room_id', roomId), `${fixture.label}: read missions`);
     assert.equal(missions.length, 5, `${fixture.label}: exactly five mission rows`);
     assert.equal(new Set(missions.map((mission) => mission.mission_number)).size, 5, `${fixture.label}: no duplicate mission rows`);
-    assert.equal(computeEnding({ missions }), expectedCode, `${fixture.label}: JS readback parity`);
+    assert.equal(computeEnding({ missions, choices: fixture.pairs }), expectedCode, `${fixture.label}: JS readback parity`);
 
     if (fixture.label.includes('repeated golden-ticket') || fixture.label.includes('repeated emergency-chocolate')) {
       const specialCode = fixture.label.includes('golden-ticket') ? 'golden_ticket' : 'emergency_chocolate';
@@ -171,7 +171,7 @@ test('live ending parity matches computeEnding across deterministic fixtures', {
       assert.equal(inventory.filter((item) => item.code === specialCode).length, 1, `${fixture.label}: inventory remains unique`);
     }
 
-    if (fixture.label === 'documented Starlight Synchrony') {
+    if (fixture.label.startsWith('documented Starlight Synchrony')) {
       const completedBefore = await readRoom(captain, roomId);
       const completedAfter = await readRoom(copilot, roomId);
       assert.deepEqual(completedAfter, completedBefore, 'completed room ending remains unchanged on readback');
@@ -195,7 +195,7 @@ test('live ending parity matches computeEnding across deterministic fixtures', {
   assert.equal(partialMission.revealed, false);
   assert.equal(partialMission.outcome_category, null);
   assert.equal((await readRoom(captain, incompleteRoom)).ending_code, null);
-  assert.equal(computeEnding({ missions: [partialMission] }), 'questionable_success', 'unrevealed mission is ignored by JS');
+  assert.throws(() => computeEnding({ missions: [partialMission], choices: [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]] }), RangeError, 'an incomplete room is refused by JS (V2)');
 
   // The ELYSIUM reward/redemption rows are populated through public RPCs, then the ending remains
   // a function only of revealed mission rows. This uses one of the zero-special fixtures.
@@ -218,7 +218,7 @@ test('live ending parity matches computeEnding across deterministic fixtures', {
 });
 
 async function resolveExistingRoom(captain, copilot, roomId, pairs) {
-  const expectedCode = computeEnding({ missions: expectedMissions(pairs) });
+  const expectedCode = computeEnding({ missions: expectedMissions(pairs), choices: pairs });
   for (let mission = 1; mission <= 5; mission += 1) {
     const [captainChoice, copilotChoice] = pairs[mission - 1];
     ok(await captain.rpc('submit_decision', {

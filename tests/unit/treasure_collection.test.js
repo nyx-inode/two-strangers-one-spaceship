@@ -405,31 +405,49 @@ test('the data, journal and Mission Log still show the six collectibles', () => 
   assert.ok(/journal\.collectibles\.length, 5/.test(read('tests/unit/journal.test.js')));
   assert.ok(read('js/content/collectibles.js').includes('emergency_chocolate'));
 });
+const V2_ZERO = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]];
+const V2_SUM_ONE = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 1]];
+const V2_SUM_THREE = [[0, 0], [0, 0], [0, 0], [0, 0], [1, 2]];
+// V2 (sql/10): five revealed missions, hand-worked in tests/unit/ending_v2_hand.test.js. Each row: categories, codes, choices, ending.
 const ENDING_TABLE = [
-  [[], [], 'questionable_success'],
-  [['harmony', 'harmony', 'harmony'], [], 'starlight_synchrony'],
-  [['harmony', 'harmony', 'chaos'], ['emergency_chocolate', 'golden_ticket'], 'glorious_detour'],
-  [['chaos', 'chaos', 'chaos'], [], 'beautifully_unqualified'],
-  [['chaos', 'chaos', 'chaos', 'harmony'], ['golden_ticket'], 'beautifully_unqualified'],
-  [['harmony', 'harmony', 'harmony', 'chaos', 'chaos'], ['emergency_chocolate', 'golden_ticket'], 'starlight_synchrony'],
-  [['blunder', 'mischief', 'standoff'], ['useless_compass'], 'questionable_success'],
+  [['blunder', 'mischief', 'standoff', 'blunder', 'mischief'], [], V2_ZERO, 'questionable_success'],
+  [['harmony', 'harmony', 'harmony', 'mischief', 'mischief'], [], V2_ZERO, 'starlight_synchrony'],
+  [['harmony', 'harmony', 'chaos', 'mischief', 'mischief'], ['emergency_chocolate', 'golden_ticket'], V2_ZERO, 'starlight_synchrony'],
+  [['chaos', 'chaos', 'chaos', 'harmony', 'mischief'], ['golden_ticket'], V2_ZERO, 'beautifully_unqualified'],
+  [['chaos', 'chaos', 'chaos', 'harmony', 'mischief'], ['golden_ticket'], V2_ZERO, 'beautifully_unqualified'],
+  [['harmony', 'harmony', 'harmony', 'chaos', 'chaos'], ['emergency_chocolate', 'golden_ticket'], V2_ZERO, 'starlight_synchrony'],
+  [['blunder', 'mischief', 'standoff', 'blunder', 'mischief'], [null, null, null, null, 'useless_compass'], V2_ZERO, 'questionable_success'],
+  [['mischief', 'standoff', 'blunder', 'mischief', 'standoff'], ['emergency_chocolate', 'golden_ticket'], V2_SUM_ONE, 'questionable_success'],
+  [['harmony', 'harmony', 'chaos', 'chaos', 'mischief'], [], V2_SUM_THREE, 'beautifully_unqualified'],
 ];
-test('computeEnding matches the approved ending-balance table (special moments counted on revealed mission rows), with or without treasure data around', () => {
-  for (const [cats, codes, expected] of ENDING_TABLE) {
-    const input = { missions: cats.map((c, i) => ({ missionNumber: i + 1, revealed: true, outcomeCategory: c, collectibleCode: codes[i] ?? null })), collectibles: codes.map((code) => ({ code })) };
+test('computeEnding (V2) matches the hand-worked table, with or without treasure data around', () => {
+  for (const [cats, codes, choices, expected] of ENDING_TABLE) {
+    const input = {
+      missions: cats.map((c, i) => ({ missionNumber: i + 1, revealed: true, outcomeCategory: c, collectibleCode: codes[i] ?? null })),
+      choices,
+      collectibles: codes.filter(Boolean).map((code) => ({ code })),
+    };
     assert.equal(computeEnding(input), expected);
     assert.equal(computeEnding({ ...input, treasures: SORTED_TREASURE_IDS, entitlements: [{ status: 'redeemed' }], rewards: ['31'] }), expected);
   }
-  fc.assert(fc.property(fc.array(fc.constantFrom('harmony', 'chaos', 'mischief', 'standoff', 'blunder'), { maxLength: 5 }), fc.subarray(['emergency_chocolate', 'golden_ticket', 'useless_compass']), (cats, codes) => {
-    const input = { missions: cats.map((c, i) => ({ missionNumber: i + 1, revealed: true, outcomeCategory: c })), collectibles: codes.map((code) => ({ code })) };
-    return computeEnding(input) === computeEnding({ ...input, extra: { entitlements: ['x'] } });
-  }), { numRuns: 100 });
+  fc.assert(fc.property(
+    fc.array(fc.constantFrom('harmony', 'chaos', 'mischief', 'standoff', 'blunder'), { minLength: 5, maxLength: 5 }),
+    fc.array(fc.constantFrom('emergency_chocolate', 'golden_ticket', 'useless_compass', null), { minLength: 5, maxLength: 5 }),
+    fc.array(fc.tuple(fc.integer({ min: 0, max: 3 }), fc.integer({ min: 0, max: 3 })), { minLength: 5, maxLength: 5 }),
+    (cats, codes, choices) => {
+      const input = { missions: cats.map((c, i) => ({ missionNumber: i + 1, revealed: true, outcomeCategory: c, collectibleCode: codes[i] })), choices: choices.map((pair) => [...pair]) };
+      return computeEnding(input) === computeEnding({ ...input, extra: { entitlements: ['x'] } });
+    },
+  ), { numRuns: 100 });
 });
-test('endings.js and sql/04_compute_ending.sql pin the approved ending-balance bytes from commit 5caa47b', () => {
+
+test('endings.js and sql/10_compute_ending_v2.sql pin the approved V2 bytes; sql/04 stays as the historical pre-V2 record', () => {
   const sha = (f) => createHash('sha256').update(readFileSync(new URL(`../../${f}`, import.meta.url))).digest('hex');
-  assert.equal(sha('js/content/endings.js'), 'aff3de6444af155484ef83dff7070273557c65075e779c7f9570ba0b4a88a2bf');
+  assert.equal(sha('js/content/endings.js'), 'be7c63644c235c58073c2420cce940e373d3026c845ccf4f56c5ceaae7a3b7b5');
+  assert.equal(sha('sql/10_compute_ending_v2.sql'), 'b0999a92203553556cc3dd89d64877e7ad270d57aa61f595bf5200367a7d4976');
   assert.equal(sha('sql/04_compute_ending.sql'), '326d394fd64e34f541a03585bf067c5335c12736bfb30bbae815cc07fdfe9cce');
 });
+
 test('js/elysium never imports endings or collectibles and never names the mission RPCs', () => {
   for (const f of readdirSync(new URL('../../js/elysium', import.meta.url))) {
     const src = read(`js/elysium/${f}`);

@@ -21,11 +21,11 @@ const { rows, record } = makeRecorder();
 const EVID = join(EVIDENCE_DIR, 'endings');
 mkdirSync(EVID, { recursive: true });
 
-// [captain, copilot] choices for missions 1-5 (found with js/content/outcomes.js and endings.js).
+// [captain, copilot] zero-based choices for missions 1-5 (V2 sequences, verified against sql/10 and endings.js).
 const CASES = [
-  { code: 'starlight_synchrony', pairs: [[0, 0], [0, 0], [0, 2], [0, 1], [0, 0]] },
-  { code: 'glorious_detour', pairs: [[0, 0], [0, 0], [0, 0], [0, 0], [0, 1]] },
-  { code: 'beautifully_unqualified', pairs: [[0, 0], [0, 0], [0, 0], [0, 2], [3, 3]] },
+  { code: 'starlight_synchrony', pairs: [[3, 1], [0, 0], [0, 0], [0, 0], [0, 0]] },
+  { code: 'glorious_detour', pairs: [[3, 0], [0, 0], [0, 0], [0, 0], [0, 0]] },
+  { code: 'beautifully_unqualified', pairs: [[0, 0], [3, 1], [0, 0], [0, 0], [0, 0]] },
   { code: 'questionable_success', pairs: [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]] },
 ];
 const options = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
