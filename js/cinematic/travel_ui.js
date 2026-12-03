@@ -20,7 +20,9 @@ export function decodeImage(url, win = globalThis.window) {
 }
 
 /** Adapter over a <video>. Events are normalised to 'playing' | 'ended' | 'error' | 'stalled' | 'waiting' | 'timeupdate'. */
-export function createVideoAdapter(el, win = globalThis.window) {
+// hooks.beforeSound(): optional. Returns a promise that resolves when sound may start (the ambient track is silent). It is
+// awaited only for sound-bearing playback (muted false). It must never reject. Its absence leaves playback unchanged.
+export function createVideoAdapter(el, win = globalThis.window, hooks = {}) {
   const EVENTS = ['playing', 'ended', 'error', 'stalled', 'waiting', 'timeupdate'];
   const raf = (fn) => (win?.requestAnimationFrame ? win.requestAnimationFrame(fn) : win.setTimeout(fn, 33));
   const caf = (id) => (win?.cancelAnimationFrame ? win.cancelAnimationFrame(id) : win.clearTimeout(id));
@@ -35,7 +37,7 @@ export function createVideoAdapter(el, win = globalThis.window) {
       el.preload = 'auto';
     },
     play(url, { muted }) {
-      return new Promise((resolve, reject) => {
+      const start = () => new Promise((resolve, reject) => {
         setSrc(url);
         el.preload = 'auto';
         el.muted = Boolean(muted);
@@ -50,6 +52,10 @@ export function createVideoAdapter(el, win = globalThis.window) {
         try { p = el.play(); } catch (e) { cleanup(); reject(e); return; }
         if (p && typeof p.catch === 'function') p.catch((e) => { cleanup(); reject(e); });
       });
+      if (!muted && typeof hooks.beforeSound === 'function') {
+        return Promise.resolve().then(() => hooks.beforeSound()).then(start);
+      }
+      return start();
     },
     timeMs: () => (Number(el.currentTime) || 0) * 1000,
     pause() { try { el.pause(); } catch { /* ignore */ } },

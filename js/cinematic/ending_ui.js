@@ -69,7 +69,7 @@ export function createEndingUi(options) {
   const focusHeading = () => { try { heading.focus({ preventScroll: true }); } catch { /* ignore */ } };
 
   const controller = createEndingController({
-    video: createVideoAdapter(shell.getVideoSlot(), win),
+    video: createVideoAdapter(shell.getVideoSlot(), win, { beforeSound: options.beforeSound }),
     scene: createSceneAdapter(shell, win),
     loadImage: (url) => decodeImage(url, win),
     audio: audioPrefs(options.audio ?? null, win),

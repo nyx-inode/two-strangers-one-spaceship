@@ -42,6 +42,8 @@ import { deviceTier } from './scene/capability.js';
 import { createSceneShell, showMissionEnvironment } from './cinematic/scene_shell.js';
 import { createTravelUi } from './cinematic/travel_ui.js';
 import { createEndingUi } from './cinematic/ending_ui.js';
+import { createAmbientMusic } from './ambient_music.js';
+import { ambientToggle, refreshAmbientToggle } from './ambient_toggle.js';
 import { endingCinematic } from './cinematic/manifest.js';
 import { createAmbient } from './cinematic/ambient.js';
 import { createRoomSync } from './sync.js';
@@ -232,11 +234,21 @@ sceneShell.setAmbient(sceneAmbient);
 // SD-11 11.3: mission transition videos play in the shell's video slot. The controller starts one only when this page OBSERVES the
 // committed mission number rise (never on load, refresh, reconnect or repeated renders) and never blocks the next question.
 // This replaces the zoom-and-dissolve journey for the mission flow; ?scenes=0 (legacy single panorama) keeps the old journey.
+// One background-music controller per browser session. It is separate from the cinematic audio (terminalAudio) and is
+// never synchronised through Supabase. Captain and Copilot each have their own, in their own browser.
+const ambientMusic = createAmbientMusic({
+  createAudio: (src) => new Audio(src),
+  storage: (() => { try { return globalThis.localStorage ?? null; } catch { return null; } })(),
+  setTimer: (fn, ms) => setTimeout(fn, ms),
+  clearTimer: (id) => clearTimeout(id),
+  onChange: refreshAmbientToggle,
+});
 const travelUi = scenesOn ? createTravelUi({ shell: sceneShell, audio: terminalAudio(), season: SEASON, ambient: sceneAmbient }) : null;
 const travel = travelUi?.controller ?? null;
 // SD-11 11.5: ending cinematic. The ending comes ONLY from the server's rooms.ending_code (via the manifest); it starts after the
 // Mission 5 reveal and the Ships AI transmission are done, plays once per room per client (localStorage) and never changes room state.
 const endingUi = scenesOn ? createEndingUi({
+  beforeSound: () => ambientMusic.silenced(), // ending footage sound waits until the ambient track is silent
   shell: sceneShell, audio: terminalAudio(), ambient: sceneAmbient, anchor: app,
   onJournal: () => { journalOpen = true; rerenderRoom(); },
   onRevisit: () => { if (lastState?.room) goRevisit(lastState.room.id); },
@@ -265,6 +277,14 @@ function mountRoom(state, sync) {
   // any stale cockpit, journal or chest render.
   if (!['room', 'journal', 'chest'].includes(route.name) || route.roomId !== state.roomId) return;
   endingInput = null;
+  if (route.name === 'room') {
+    // Lobby and mission screens play the track. A completed adventure fades it out once (no restart for this room).
+    if (state.room?.status === 'completed') ambientMusic.finish();
+    else if (state.room?.status === 'waiting' || state.room?.status === 'active') ambientMusic.setEligible(true);
+    else ambientMusic.setEligible(false);
+  } else {
+    ambientMusic.setEligible(false); // Journal and Ship's Log open: stop playback
+  }
   mount(app, roomScreen(state, sync));
   syncScene(state);
   paintCollection();
@@ -693,6 +713,7 @@ function homeScreen() {
     el('p', 'DEEP SPACE // QUESTIONABLE DECISIONS', { class: 'eyebrow' }),
     el('h1', 'TWO STRANGERS, ONE SPACESHIP', { id: 'opening-title' }),
     el('p', 'Two people. One questionable spaceship. An alarming number of bad decisions.', { class: 'tagline' }),
+    el('p', 'Ambient soundtrack: Luminous Grove — Made with ElevenMusic.', { class: 'credit', id: 'ambient-credit' }),
   );
   const start = el('button', 'Create a room', { id: 'start-adventure', type: 'button' });
   const note = el('p', 'No registration. Just a ship, a friend and several avoidable consequences.', { class: 'start-note', id: 'start-note' });
@@ -860,7 +881,7 @@ function roomScreen(state, sync) {
       if (revisit) children.push(revisit);
     }
   }
-  return panel(`Room ${state.room.id.slice(0, 8)}`, 'room-title', children);
+  return panel(`Room ${state.room.id.slice(0, 8)}`, 'room-title', [ambientToggle(ambientMusic), ...children]);
 }
 
 function mountTreasure(state, sync, route) {
@@ -1166,6 +1187,7 @@ function render() {
     explore.resetSession();
     revisitExplore.resetSession();
   }
+  if (route.name !== 'room') ambientMusic.setEligible(false); // home, journal, Ship's Log, treasure, revisit and the rest stop the track
   if (!['room', 'journal', 'chest', 'treasure'].includes(route.name)) {
     logOpen = false;
     journalOpen = false;
